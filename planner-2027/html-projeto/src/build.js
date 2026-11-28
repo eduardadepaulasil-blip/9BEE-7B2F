@@ -1,5 +1,5 @@
-// Gera planner.html (estático, sem JS no runtime) a partir dos dados do calendário
-// e dos templates de página. Node puro, sem dependências externas.
+// Gera planner.html (páginas físicas, com campos digitáveis) a partir dos templates
+// e do calendário. Node puro, sem dependências externas.
 "use strict";
 const fs = require("fs");
 const path = require("path");
@@ -26,10 +26,21 @@ FERIADOS[ymd(addDias(PASCOA, -2))] = "Sexta-feira Santa";
 FERIADOS[ymd(PASCOA)] = "Páscoa";
 
 const DIAS_SEMANA = ["SEGUNDA", "TERÇA", "QUARTA", "QUINTA", "SEXTA", "SÁBADO", "DOMINGO"];
+const CICLO_CORES = ["#246B64", "#D33683", "#ED8749"];
+
+// ---------- campos digitáveis (ids estáveis por ordem de aparição) ----------
+let fieldSeq = 0;
+function campo(styleExtra = "", placeholder = "") {
+  fieldSeq++;
+  return `<input type="text" class="campo campo-input" data-field="f${fieldSeq}" style="${styleExtra}" ${placeholder ? `placeholder="${placeholder}"` : ""}>`;
+}
+function campoCheck() {
+  fieldSeq++;
+  return `<input type="checkbox" class="campo-check" data-field="f${fieldSeq}">`;
+}
 
 // ---------- roda da vida (SVG estático, 10 setores) ----------
 const SETORES_RODA = ["Saúde física", "Saúde emocional", "Família", "Relacionamentos e amizades", "Espiritualidade e propósito", "Desenvolvimento pessoal", "Finanças pessoais", "Lazer e descanso", "Trabalho e realização profissional", "Qualidade de vida"];
-const CICLO_CORES = ["#246B64", "#D33683", "#ED8749"];
 function rodaSVG() {
   const setores = SETORES_RODA;
   const n = setores.length, cx = 150, cy = 145, rMax = 118;
@@ -55,18 +66,18 @@ function rodaSVG() {
   return `<svg width="420" height="400" viewBox="0 0 420 400" style="width:72mm; height:68.5mm; display:block;"><g transform="translate(60,55)">${g}</g></svg>`;
 }
 function rodaLista() {
-  return SETORES_RODA.map((s, i) => `<div style="display:flex; align-items:baseline; gap:1.6mm; margin-bottom:2.2mm;"><span class="corpo-medium">${i + 1}. ${s}:</span><span class="campo" style="flex:1; height:auto;"></span></div>`).join("\n");
+  return SETORES_RODA.map((s, i) => `<div style="display:flex; align-items:baseline; gap:1.6mm; margin-bottom:2.2mm;"><span class="corpo-medium" style="flex:none;">${i + 1}. ${s}:</span>${campo("flex:1; height:auto;")}</div>`).join("\n");
 }
 
 // ---------- tabela de pilares ----------
 function pilaresRows() {
   const pilares = ["Pedagógica", "Administrativa", "Financeira", "Pessoas", "Estrutura física", "Comunicação", "Marketing e captação", "Relacionamento com famílias"];
   return pilares.map(p => `<tr>
-      <td class="corpo-medium" style="padding:1.6mm 2mm 1.6mm 0; border-bottom:.35mm solid var(--linha);">${p}</td>
-      <td style="padding:1.6mm; border-bottom:.35mm solid var(--linha); text-align:center;"><span class="campo" style="display:inline-block; width:7mm; height:auto; border-bottom:.35mm solid var(--linha);">&nbsp;</span></td>
-      <td style="padding:1.6mm; border-bottom:.35mm solid var(--linha); text-align:center;"><span class="campo" style="display:inline-block; width:7mm; height:auto; border-bottom:.35mm solid var(--linha);">&nbsp;</span></td>
-      <td style="padding:1.6mm; border-bottom:.35mm solid var(--linha); text-align:center;"><span class="campo" style="display:inline-block; width:7mm; height:auto; border-bottom:.35mm solid var(--linha);">&nbsp;</span></td>
-      <td style="padding:1.6mm; border-bottom:.35mm solid var(--linha);"><span class="campo" style="display:block; height:auto; border-bottom:.35mm solid var(--linha);">&nbsp;</span></td>
+      <td class="corpo-medium" style="padding:1.8mm 2mm 1.8mm 0; border-bottom:.35mm solid var(--linha);">${p}</td>
+      <td style="padding:1.8mm; border-bottom:.35mm solid var(--linha); text-align:center;">${campo("width:9mm; height:auto; text-align:center;")}</td>
+      <td style="padding:1.8mm; border-bottom:.35mm solid var(--linha); text-align:center;">${campo("width:9mm; height:auto; text-align:center;")}</td>
+      <td style="padding:1.8mm; border-bottom:.35mm solid var(--linha); text-align:center;">${campo("width:9mm; height:auto; text-align:center;")}</td>
+      <td style="padding:1.8mm; border-bottom:.35mm solid var(--linha);">${campo("width:100%; height:auto;")}</td>
     </tr>`).join("\n");
 }
 
@@ -77,11 +88,11 @@ function calendarioMes(ano, mes) {
   let fim = new Date(ultimo); fim.setDate(fim.getDate() + ((7 - ((fim.getDay() + 6) % 7 + 1)) % 7));
   const dias = []; for (let d = new Date(inicio); d <= fim; d.setDate(d.getDate() + 1)) dias.push(new Date(d));
   let html = '<div style="display:grid; grid-template-columns:repeat(7,1fr); gap:.3mm; background:var(--linha); border:.3mm solid var(--linha);">';
-  DIAS_SEMANA.forEach(d => { html += `<div class="legenda" style="background:var(--creme); padding:1.4mm 2mm;">${d}</div>`; });
+  DIAS_SEMANA.forEach(d => { html += `<div class="legenda" style="background:var(--branco); padding:1.6mm 2mm;">${d}</div>`; });
   dias.forEach(d => {
     const foraDoMes = d.getMonth() !== mes;
     const feriado = FERIADOS[ymd(d)];
-    html += `<div style="background:var(--creme); min-height:15mm; padding:1mm 1.8mm; opacity:${foraDoMes ? ".35" : "1"};">`
+    html += `<div style="background:var(--branco); min-height:19mm; padding:1.2mm 2mm; opacity:${foraDoMes ? ".35" : "1"};">`
       + `<div class="numero-data">${d.getDate()}</div>`
       + (feriado ? `<div class="legenda" style="color:var(--vinho); opacity:1;">${feriado}</div>` : "")
       + `</div>`;
@@ -102,126 +113,131 @@ function semanalAltA(segunda) {
   const datasSemana = semanaDatas(segunda);
   const periodos = ["MANHÃ", "TARDE", "NOITE"];
   function coluna(d, i) {
-    let h = `<div style="flex:1; min-width:0; padding:0 1.2mm; border-right:.3mm solid var(--linha);">${cabecalhoDia(d, i)}`;
+    let h = `<div style="flex:1; min-width:0; padding:0 1.4mm; border-right:.3mm solid var(--linha);">${cabecalhoDia(d, i)}`;
     periodos.forEach(p => {
-      h += `<div class="legenda" style="opacity:.55; margin:1.8mm 0 .6mm;">${p}</div>`
-        + `<div class="campo" style="margin-bottom:.8mm;"></div><div class="campo" style="margin-bottom:.8mm;"></div><div class="campo" style="margin-bottom:.8mm;"></div><div class="campo" style="margin-bottom:.8mm;"></div><div class="campo" style="margin-bottom:.8mm;"></div>`;
+      h += `<div class="legenda" style="opacity:.55; margin:1.8mm 0 .8mm;">${p}</div>`;
+      for (let k = 0; k < 5; k++) h += campo("display:block; margin-bottom:.9mm; width:100%;");
     });
     return h + "</div>";
   }
-  let esquerda = '<section class="pagina par">';
-  for (let i = 0; i < 4; i++) esquerda += `<div style="display:flex; height:100%;">` + [0, 1, 2, 3].map(j => coluna(datasSemana[j], j)).join("") + `</div>`;
-  esquerda = `<section class="pagina par"><div style="display:flex; height:100%;">${[0, 1, 2, 3].map(j => coluna(datasSemana[j], j)).join("")}</div></section>`;
-  let direita = `<section class="pagina impar"><div style="display:flex; height:100%;">`
+  const esquerda = `<section class="pagina par"><div style="display:flex; height:100%;">${[0, 1, 2, 3].map(j => coluna(datasSemana[j], j)).join("")}</div></section>`;
+  const direita = `<section class="pagina impar"><div style="display:flex; height:100%;">`
     + [4, 5, 6].map(j => coluna(datasSemana[j], j)).join("")
-    + `<div style="width:26mm; padding-left:2.4mm;">`
-    + `<div class="h2" style="margin-bottom:2mm;">Esta semana</div>`
-    + `<div class="legenda" style="margin-bottom:.8mm;">Prioridades</div><div class="campo" style="margin-bottom:.8mm;"></div><div class="campo" style="margin-bottom:2.4mm;"></div>`
-    + `<div class="legenda" style="margin-bottom:.8mm;">Delegações</div><div class="campo" style="margin-bottom:.8mm;"></div><div class="campo" style="margin-bottom:2.4mm;"></div>`
-    + `<div class="legenda" style="margin-bottom:.8mm;">Pendências</div><div class="campo" style="margin-bottom:.8mm;"></div><div class="campo"></div>`
+    + `<div style="width:28mm; padding-left:2.6mm;">`
+    + `<div class="h2" style="margin-bottom:2.5mm;">Esta semana</div>`
+    + `<div class="legenda" style="margin-bottom:.8mm;">Prioridades</div>${campo("display:block; margin-bottom:.8mm;")}${campo("display:block; margin-bottom:2.6mm;")}`
+    + `<div class="legenda" style="margin-bottom:.8mm;">Delegações</div>${campo("display:block; margin-bottom:.8mm;")}${campo("display:block; margin-bottom:2.6mm;")}`
+    + `<div class="legenda" style="margin-bottom:.8mm;">Pendências</div>${campo("display:block; margin-bottom:.8mm;")}${campo("display:block;")}`
     + `</div></div></section>`;
   return `<div class="dupla">${esquerda}${direita}</div>`;
 }
+
+// ---------- ornamentos paisley: recortes orgânicos de fundo transparente ----------
+// nunca posicionados sobre título, texto ou campo de preenchimento.
+function ornamento(src, style) { return `<div class="corner" style="${style}"><img src="assets/paisley/${src}"></div>`; }
 
 // ---------- montagem das páginas ----------
 function pag(cls, inner) { return `<section class="pagina ${cls}">${inner}</section>`; }
 
 const paginas = [];
 
-paginas.push(pag("unica", `
-  <img src="assets/paisley/paisley-frente.png" alt="" style="position:absolute; inset:0; width:100%; height:100%; object-fit:cover;">
-  <div style="position:absolute; top:16mm; left:0; right:0; text-align:center; font-family:'Montserrat',sans-serif; font-size:4.4mm; font-weight:600; letter-spacing:1.2mm; color:var(--vinho);">2027</div>
-  <div class="frase-capa" style="position:absolute; top:43%; left:20mm; right:20mm; text-align:center;">É justo que muito custe<br>o que muito vale.</div>
-  <div class="assinatura" style="position:absolute; bottom:18mm; left:0; right:0; text-align:center;">@nasaladadiretora</div>
-`).replace('class="pagina unica"', 'class="pagina unica" style="padding:0;"'));
+// 1 — CAPA: imagem aprovada, usada tal como enviada (sem recriar tipografia nem reposicionar elementos)
+paginas.push(`<section class="pagina unica" style="padding:0;"><img src="assets/capa-aprovada.png" alt="Capa — Planner da Diretora 2027" style="position:absolute; inset:0; width:100%; height:100%; object-fit:cover;"></section>`);
 
+// 2 — ESTE PLANNER PERTENCE A
 paginas.push(pag("impar", `
-  <div class="corner" style="right:-3mm; bottom:-3mm; width:70mm; opacity:.9;"><img src="assets/paisley/paisley-verso.png" style="transform: scaleX(-1) scaleY(-1);"></div>
+  ${ornamento("ornament-verso-bottom.png", "right:-3mm; bottom:-3mm; width:62mm; opacity:.95;")}
   <div class="eyebrow">Planner da Diretora · 2027</div>
   <div class="titulo-secao" style="margin-bottom:6mm;">Este planner pertence a</div>
-  <div class="campo" style="width:110mm; margin-bottom:9mm;"></div>
-  <div style="display:grid; grid-template-columns:1fr 1fr; gap:5mm 9mm; max-width:125mm;">
-    <div><div class="legenda">Escola</div><div class="campo"></div></div>
-    <div><div class="legenda">Ano letivo</div><div class="campo"></div></div>
-    <div><div class="legenda">Telefone</div><div class="campo"></div></div>
-    <div><div class="legenda">E-mail</div><div class="campo"></div></div>
-    <div style="grid-column:1/3;"><div class="legenda">Em caso de emergência, contatar</div><div class="campo"></div></div>
+  ${campo("width:120mm; margin-bottom:10mm; display:block;")}
+  <div style="display:grid; grid-template-columns:1fr 1fr; gap:6mm 10mm; max-width:140mm;">
+    <div><div class="legenda" style="margin-bottom:1mm;">Escola</div>${campo("display:block;")}</div>
+    <div><div class="legenda" style="margin-bottom:1mm;">Ano letivo</div>${campo("display:block;")}</div>
+    <div><div class="legenda" style="margin-bottom:1mm;">Telefone</div>${campo("display:block;")}</div>
+    <div><div class="legenda" style="margin-bottom:1mm;">E-mail</div>${campo("display:block;")}</div>
+    <div style="grid-column:1/3;"><div class="legenda" style="margin-bottom:1mm;">Em caso de emergência, contatar</div>${campo("display:block;")}</div>
   </div>
 `));
 
+// 3 — CARTA DE BOAS-VINDAS
 paginas.push(pag("par", `
   <div class="rascunho">rascunho</div>
   <div class="eyebrow">Uma carta para você</div>
   <div class="titulo-secao" style="margin-bottom:5mm;">Antes de começarmos</div>
-  <div class="epigrafe" style="margin-bottom:4.5mm; max-width:135mm;">Diagnóstico → Metas → Planejamento → Execução → Avaliação → Replanejamento.</div>
-  <p class="corpo" style="max-width:135mm; margin-bottom:3.5mm;">Diretora,</p>
-  <p class="corpo" style="max-width:135mm; margin-bottom:3.5mm;">Esse planner nasceu de uma constatação simples: você não vive duas vidas. É a mesma mulher que fecha a folha de pagamento da escola e que também precisa lembrar da consulta médica, do aniversário da equipe e do seu próprio descanso. Por isso ele não separa o profissional do pessoal — ele junta.</p>
-  <p class="corpo" style="max-width:135mm; margin-bottom:3.5mm;">Nas próximas páginas você vai planejar sua escola e vai planejar você. Use-o com a mesma seriedade que usa para tomar as decisões mais importantes do seu ano.</p>
+  <div class="epigrafe" style="margin-bottom:4.5mm; max-width:155mm;">Diagnóstico → Metas → Planejamento → Execução → Avaliação → Replanejamento.</div>
+  <p class="corpo" style="max-width:155mm; margin-bottom:3.5mm;">Diretora,</p>
+  <p class="corpo" style="max-width:155mm; margin-bottom:3.5mm;">Esse planner nasceu de uma constatação simples: você não vive duas vidas. É a mesma mulher que fecha a folha de pagamento da escola e que também precisa lembrar da consulta médica, do aniversário da equipe e do seu próprio descanso. Por isso ele não separa o profissional do pessoal — ele junta.</p>
+  <p class="corpo" style="max-width:155mm; margin-bottom:3.5mm;">Nas próximas páginas você vai planejar sua escola e vai planejar você. Use-o com a mesma seriedade que usa para tomar as decisões mais importantes do seu ano.</p>
   <p class="corpo">Com carinho,<br>Eduarda de Paula</p>
 `));
 
+// 4 — ANTES DE PLANEJAR, OLHE PARA VOCÊ
 paginas.push(pag("impar", `
   <div class="rascunho">rascunho</div>
-  <div class="corner" style="right:-2mm; top:-2mm; width:46mm; opacity:.85;"><img src="assets/paisley/paisley-frente.png"></div>
+  ${ornamento("ornament-frente-top-right.png", "right:-2mm; top:-2mm; width:48mm; opacity:.95;")}
   <div class="eyebrow">Parte 1 — Eu, além da direção</div>
   <div class="titulo-secao" style="margin-bottom:6mm;">Antes de planejar,<br>olhe para você</div>
-  <div style="max-width:132mm;">
+  <div style="max-width:150mm;">
     <p class="corpo-medium" style="margin-bottom:2mm;">O que mudou em mim desde o último ano letivo?</p>
-    <div class="campo" style="margin-bottom:1.5mm;"></div><div class="campo" style="margin-bottom:1.5mm;"></div><div class="campo" style="margin-bottom:5.5mm;"></div>
+    ${campo("display:block; margin-bottom:1.8mm;")}${campo("display:block; margin-bottom:1.8mm;")}${campo("display:block; margin-bottom:6mm;")}
     <p class="corpo-medium" style="margin-bottom:2mm;">O que eu preciso deixar de lado para 2027 ser mais leve?</p>
-    <div class="campo" style="margin-bottom:1.5mm;"></div><div class="campo" style="margin-bottom:1.5mm;"></div><div class="campo" style="margin-bottom:5.5mm;"></div>
+    ${campo("display:block; margin-bottom:1.8mm;")}${campo("display:block; margin-bottom:1.8mm;")}${campo("display:block; margin-bottom:6mm;")}
     <p class="corpo-medium" style="margin-bottom:2mm;">O que eu quero sentir, com mais frequência, no dia a dia da escola?</p>
-    <div class="campo" style="margin-bottom:1.5mm;"></div><div class="campo" style="margin-bottom:1.5mm;"></div><div class="campo"></div>
+    ${campo("display:block; margin-bottom:1.8mm;")}${campo("display:block; margin-bottom:1.8mm;")}${campo("display:block;")}
   </div>
 `));
 
+// 5 — MINHA RODA DA VIDA
 paginas.push(pag("par", `
-  <div class="corner" style="right:-2mm; top:-2mm; width:40mm; opacity:.9;"><img src="assets/paisley/paisley-verso.png"></div>
+  ${ornamento("ornament-verso-top-right.png", "right:-2mm; top:-2mm; width:42mm; opacity:.95;")}
   <div class="titulo-secao" style="margin-bottom:2.5mm;">Minha roda da vida</div>
-  <p class="corpo" style="max-width:150mm; margin-bottom:2.5mm;">A vida é feita de diferentes áreas que, juntas, influenciam nosso bem-estar. Nem todas estarão em equilíbrio o tempo inteiro, e tudo bem. O importante é reconhecer quais precisam de mais cuidado neste momento.</p>
+  <p class="corpo" style="max-width:165mm; margin-bottom:2.5mm;">A vida é feita de diferentes áreas que, juntas, influenciam nosso bem-estar. Nem todas estarão em equilíbrio o tempo inteiro, e tudo bem. O importante é reconhecer quais precisam de mais cuidado neste momento.</p>
   <p class="corpo-medium" style="color:var(--vinho); margin-bottom:3mm;">Avalie de 0 a 10 o quanto você está satisfeita com cada área da sua vida.</p>
-  <div style="display:flex; gap:6mm; align-items:flex-start;">
+  <div style="display:flex; gap:7mm; align-items:flex-start;">
     <div style="flex:none;">${rodaSVG()}</div>
     <div style="flex:1; padding-top:4mm;">${rodaLista()}</div>
   </div>
   <p class="corpo-medium" style="color:var(--vinho); margin:3mm 0 1.6mm;">Depois de preencher sua roda, reflita:</p>
   <p class="corpo-medium" style="margin-bottom:1mm;">Qual área está pedindo mais atenção?</p>
-  <div class="campo" style="margin-bottom:1mm;"></div>
+  ${campo("display:block; margin-bottom:1mm; width:100%;")}
   <p class="corpo-medium" style="margin:2.2mm 0 1mm;">Qual pequena atitude posso tomar para melhorá-la?</p>
-  <div class="campo"></div>
+  ${campo("display:block; width:100%;")}
 `));
 
+// 6 — MEUS SONHOS E INSPIRAÇÕES
 paginas.push(pag("impar", `
-  <div class="corner" style="left:-2mm; top:-2mm; width:17mm; opacity:.9;"><img src="assets/paisley/paisley-frente.png"></div>
-  <div class="corner" style="right:-3mm; bottom:-3mm; width:40mm; opacity:.9;"><img src="assets/paisley/paisley-verso.png"></div>
+  ${ornamento("ornament-frente-top-left.png", "left:-2mm; top:-2mm; width:20mm; opacity:.95;")}
+  ${ornamento("ornament-verso-bottom.png", "right:-3mm; bottom:-3mm; width:46mm; opacity:.95;")}
   <div class="titulo-secao" style="margin:13mm 0 3.5mm;">Meus sonhos<br>e inspirações</div>
-  <p class="corpo" style="max-width:155mm; margin-bottom:1.5mm;">Nem tudo precisa ser uma meta com prazo e resultado. Algumas coisas começam como uma vontade, uma ideia, uma viagem que desejamos fazer, um lugar que queremos conhecer ou uma experiência que sonhamos viver.</p>
-  <p class="corpo" style="max-width:155mm; margin-bottom:4.5mm;">Esta página é um espaço para imaginar sem precisar resolver como tudo vai acontecer.</p>
+  <p class="corpo" style="max-width:165mm; margin-bottom:1.5mm;">Nem tudo precisa ser uma meta com prazo e resultado. Algumas coisas começam como uma vontade, uma ideia, uma viagem que desejamos fazer, um lugar que queremos conhecer ou uma experiência que sonhamos viver.</p>
+  <p class="corpo" style="max-width:165mm; margin-bottom:4.5mm;">Esta página é um espaço para imaginar sem precisar resolver como tudo vai acontecer.</p>
   <p class="corpo-medium" style="color:var(--vinho); margin-bottom:1.6mm;">O que eu desejo viver, conhecer, aprender ou conquistar?</p>
   <p class="corpo" style="margin-bottom:5mm;">Cole imagens, escreva palavras, faça desenhos e registre tudo aquilo que representa a vida que você deseja construir.</p>
   <p class="epigrafe" style="position:absolute; left:13mm; bottom:14mm;">Permita-se sonhar com coisas que não tenham nenhuma relação com a sua escola.</p>
 `));
 
+// 7 — MINHAS METAS PESSOAIS
 paginas.push(pag("par", `
-  <div class="corner" style="left:-3mm; top:-3mm; width:14mm; opacity:.9;"><img src="assets/paisley/paisley-frente.png"></div>
-  <div class="titulo-secao" style="margin:11mm 0 2mm; font-size:8mm;">Minhas metas<br>pessoais para 2027</div>
-  <p class="corpo" style="max-width:150mm; margin-bottom:.8mm;">Sonhos nos inspiram. Metas nos ajudam a transformar desejos em realidade. Mas não precisamos transformar cada área da vida em uma lista interminável de obrigações.</p>
+  ${ornamento("ornament-frente-top-left.png", "left:-3mm; top:-3mm; width:20mm; opacity:.95;")}
+  <div class="titulo-secao" style="margin:12mm 0 2mm; font-size:7mm;">Minhas metas<br>pessoais para 2027</div>
+  <p class="corpo" style="max-width:165mm; margin-bottom:.8mm;">Sonhos nos inspiram. Metas nos ajudam a transformar desejos em realidade. Mas não precisamos transformar cada área da vida em uma lista interminável de obrigações.</p>
   <p class="corpo-medium" style="color:var(--vinho); margin-bottom:2mm;">Escolha até três metas pessoais que realmente façam sentido para você neste momento.</p>
   ${[1, 2, 3].map(n => `
-  <div style="border-left:1mm solid ${CICLO_CORES[(n - 1) % 3]}; padding-left:3mm; margin-bottom:2mm;">
-    <div class="h1" style="color:${CICLO_CORES[(n - 1) % 3]}; margin-bottom:1mm; font-size:5.8mm;">META ${n}</div>
-    <div style="display:flex; gap:2mm; margin-bottom:1mm;"><span class="corpo-medium" style="flex:none;">O que desejo conquistar?</span><span class="campo" style="flex:1; height:auto;"></span></div>
-    <div style="display:flex; gap:2mm; margin-bottom:1mm;"><span class="corpo-medium" style="flex:none;">Por que isso é importante para mim?</span><span class="campo" style="flex:1; height:auto;"></span></div>
-    <div style="display:flex; gap:2mm;"><span class="corpo-medium" style="flex:none;">Qual será meu primeiro passo?</span><span class="campo" style="flex:1; height:auto;"></span></div>
-    <div style="display:flex; gap:2mm; margin-top:1mm;"><span class="corpo-medium" style="color:var(--vinho); flex:none;">Prazo: ___/___/___</span></div>
+  <div style="border-left:1mm solid ${CICLO_CORES[(n - 1) % 3]}; padding-left:3mm; margin-bottom:2.2mm;">
+    <div class="h1" style="color:${CICLO_CORES[(n - 1) % 3]}; margin-bottom:1mm; font-size:5.4mm;">META ${n}</div>
+    <div style="display:flex; gap:2mm; margin-bottom:1mm;"><span class="corpo-medium" style="flex:none;">O que desejo conquistar?</span>${campo("flex:1; height:auto;")}</div>
+    <div style="display:flex; gap:2mm; margin-bottom:1mm;"><span class="corpo-medium" style="flex:none;">Por que isso é importante para mim?</span>${campo("flex:1; height:auto;")}</div>
+    <div style="display:flex; gap:2mm; margin-bottom:1mm;"><span class="corpo-medium" style="flex:none;">Qual será meu primeiro passo?</span>${campo("flex:1; height:auto;")}</div>
+    <div style="display:flex; gap:2mm; align-items:baseline;"><span class="corpo-medium" style="color:var(--vinho); flex:none;">Prazo:</span>${campo("width:30mm; height:auto;", "___/___/___")}</div>
   </div>`).join("")}
   <p class="epigrafe" style="text-align:center;">Não é sobre fazer tudo. É sobre avançar na direção do que realmente importa.</p>
 `));
 
+// 8 — EU TAMBÉM PRECISO DE CUIDADO
 paginas.push(pag("impar", `
-  <div class="corner" style="right:-2mm; top:-2mm; width:50mm; opacity:.9;"><img src="assets/paisley/paisley-verso.png"></div>
+  ${ornamento("ornament-verso-top-right.png", "right:-2mm; top:-2mm; width:52mm; opacity:.95;")}
   <div class="titulo-secao" style="margin-bottom:3mm;"><span class="acento">Eu também</span><br>preciso de cuidado</div>
-  <p class="corpo" style="max-width:150mm; margin-bottom:1mm;">Cuidar de uma escola exige presença, responsabilidade e dedicação. Mas nenhuma dessas responsabilidades elimina a necessidade de cuidar de si mesma. Seu descanso não precisa ser conquistado depois de terminar todas as tarefas. Sua saúde não pode ser sempre o último compromisso da agenda.</p>
+  <p class="corpo" style="max-width:165mm; margin-bottom:1mm;">Cuidar de uma escola exige presença, responsabilidade e dedicação. Mas nenhuma dessas responsabilidades elimina a necessidade de cuidar de si mesma. Seu descanso não precisa ser conquistado depois de terminar todas as tarefas. Sua saúde não pode ser sempre o último compromisso da agenda.</p>
   <p class="corpo-medium" style="color:var(--verde); margin-bottom:4mm;">Cuidar de você também faz parte do seu planejamento.</p>
   ${[
     "O que me faz bem e quero fazer com mais frequência?",
@@ -229,18 +245,19 @@ paginas.push(pag("impar", `
     "O que preciso aprender a dizer não?",
     "Quais cuidados comigo quero priorizar em 2027?",
     "Um compromisso que assumo com meu bem-estar:"
-  ].map(q => `<div style="display:flex; gap:2mm; margin-bottom:3mm;"><span style="flex:none; width:1mm; background:var(--coral);">&nbsp;</span><div style="flex:1;"><p class="corpo-medium" style="margin-bottom:1mm;">${q}</p><div class="campo"></div></div></div>`).join("")}
+  ].map(q => `<div style="display:flex; gap:2mm; margin-bottom:3mm;"><span style="flex:none; width:1mm; background:var(--coral);">&nbsp;</span><div style="flex:1;"><p class="corpo-medium" style="margin-bottom:1mm;">${q}</p>${campo("display:block; width:100%;")}</div></div>`).join("")}
 `));
 
+// 9 — PEQUENOS HÁBITOS, GRANDES MUDANÇAS
 paginas.push(pag("par", `
-  <div class="corner" style="left:-3mm; top:-3mm; width:14mm; opacity:.9;"><img src="assets/paisley/paisley-frente.png"></div>
+  ${ornamento("ornament-frente-top-left.png", "left:-3mm; top:-3mm; width:20mm; opacity:.95;")}
   <div class="titulo-secao" style="margin:11mm 0 2.5mm;">Pequenos hábitos,<br><span class="acento">grandes mudanças</span></div>
-  <p class="corpo" style="max-width:150mm; margin-bottom:1mm;">Nem sempre são as grandes decisões que transformam nossa vida. Muitas vezes, são as pequenas atitudes que conseguimos repetir, mesmo nos dias comuns, que nos aproximam de quem desejamos ser.</p>
-  <p class="corpo" style="max-width:150mm; margin-bottom:4mm;">Pense em hábitos simples, possíveis e alinhados à sua realidade.</p>
-  <div style="display:flex; gap:9mm;">
+  <p class="corpo" style="max-width:165mm; margin-bottom:1mm;">Nem sempre são as grandes decisões que transformam nossa vida. Muitas vezes, são as pequenas atitudes que conseguimos repetir, mesmo nos dias comuns, que nos aproximam de quem desejamos ser.</p>
+  <p class="corpo" style="max-width:165mm; margin-bottom:4mm;">Pense em hábitos simples, possíveis e alinhados à sua realidade.</p>
+  <div style="display:flex; gap:10mm;">
     <div style="flex:1;">
       <p class="h2" style="color:var(--verde); margin-bottom:3mm;">Três hábitos que quero<br>cultivar em 2027</p>
-      ${[1, 2, 3].map(n => `<div style="margin-bottom:4mm;"><div style="display:flex; align-items:baseline; gap:2mm;"><span class="h1" style="color:${CICLO_CORES[(n - 1) % 3]};">0${n}.</span><span class="campo" style="flex:1; height:auto;"></span></div><p class="legenda" style="opacity:.6; margin:1.5mm 0 .6mm;">Por que quero cultivá-lo?</p><div class="campo"></div></div>`).join("")}
+      ${[1, 2, 3].map(n => `<div style="margin-bottom:4mm;"><div style="display:flex; align-items:baseline; gap:2mm;"><span class="h1" style="color:${CICLO_CORES[(n - 1) % 3]};">0${n}.</span>${campo("flex:1; height:auto;")}</div><p class="legenda" style="opacity:.6; margin:1.5mm 0 .6mm;">Por que quero cultivá-lo?</p>${campo("display:block; width:100%;")}</div>`).join("")}
     </div>
     <div style="flex:1;">
       <p class="h2" style="color:var(--verde); margin-bottom:1.5mm;">Meu acompanhamento<br>ao longo do ano</p>
@@ -251,29 +268,31 @@ paginas.push(pag("par", `
           <td class="legenda" style="color:#fff; padding:1.4mm 2mm;">Hábito</td>
           ${meses.map(m => `<td class="legenda" style="color:#fff; padding:1.4mm; text-align:center;">${m}</td>`).join("")}
         </tr></thead>
-        <tbody>${[1, 2, 3].map(n => `<tr><td class="corpo-medium" style="padding:1.6mm 2mm; border-bottom:.3mm solid var(--linha);">0${n}</td>${meses.map(() => `<td style="padding:1.6mm; border-bottom:.3mm solid var(--linha); text-align:center;"><span style="display:inline-block; width:3mm; height:3mm; border:.3mm solid var(--linha);"></span></td>`).join("")}</tr>`).join("")}</tbody>
+        <tbody>${[1, 2, 3].map(n => `<tr><td class="corpo-medium" style="padding:1.6mm 2mm; border-bottom:.3mm solid var(--linha);">0${n}</td>${meses.map(() => `<td style="padding:1.6mm; border-bottom:.3mm solid var(--linha); text-align:center;">${campoCheck()}</td>`).join("")}</tr>`).join("")}</tbody>
       </table>`).join("")}
     </div>
   </div>
   <p class="epigrafe" style="text-align:center;">Constância não é fazer perfeitamente. É continuar, mesmo quando precisamos recomeçar.</p>
 `));
 
+// 10 — MEU COMPROMISSO COMIGO MESMA
 paginas.push(pag("impar", `
-  <div class="corner" style="left:-2mm; top:-2mm; width:17mm; opacity:.9;"><img src="assets/paisley/paisley-frente.png"></div>
-  <div class="corner" style="right:-3mm; bottom:-3mm; width:30mm; opacity:.9;"><img src="assets/paisley/paisley-verso.png"></div>
+  ${ornamento("ornament-frente-top-left.png", "left:-2mm; top:-2mm; width:20mm; opacity:.95;")}
+  ${ornamento("ornament-verso-bottom.png", "right:-3mm; bottom:-3mm; width:38mm; opacity:.95;")}
   <div class="titulo-secao" style="margin:13mm 0 3mm;">Meu compromisso<br>comigo mesma</div>
-  <p class="corpo" style="max-width:150mm; margin-bottom:1mm;">Antes de começar a planejar a escola, quero que você faça um último exercício. Pense em tudo o que escreveu até aqui: seus sonhos, suas necessidades, seus limites, suas metas e a mulher que deseja ser.</p>
+  <p class="corpo" style="max-width:165mm; margin-bottom:1mm;">Antes de começar a planejar a escola, quero que você faça um último exercício. Pense em tudo o que escreveu até aqui: seus sonhos, suas necessidades, seus limites, suas metas e a mulher que deseja ser.</p>
   <p class="corpo-medium" style="margin-bottom:4mm;">Agora, transforme essas reflexões em um compromisso pessoal.</p>
   <p class="h1" style="color:var(--vinho); margin-bottom:2.5mm;">Em 2027, eu me comprometo a…</p>
-  ${["Cuidar mais de:", "Dedicar tempo para:", "Respeitar:", "Ter coragem de:", "Não deixar para depois:"].map(l => `<div style="display:flex; gap:2mm; margin-bottom:2mm;"><span class="corpo-medium" style="color:var(--verde); flex:none;">${l}</span><span class="campo" style="flex:1; height:auto;"></span></div>`).join("")}
+  ${["Cuidar mais de:", "Dedicar tempo para:", "Respeitar:", "Ter coragem de:", "Não deixar para depois:"].map(l => `<div style="display:flex; gap:2mm; margin-bottom:2mm;"><span class="corpo-medium" style="color:var(--verde); flex:none;">${l}</span>${campo("flex:1; height:auto;")}</div>`).join("")}
   <p class="h2" style="margin:4mm 0 2mm;">Uma promessa que faço a mim mesma:</p>
-  <div class="campo" style="margin-bottom:1.5mm;"></div><div class="campo" style="margin-bottom:1.5mm;"></div><div class="campo" style="margin-bottom:4mm;"></div>
-  <div style="display:flex; gap:12mm; max-width:140mm;">
-    <span class="corpo-medium">Data: ___/___/2027</span>
-    <span class="corpo-medium">Assinatura: ______________</span>
+  ${campo("display:block; margin-bottom:1.8mm; width:100%;")}${campo("display:block; margin-bottom:1.8mm; width:100%;")}${campo("display:block; margin-bottom:4mm; width:100%;")}
+  <div style="display:flex; gap:12mm; max-width:160mm; align-items:baseline;">
+    <span class="corpo-medium" style="flex:none;">Data:</span>${campo("width:28mm; height:auto;", "___/___/2027")}
+    <span class="corpo-medium" style="flex:none;">Assinatura:</span>${campo("flex:1; height:auto;")}
   </div>
 `));
 
+// 11 — OS PILARES DA MINHA GESTÃO
 paginas.push(pag("impar", `
   <div class="eyebrow">Parte 2 — A escola que eu quero construir</div>
   <div class="titulo-secao" style="margin-bottom:3mm;">Os pilares da minha gestão</div>
@@ -290,9 +309,10 @@ paginas.push(pag("impar", `
   </table>
 `));
 
+// 12 — ABERTURA MENSAL (exemplo: janeiro)
 paginas.push(pag("par", `
-  <div class="corner" style="left:-4mm; top:-4mm; width:95mm; opacity:.95;"><img src="assets/paisley/paisley-frente.png"></div>
-  <div style="position:absolute; left:13mm; bottom:16mm; max-width:125mm;">
+  ${ornamento("ornament-frente-top-right.png", "right:-4mm; top:-4mm; width:88mm; opacity:.95;")}
+  <div style="position:absolute; left:13mm; bottom:16mm; max-width:140mm;">
     <div class="titulo-mes" style="margin-bottom:2.5mm;">Janeiro</div>
     <div class="eyebrow">Foco do mês</div>
     <div class="h1" style="margin-bottom:3mm;">Planejar e preparar.</div>
@@ -300,36 +320,60 @@ paginas.push(pag("par", `
   </div>
 `));
 
+// 13 — CALENDÁRIO MENSAL
 paginas.push(pag("impar", `
   <div class="h1" style="margin-bottom:3.5mm;">Calendário de janeiro</div>
   ${calendarioMes(ANO, 0)}
 `));
 
+// 14/15 — DUPLA SEMANAL
 paginas.push(semanalAltA(new Date(2027, 0, 4)));
 
+// 16 — FECHAMENTO MENSAL
 paginas.push(pag("par", `
   <div class="h1" style="margin-bottom:3.5mm;">Fechamento de janeiro</div>
-  <div style="display:grid; grid-template-columns:1fr 1fr; gap:3mm 9mm; margin-bottom:4mm;">
-    <div><div class="legenda" style="margin-bottom:1mm;">Metas alcançadas</div><div class="campo"></div><div class="campo" style="margin-top:1.2mm;"></div></div>
-    <div><div class="legenda" style="margin-bottom:1mm;">Metas não alcançadas</div><div class="campo"></div><div class="campo" style="margin-top:1.2mm;"></div></div>
+  <div style="display:grid; grid-template-columns:1fr 1fr; gap:3mm 10mm; margin-bottom:4mm;">
+    <div><div class="legenda" style="margin-bottom:1mm;">Metas alcançadas</div>${campo("display:block; margin-bottom:1.4mm; width:100%;")}${campo("display:block; width:100%;")}</div>
+    <div><div class="legenda" style="margin-bottom:1mm;">Metas não alcançadas</div>${campo("display:block; margin-bottom:1.4mm; width:100%;")}${campo("display:block; width:100%;")}</div>
   </div>
   <div class="legenda" style="margin-bottom:1mm;">Resultados da escola e conquistas pessoais</div>
-  <div class="campo" style="margin-bottom:1.2mm;"></div><div class="campo" style="margin-bottom:4mm;"></div>
+  ${campo("display:block; margin-bottom:1.4mm; width:100%;")}${campo("display:block; margin-bottom:4mm; width:100%;")}
   <div class="legenda" style="margin-bottom:1mm;">Dificuldades enfrentadas e ajustes necessários</div>
-  <div class="campo" style="margin-bottom:1.2mm;"></div><div class="campo" style="margin-bottom:4mm;"></div>
-  <div style="display:grid; grid-template-columns:1fr 1fr; gap:3mm 9mm;">
-    <div><div class="legenda" style="margin-bottom:1mm;">Pendências para fevereiro</div><div class="campo"></div></div>
-    <div><div class="legenda" style="margin-bottom:1mm;">Prioridades de fevereiro</div><div class="campo"></div></div>
+  ${campo("display:block; margin-bottom:1.4mm; width:100%;")}${campo("display:block; margin-bottom:4mm; width:100%;")}
+  <div style="display:grid; grid-template-columns:1fr 1fr; gap:3mm 10mm;">
+    <div><div class="legenda" style="margin-bottom:1mm;">Pendências para fevereiro</div>${campo("display:block; width:100%;")}</div>
+    <div><div class="legenda" style="margin-bottom:1mm;">Prioridades de fevereiro</div>${campo("display:block; width:100%;")}</div>
   </div>
 `));
 
-const corpo = paginas.join("\n");
+// ---------- índice lógico (para a barra lateral do site) ----------
+const INDICE = [
+  { titulo: "Capa", parte: null, paginas: 1 },
+  { titulo: "Este planner pertence a", parte: "Parte 1 — Eu, além da direção", paginas: 1 },
+  { titulo: "Carta de boas-vindas", parte: "Parte 1 — Eu, além da direção", paginas: 1 },
+  { titulo: "Antes de planejar, olhe para você", parte: "Parte 1 — Eu, além da direção", paginas: 1 },
+  { titulo: "Minha roda da vida", parte: "Parte 1 — Eu, além da direção", paginas: 1 },
+  { titulo: "Meus sonhos e inspirações", parte: "Parte 1 — Eu, além da direção", paginas: 1 },
+  { titulo: "Minhas metas pessoais", parte: "Parte 1 — Eu, além da direção", paginas: 1 },
+  { titulo: "Eu também preciso de cuidado", parte: "Parte 1 — Eu, além da direção", paginas: 1 },
+  { titulo: "Pequenos hábitos, grandes mudanças", parte: "Parte 1 — Eu, além da direção", paginas: 1 },
+  { titulo: "Meu compromisso comigo mesma", parte: "Parte 1 — Eu, além da direção", paginas: 1 },
+  { titulo: "Os pilares da minha gestão", parte: "Parte 2 — A escola que eu quero construir", paginas: 1 },
+  { titulo: "Abertura de janeiro", parte: "Parte 3 — Meus 12 meses de 2027", paginas: 1 },
+  { titulo: "Calendário de janeiro", parte: "Parte 3 — Meus 12 meses de 2027", paginas: 1 },
+  { titulo: "Semana de 04 a 10 de janeiro", parte: "Parte 3 — Meus 12 meses de 2027", paginas: 2 },
+  { titulo: "Fechamento de janeiro", parte: "Parte 3 — Meus 12 meses de 2027", paginas: 1 },
+];
 
-const html = `<!doctype html>
+const corpo = paginas.join("\n");
+const totalPaginasFisicas = (corpo.match(/class="pagina/g) || []).length;
+
+// ---------- planner.html: só as páginas, para impressão/exportação ----------
+const printHtml = `<!doctype html>
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<title>Planner da Diretora 2027 — protótipos</title>
+<title>Planner da Diretora 2027</title>
 <link rel="stylesheet" href="styles/tokens.css">
 <link rel="stylesheet" href="styles/print.css">
 </head>
@@ -338,7 +382,53 @@ ${corpo}
 </body>
 </html>
 `;
+fs.writeFileSync(path.join(__dirname, "..", "planner.html"), printHtml, "utf8");
 
-const out = path.join(__dirname, "..", "planner.html");
-fs.writeFileSync(out, html, "utf8");
-console.log("Gerado:", out, "—", paginas.length, "itens (" + (html.match(/class="pagina/g) || []).length + " páginas físicas)");
+// ---------- index.html: site navegável (sidebar + páginas + campos digitáveis) ----------
+const siteHtml = `<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Planner da Diretora 2027</title>
+<link rel="stylesheet" href="styles/tokens.css">
+<link rel="stylesheet" href="styles/print.css">
+<link rel="stylesheet" href="styles/app.css">
+</head>
+<body>
+<div id="app">
+  <nav id="sidebar">
+    <div id="sidebar-head">
+      <div id="sidebar-title">Planner da Diretora<br>2027</div>
+      <div id="sidebar-sub">${totalPaginasFisicas} páginas</div>
+    </div>
+    <div id="indice"></div>
+    <div id="sidebar-foot">
+      <button id="btn-export" type="button">Exportar preenchimento (.json)</button>
+      <label id="btn-import">Importar preenchimento (.json)<input type="file" id="input-import" accept="application/json"></label>
+      <button id="btn-print" type="button">Exportar / imprimir PDF</button>
+    </div>
+  </nav>
+  <div id="toolbar">
+    <button id="btn-prev" type="button" title="Página anterior">‹</button>
+    <span id="toolbar-label"></span>
+    <button id="btn-next" type="button" title="Próxima página">›</button>
+    <span class="sep"></span>
+    <button id="btn-single" type="button" class="toggle">Página única</button>
+    <button id="btn-spread" type="button" class="toggle">Dupla</button>
+    <span class="sep"></span>
+    <button id="btn-zoom-out" type="button" title="Reduzir">−</button>
+    <span id="zoom-label">100%</span>
+    <button id="btn-zoom-in" type="button" title="Ampliar">+</button>
+  </div>
+  <main id="stage"><div id="stage-inner">
+${corpo}
+  </div></main>
+</div>
+<script type="application/json" id="indice-data">${JSON.stringify(INDICE)}</script>
+<script src="styles/app.js"></script>
+</body>
+</html>
+`;
+fs.writeFileSync(path.join(__dirname, "..", "index.html"), siteHtml, "utf8");
+
+console.log("Gerado: planner.html + index.html —", paginas.length, "itens (" + totalPaginasFisicas + " páginas físicas), " + fieldSeq + " campos digitáveis");

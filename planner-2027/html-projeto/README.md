@@ -1,39 +1,77 @@
 # Planner da Diretora 2027 — projeto HTML
 
-Projeto HTML/CSS/JS real (sem Canva, sem apresentação) que gera o planner como
-páginas físicas exatas e exporta para PDF de impressão via Chromium/Playwright.
+Projeto HTML/CSS/JS real (sem Canva, sem apresentação) com páginas físicas exatas,
+site navegável com campos digitáveis, e exportação para PDF de impressão via
+Chromium/Playwright.
 
 ## Estrutura
 
 ```
 html-projeto/
-  src/build.js        gera planner.html a partir dos templates + calendário 2027
-  src/export-pdf.js    abre planner.html no Chromium (Playwright) e exporta o PDF
-  styles/tokens.css    paleta, tipografia, fontes (@font-face local)
-  styles/print.css     @page, margens espelhadas, sangria, regras de impressão
-  fonts/                Kristi, Montserrat, Cormorant Garamond (woff2, licença OFL)
-  assets/paisley/       as duas artes paisley aprovadas (frente/verso)
-  planner.html          arquivo gerado (não editar à mão — editar build.js)
+  src/build.js          gera planner.html e index.html a partir dos templates + calendário 2027
+  src/export-pdf.js     abre planner.html no Chromium (Playwright) e exporta o PDF
+  styles/tokens.css     paleta, tipografia (Montserrat), fontes (@font-face local)
+  styles/print.css      @page, margens espelhadas, sangria, regras de impressão
+  styles/app.css        casco do site navegável (sidebar, barra de ferramentas) — nunca imprime
+  styles/app.js         navegação, zoom, campos digitáveis com autosalvamento, exportar/importar, imprimir
+  fonts/                 Montserrat, Cormorant Garamond (woff2, licença OFL)
+  assets/capa-aprovada.png         a imagem de capa exatamente como aprovada
+  assets/paisley/        recortes orgânicos do paisley, fundo transparente (ver abaixo)
+  planner.html           gerado — só as páginas, para impressão/Playwright (não editar à mão)
+  index.html             gerado — o site navegável completo (não editar à mão)
   planner-2027-prototipos.pdf   PDF exportado
 ```
+
+`planner.html` e `index.html` compartilham exatamente o mesmo conteúdo de página
+(gerado uma única vez em `build.js`) — o site não é uma maquete separada do PDF,
+é a mesma fonte com uma casca de navegação por cima.
 
 ## Como regenerar
 
 ```
-node src/build.js        # regenera planner.html
+node src/build.js        # regenera planner.html e index.html
 node src/export-pdf.js   # regenera o PDF a partir do planner.html atual
 ```
 
 Nenhuma dependência além do Node (já tem Playwright instalado neste ambiente).
-Alterar o conteúdo/diagramação: editar `src/build.js` (templates de página) ou
+Alterar conteúdo/diagramação: editar `src/build.js` (templates de página) ou
 `styles/*.css` (identidade visual) e rodar os dois comandos de novo.
+
+## O site navegável (`index.html`)
+
+- Sidebar com índice de todas as páginas, agrupado por Parte.
+- Botões anterior/próxima, visualização em página única ou dupla, zoom.
+- Todo campo de preenchimento é um `<input>`/`<checkbox>` de verdade — dá para
+  digitar. O preenchimento é salvo automaticamente no navegador (`localStorage`),
+  por página/arquivo aberto.
+- Exportar/importar o preenchimento em `.json` (botões na sidebar).
+- Botão "Exportar / imprimir PDF" chama `window.print()`, que usa as mesmas
+  regras de `print.css` (tamanho físico real, sem a sidebar/barra de ferramentas).
+
+**Limitação do artefato de visualização**: dentro do preview do Claude, o
+sandbox do navegador bloqueia `window.print()` e o download por `<a download>`
+— por segurança da plataforma, não é algo que eu controle. Abrindo o
+`index.html` direto no seu navegador (pelo ZIP ou pelo repositório), as duas
+funções funcionam normalmente.
+
+## Ornamentos paisley
+
+As duas artes originais (fotos quadradas em fundo creme) foram processadas para
+remover o fundo e viraram recortes orgânicos com transparência real:
+
+- `ornament-*-top-left.png`, `ornament-*-top-right.png`, `ornament-*-bottom.png`
+  — recortes pequenos/médios para cantos de página.
+- `ornament-*-full.png` — a composição inteira, fundo transparente, para usos
+  maiores (não usado nas páginas atuais, disponível se precisar).
+
+Nenhum ornamento é posicionado sobre título, texto ou campo de preenchimento.
 
 ## Dimensões físicas
 
 - Página de corte (trim): 210 × 180mm.
 - Artboard exportado: 216 × 186mm = corte + 3mm de sangria em cada borda.
-- Margem de encadernação: 15mm, alternando de lado (par/ímpar).
-- Margem externa: 8mm.
+- Margem de encadernação: 12mm, alternando de lado (par/ímpar).
+- Margem externa: 6mm.
 - `@page { size: 216mm 186mm; margin: 0 }` — cada `.pagina` do HTML vira exatamente
   uma página do PDF (`break-after: page`), na ordem em que aparece no documento.
 - Na tela, duas páginas (`.par` + `.impar`) dentro de uma `div.dupla` aparecem lado
@@ -42,10 +80,12 @@ Alterar o conteúdo/diagramação: editar `src/build.js` (templates de página) 
 
 ## Verificado nesta rodada
 
-- `pdfinfo`: 11 páginas, 612 × 527.04pt = 216 × 186mm exatos.
-- `pdffonts`: as 4 fontes saem **embarcadas e subsetadas** no PDF.
-- Conferido visualmente (capa, pilares de gestão, calendário, dupla semanal) via
-  `pdftoppm` — sem cortes de texto, sem sobreposição.
+- `pdfinfo`: 16 páginas, 612 × 527.04pt = 216 × 186mm exatos.
+- `pdffonts`: as fontes saem **embarcadas e subsetadas** no PDF.
+- Conferido visualmente, página por página, via `pdftoppm` — sem cortes de
+  texto, sem sobreposição de ornamento sobre conteúdo, fundo branco puro.
+- Site testado via Playwright: navegação, modo dupla, zoom, campo digitável e
+  autosalvamento no `localStorage` funcionando.
 
 ## Pendências antes de qualquer impressão em gráfica real
 
@@ -59,9 +99,12 @@ Alterar o conteúdo/diagramação: editar `src/build.js` (templates de página) 
 - **Marcas de corte**: o artboard já inclui a sangria de 3mm, mas não desenha
   marcas de corte/registro — normalmente a própria gráfica aplica isso na
   imposição. Posso adicionar marcas simples se for pedido.
-- Textos marcados "RASCUNHO" no HTML ainda não são os textos definitivos.
+- Textos marcados "RASCUNHO" no HTML ainda não são os textos definitivos
+  (carta de boas-vindas e "Antes de planejar, olhe para você").
+- Faltam 2 páginas da Parte 1 sem texto definitivo ainda: "Quem sou e quem
+  desejo ser" e "Minha palavra para 2027".
 
 ## Fontes
 
-Kristi, Montserrat e Cormorant Garamond — Google Fonts, licença SIL Open Font
-License (uso comercial liberado, incorporação em PDF permitida).
+Montserrat e Cormorant Garamond — Google Fonts, licença SIL Open Font License
+(uso comercial liberado, incorporação em PDF permitida).
