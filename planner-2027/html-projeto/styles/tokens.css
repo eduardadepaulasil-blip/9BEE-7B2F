@@ -1,5 +1,5 @@
 /* Tokens do Planner da Diretora 2027 — espelha planner-2027/sistema-visual/tokens.json */
-@font-face{ font-family:'Kristi'; src:url('../fonts/Kristi-Regular.woff2') format('woff2'); font-weight:400; font-style:normal; font-display:swap; }
+@font-face{ font-family:'Baloo 2'; src:url('../fonts/Baloo2-Variable.woff2') format('woff2'); font-weight:500 800; font-style:normal; font-display:swap; }
 @font-face{ font-family:'Montserrat'; src:url('../fonts/Montserrat-Variable.woff2') format('woff2'); font-weight:300 800; font-style:normal; font-display:swap; }
 @font-face{ font-family:'Cormorant Garamond'; src:url('../fonts/CormorantGaramond-Variable.woff2') format('woff2'); font-weight:400 600; font-style:normal; font-display:swap; }
 @font-face{ font-family:'Cormorant Garamond'; src:url('../fonts/CormorantGaramond-Italic.woff2') format('woff2'); font-weight:400; font-style:italic; font-display:swap; }
@@ -19,10 +19,12 @@
 *{ box-sizing:border-box; }
 html,body{ margin:0; padding:0; background:#ddd; }
 
-/* ---- escala tipográfica (tokens.json) ---- */
-.titulo-mes{ font-family:'Kristi',cursive; font-size:30mm; line-height:.95; font-weight:400; color:var(--verde); }
-.frase-capa{ font-family:'Kristi',cursive; font-size:11.5mm; line-height:1.25; font-weight:400; color:var(--verde); }
-.titulo-secao{ font-family:'Kristi',cursive; font-size:15.5mm; line-height:1.05; font-weight:400; color:var(--verde); }
+/* ---- escala tipográfica ---- */
+.titulo-mes{ font-family:'Baloo 2',sans-serif; font-size:17mm; line-height:1; font-weight:800; text-transform:uppercase; letter-spacing:.3mm; color:var(--verde); }
+.frase-capa{ font-family:'Baloo 2',sans-serif; font-size:9mm; line-height:1.3; font-weight:800; text-transform:uppercase; letter-spacing:.2mm; color:var(--verde); }
+.titulo-secao{ font-family:'Baloo 2',sans-serif; font-size:9.5mm; line-height:1.15; font-weight:800; text-transform:uppercase; letter-spacing:.2mm; color:var(--verde); }
+.titulo-secao .acento{ color:var(--vinho); }
+.assinatura{ font-family:'Montserrat',sans-serif; font-style:italic; font-weight:500; font-size:3.6mm; color:var(--vinho); }
 .h1{ font-family:'Montserrat',sans-serif; font-size:7.3mm; line-height:1.25; font-weight:700; letter-spacing:0; color:var(--tinta); margin:0; }
 .h2{ font-family:'Montserrat',sans-serif; font-size:5mm; line-height:1.3; font-weight:700; letter-spacing:0; color:var(--tinta); margin:0; }
 .eyebrow{ font-family:'Montserrat',sans-serif; font-size:3.4mm; line-height:1.3; font-weight:600; letter-spacing:.4mm; color:var(--tinta); opacity:.62; text-transform:uppercase; margin:0 0 1mm; }

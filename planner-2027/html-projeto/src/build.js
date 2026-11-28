@@ -27,27 +27,35 @@ FERIADOS[ymd(PASCOA)] = "Páscoa";
 
 const DIAS_SEMANA = ["SEGUNDA", "TERÇA", "QUARTA", "QUINTA", "SEXTA", "SÁBADO", "DOMINGO"];
 
-// ---------- roda da vida (SVG estático) ----------
+// ---------- roda da vida (SVG estático, 10 setores) ----------
+const SETORES_RODA = ["Saúde física", "Saúde emocional", "Família", "Relacionamentos e amizades", "Espiritualidade e propósito", "Desenvolvimento pessoal", "Finanças pessoais", "Lazer e descanso", "Trabalho e realização profissional", "Qualidade de vida"];
+const CICLO_CORES = ["#246B64", "#D33683", "#ED8749"];
 function rodaSVG() {
-  const setores = ["Saúde", "Família", "Relacionamentos", "Escola/Carreira", "Financeiro", "Desenvolvimento pessoal", "Lazer", "Espiritualidade"];
-  const n = setores.length, cx = 120, cy = 100, rMax = 130, aneis = [2, 4, 6, 8, 10];
+  const setores = SETORES_RODA;
+  const n = setores.length, cx = 150, cy = 145, rMax = 118;
   let g = "";
-  aneis.forEach(v => {
+  for (let v = 1; v <= 10; v++) {
     const r = rMax * (v / 10);
-    g += `<circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="#D8C6AE" stroke-width="1"/>`;
-    g += `<text x="${cx}" y="${cy - r - 3}" text-anchor="middle" font-family="Montserrat,sans-serif" font-size="7" fill="#2E2420" opacity=".55">${v}</text>`;
-  });
+    g += `<circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="#D8C6AE" stroke-width=".7"/>`;
+  }
+  for (let v = 1; v <= 10; v++) {
+    g += `<text x="${cx}" y="${cy - rMax * (v / 10) + 3}" text-anchor="middle" font-family="Montserrat,sans-serif" font-size="7" fill="#2E2420" opacity=".6">${v}</text>`;
+  }
   for (let k = 0; k < n; k++) {
     const ang = (Math.PI * 2 * k / n) - Math.PI / 2;
     const x2 = cx + rMax * Math.cos(ang), y2 = cy + rMax * Math.sin(ang);
-    g += `<line x1="${cx}" y1="${cy}" x2="${x2}" y2="${y2}" stroke="#D8C6AE" stroke-width="1"/>`;
-    const labelR = rMax + 16;
+    const cor = CICLO_CORES[k % CICLO_CORES.length];
+    g += `<line x1="${cx}" y1="${cy}" x2="${x2}" y2="${y2}" stroke="${cor}" stroke-width="1.2" opacity=".85"/>`;
+    const labelR = rMax + 20;
     const lx = cx + labelR * Math.cos(ang), ly = cy + labelR * Math.sin(ang);
     const words = setores[k].split(" ");
     const tspans = words.map((w, wi) => `<tspan x="${lx}" dy="${wi === 0 ? 0 : 9}">${w}</tspan>`).join("");
-    g += `<text x="${lx}" y="${ly}" text-anchor="middle" font-family="Montserrat,sans-serif" font-size="8.5" font-weight="600" fill="#2E2420">${tspans}</text>`;
+    g += `<text x="${lx}" y="${ly}" text-anchor="middle" font-family="Montserrat,sans-serif" font-size="7.3" font-weight="600" fill="#2E2420">${tspans}</text>`;
   }
-  return `<svg width="360" height="320" viewBox="0 0 360 320"><g transform="translate(40,20)">${g}</g></svg>`;
+  return `<svg width="420" height="400" viewBox="0 0 420 400" style="width:72mm; height:68.5mm; display:block;"><g transform="translate(60,55)">${g}</g></svg>`;
+}
+function rodaLista() {
+  return SETORES_RODA.map((s, i) => `<div style="display:flex; align-items:baseline; gap:1.6mm; margin-bottom:2.2mm;"><span class="corpo-medium">${i + 1}. ${s}:</span><span class="campo" style="flex:1; height:auto;"></span></div>`).join("\n");
 }
 
 // ---------- tabela de pilares ----------
@@ -122,8 +130,9 @@ const paginas = [];
 
 paginas.push(pag("unica", `
   <img src="assets/paisley/paisley-frente.png" alt="" style="position:absolute; inset:0; width:100%; height:100%; object-fit:cover;">
-  <div style="position:absolute; top:16mm; left:0; right:0; text-align:center; font-family:'Montserrat',sans-serif; font-size:4.2mm; font-weight:600; color:var(--laranja);">2027</div>
-  <div class="frase-capa" style="position:absolute; top:44%; left:24mm; right:24mm; text-align:center;">É justo que muito custe<br>o que muito vale!</div>
+  <div style="position:absolute; top:16mm; left:0; right:0; text-align:center; font-family:'Montserrat',sans-serif; font-size:4.4mm; font-weight:600; letter-spacing:1.2mm; color:var(--vinho);">2027</div>
+  <div class="frase-capa" style="position:absolute; top:43%; left:20mm; right:20mm; text-align:center;">É justo que muito custe<br>o que muito vale.</div>
+  <div class="assinatura" style="position:absolute; bottom:18mm; left:0; right:0; text-align:center;">@nasaladadiretora</div>
 `).replace('class="pagina unica"', 'class="pagina unica" style="padding:0;"'));
 
 paginas.push(pag("impar", `
@@ -167,10 +176,102 @@ paginas.push(pag("impar", `
 `));
 
 paginas.push(pag("par", `
-  <div class="eyebrow">Parte 1 — Eu, além da direção</div>
+  <div class="corner" style="right:-2mm; top:-2mm; width:40mm; opacity:.9;"><img src="assets/paisley/paisley-verso.png"></div>
   <div class="titulo-secao" style="margin-bottom:2.5mm;">Minha roda da vida</div>
-  <p class="corpo" style="max-width:125mm; margin-bottom:3mm;">Pinte cada fatia até o número que representa o quanto você está satisfeita com essa área hoje. Quanto mais perto do centro, menos satisfeita; quanto mais perto da borda, mais satisfeita.</p>
-  <div style="display:flex; justify-content:center;">${rodaSVG()}</div>
+  <p class="corpo" style="max-width:150mm; margin-bottom:2.5mm;">A vida é feita de diferentes áreas que, juntas, influenciam nosso bem-estar. Nem todas estarão em equilíbrio o tempo inteiro, e tudo bem. O importante é reconhecer quais precisam de mais cuidado neste momento.</p>
+  <p class="corpo-medium" style="color:var(--vinho); margin-bottom:3mm;">Avalie de 0 a 10 o quanto você está satisfeita com cada área da sua vida.</p>
+  <div style="display:flex; gap:6mm; align-items:flex-start;">
+    <div style="flex:none;">${rodaSVG()}</div>
+    <div style="flex:1; padding-top:4mm;">${rodaLista()}</div>
+  </div>
+  <p class="corpo-medium" style="color:var(--vinho); margin:3mm 0 1.6mm;">Depois de preencher sua roda, reflita:</p>
+  <p class="corpo-medium" style="margin-bottom:1mm;">Qual área está pedindo mais atenção?</p>
+  <div class="campo" style="margin-bottom:1mm;"></div>
+  <p class="corpo-medium" style="margin:2.2mm 0 1mm;">Qual pequena atitude posso tomar para melhorá-la?</p>
+  <div class="campo"></div>
+`));
+
+paginas.push(pag("impar", `
+  <div class="corner" style="left:-2mm; top:-2mm; width:17mm; opacity:.9;"><img src="assets/paisley/paisley-frente.png"></div>
+  <div class="corner" style="right:-3mm; bottom:-3mm; width:40mm; opacity:.9;"><img src="assets/paisley/paisley-verso.png"></div>
+  <div class="titulo-secao" style="margin:13mm 0 3.5mm;">Meus sonhos<br>e inspirações</div>
+  <p class="corpo" style="max-width:155mm; margin-bottom:1.5mm;">Nem tudo precisa ser uma meta com prazo e resultado. Algumas coisas começam como uma vontade, uma ideia, uma viagem que desejamos fazer, um lugar que queremos conhecer ou uma experiência que sonhamos viver.</p>
+  <p class="corpo" style="max-width:155mm; margin-bottom:4.5mm;">Esta página é um espaço para imaginar sem precisar resolver como tudo vai acontecer.</p>
+  <p class="corpo-medium" style="color:var(--vinho); margin-bottom:1.6mm;">O que eu desejo viver, conhecer, aprender ou conquistar?</p>
+  <p class="corpo" style="margin-bottom:5mm;">Cole imagens, escreva palavras, faça desenhos e registre tudo aquilo que representa a vida que você deseja construir.</p>
+  <p class="epigrafe" style="position:absolute; left:13mm; bottom:14mm;">Permita-se sonhar com coisas que não tenham nenhuma relação com a sua escola.</p>
+`));
+
+paginas.push(pag("par", `
+  <div class="corner" style="left:-3mm; top:-3mm; width:14mm; opacity:.9;"><img src="assets/paisley/paisley-frente.png"></div>
+  <div class="titulo-secao" style="margin:11mm 0 2mm; font-size:8mm;">Minhas metas<br>pessoais para 2027</div>
+  <p class="corpo" style="max-width:150mm; margin-bottom:.8mm;">Sonhos nos inspiram. Metas nos ajudam a transformar desejos em realidade. Mas não precisamos transformar cada área da vida em uma lista interminável de obrigações.</p>
+  <p class="corpo-medium" style="color:var(--vinho); margin-bottom:2mm;">Escolha até três metas pessoais que realmente façam sentido para você neste momento.</p>
+  ${[1, 2, 3].map(n => `
+  <div style="border-left:1mm solid ${CICLO_CORES[(n - 1) % 3]}; padding-left:3mm; margin-bottom:2mm;">
+    <div class="h1" style="color:${CICLO_CORES[(n - 1) % 3]}; margin-bottom:1mm; font-size:5.8mm;">META ${n}</div>
+    <div style="display:flex; gap:2mm; margin-bottom:1mm;"><span class="corpo-medium" style="flex:none;">O que desejo conquistar?</span><span class="campo" style="flex:1; height:auto;"></span></div>
+    <div style="display:flex; gap:2mm; margin-bottom:1mm;"><span class="corpo-medium" style="flex:none;">Por que isso é importante para mim?</span><span class="campo" style="flex:1; height:auto;"></span></div>
+    <div style="display:flex; gap:2mm;"><span class="corpo-medium" style="flex:none;">Qual será meu primeiro passo?</span><span class="campo" style="flex:1; height:auto;"></span></div>
+    <div style="display:flex; gap:2mm; margin-top:1mm;"><span class="corpo-medium" style="color:var(--vinho); flex:none;">Prazo: ___/___/___</span></div>
+  </div>`).join("")}
+  <p class="epigrafe" style="text-align:center;">Não é sobre fazer tudo. É sobre avançar na direção do que realmente importa.</p>
+`));
+
+paginas.push(pag("impar", `
+  <div class="corner" style="right:-2mm; top:-2mm; width:50mm; opacity:.9;"><img src="assets/paisley/paisley-verso.png"></div>
+  <div class="titulo-secao" style="margin-bottom:3mm;"><span class="acento">Eu também</span><br>preciso de cuidado</div>
+  <p class="corpo" style="max-width:150mm; margin-bottom:1mm;">Cuidar de uma escola exige presença, responsabilidade e dedicação. Mas nenhuma dessas responsabilidades elimina a necessidade de cuidar de si mesma. Seu descanso não precisa ser conquistado depois de terminar todas as tarefas. Sua saúde não pode ser sempre o último compromisso da agenda.</p>
+  <p class="corpo-medium" style="color:var(--verde); margin-bottom:4mm;">Cuidar de você também faz parte do seu planejamento.</p>
+  ${[
+    "O que me faz bem e quero fazer com mais frequência?",
+    "Quais sinais mostram que estou ultrapassando meus limites?",
+    "O que preciso aprender a dizer não?",
+    "Quais cuidados comigo quero priorizar em 2027?",
+    "Um compromisso que assumo com meu bem-estar:"
+  ].map(q => `<div style="display:flex; gap:2mm; margin-bottom:3mm;"><span style="flex:none; width:1mm; background:var(--coral);">&nbsp;</span><div style="flex:1;"><p class="corpo-medium" style="margin-bottom:1mm;">${q}</p><div class="campo"></div></div></div>`).join("")}
+`));
+
+paginas.push(pag("par", `
+  <div class="corner" style="left:-3mm; top:-3mm; width:14mm; opacity:.9;"><img src="assets/paisley/paisley-frente.png"></div>
+  <div class="titulo-secao" style="margin:11mm 0 2.5mm;">Pequenos hábitos,<br><span class="acento">grandes mudanças</span></div>
+  <p class="corpo" style="max-width:150mm; margin-bottom:1mm;">Nem sempre são as grandes decisões que transformam nossa vida. Muitas vezes, são as pequenas atitudes que conseguimos repetir, mesmo nos dias comuns, que nos aproximam de quem desejamos ser.</p>
+  <p class="corpo" style="max-width:150mm; margin-bottom:4mm;">Pense em hábitos simples, possíveis e alinhados à sua realidade.</p>
+  <div style="display:flex; gap:9mm;">
+    <div style="flex:1;">
+      <p class="h2" style="color:var(--verde); margin-bottom:3mm;">Três hábitos que quero<br>cultivar em 2027</p>
+      ${[1, 2, 3].map(n => `<div style="margin-bottom:4mm;"><div style="display:flex; align-items:baseline; gap:2mm;"><span class="h1" style="color:${CICLO_CORES[(n - 1) % 3]};">0${n}.</span><span class="campo" style="flex:1; height:auto;"></span></div><p class="legenda" style="opacity:.6; margin:1.5mm 0 .6mm;">Por que quero cultivá-lo?</p><div class="campo"></div></div>`).join("")}
+    </div>
+    <div style="flex:1;">
+      <p class="h2" style="color:var(--verde); margin-bottom:1.5mm;">Meu acompanhamento<br>ao longo do ano</p>
+      <p class="corpo" style="margin-bottom:1.5mm;">Marque os meses em que conseguiu praticar cada hábito com regularidade.</p>
+      ${[["JAN", "FEV", "MAR", "ABR", "MAI", "JUN"], ["JUL", "AGO", "SET", "OUT", "NOV", "DEZ"]].map(meses => `
+      <table style="width:100%; border-collapse:collapse; margin-bottom:1.5mm;">
+        <thead><tr style="background:var(--coral);">
+          <td class="legenda" style="color:#fff; padding:1.4mm 2mm;">Hábito</td>
+          ${meses.map(m => `<td class="legenda" style="color:#fff; padding:1.4mm; text-align:center;">${m}</td>`).join("")}
+        </tr></thead>
+        <tbody>${[1, 2, 3].map(n => `<tr><td class="corpo-medium" style="padding:1.6mm 2mm; border-bottom:.3mm solid var(--linha);">0${n}</td>${meses.map(() => `<td style="padding:1.6mm; border-bottom:.3mm solid var(--linha); text-align:center;"><span style="display:inline-block; width:3mm; height:3mm; border:.3mm solid var(--linha);"></span></td>`).join("")}</tr>`).join("")}</tbody>
+      </table>`).join("")}
+    </div>
+  </div>
+  <p class="epigrafe" style="text-align:center;">Constância não é fazer perfeitamente. É continuar, mesmo quando precisamos recomeçar.</p>
+`));
+
+paginas.push(pag("impar", `
+  <div class="corner" style="left:-2mm; top:-2mm; width:17mm; opacity:.9;"><img src="assets/paisley/paisley-frente.png"></div>
+  <div class="corner" style="right:-3mm; bottom:-3mm; width:30mm; opacity:.9;"><img src="assets/paisley/paisley-verso.png"></div>
+  <div class="titulo-secao" style="margin:13mm 0 3mm;">Meu compromisso<br>comigo mesma</div>
+  <p class="corpo" style="max-width:150mm; margin-bottom:1mm;">Antes de começar a planejar a escola, quero que você faça um último exercício. Pense em tudo o que escreveu até aqui: seus sonhos, suas necessidades, seus limites, suas metas e a mulher que deseja ser.</p>
+  <p class="corpo-medium" style="margin-bottom:4mm;">Agora, transforme essas reflexões em um compromisso pessoal.</p>
+  <p class="h1" style="color:var(--vinho); margin-bottom:2.5mm;">Em 2027, eu me comprometo a…</p>
+  ${["Cuidar mais de:", "Dedicar tempo para:", "Respeitar:", "Ter coragem de:", "Não deixar para depois:"].map(l => `<div style="display:flex; gap:2mm; margin-bottom:2mm;"><span class="corpo-medium" style="color:var(--verde); flex:none;">${l}</span><span class="campo" style="flex:1; height:auto;"></span></div>`).join("")}
+  <p class="h2" style="margin:4mm 0 2mm;">Uma promessa que faço a mim mesma:</p>
+  <div class="campo" style="margin-bottom:1.5mm;"></div><div class="campo" style="margin-bottom:1.5mm;"></div><div class="campo" style="margin-bottom:4mm;"></div>
+  <div style="display:flex; gap:12mm; max-width:140mm;">
+    <span class="corpo-medium">Data: ___/___/2027</span>
+    <span class="corpo-medium">Assinatura: ______________</span>
+  </div>
 `));
 
 paginas.push(pag("impar", `
