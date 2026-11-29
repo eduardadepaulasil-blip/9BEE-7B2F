@@ -389,7 +389,6 @@ paginas.push(semanalAltA(new Date(2027, 0, 4)));
   const linhaH = "display:block; width:100%; height:5.4mm; margin-bottom:1.2mm;";
   const tituloRow = (cor, texto) => `<div class="h2" style="color:${cor}; margin-bottom:1.5mm;">${texto}</div>`;
   paginas.push(pag("par", `
-  ${ornamento("paisley_pequeno_1.png", "bottom:2mm; right:2mm; width:15mm;")}
   <div style="display:flex; flex-direction:column; height:100%;">
     <div class="h1" style="color:var(--verde); margin-bottom:2.5mm; flex:none;">Fechamento de janeiro</div>
     <div style="flex:1; min-height:0; display:flex; flex-direction:column; justify-content:space-between;">
