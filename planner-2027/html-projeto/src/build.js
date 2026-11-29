@@ -75,20 +75,9 @@ function rodaLista() {
   return SETORES_RODA.map((s, i) => `<div style="display:flex; align-items:baseline; gap:1.6mm; margin-bottom:2.2mm;"><span class="corpo-medium" style="flex:none;">${i + 1}. ${s}:</span>${campo("flex:1; height:auto;")}</div>`).join("\n");
 }
 
-// ---------- tabela de pilares ----------
+// ---------- roda dos pilares da gestão escolar ----------
 const PILARES = ["Pedagógico", "Administrativo", "Financeiro", "Gestão de pessoas", "Estrutura física", "Comunicação", "Marketing e captação", "Relacionamento com as famílias"];
-function pilaresRows() {
-  const notaH = "height:5.4mm; width:9mm; text-align:center;";
-  const acaoH = "display:block; width:100%; height:5.4mm;";
-  return PILARES.map((p, i) => `<tr>
-      <td class="corpo-medium" style="padding:1.2mm 2mm 1.2mm 0; border-bottom:.35mm solid var(--linha); color:${CICLO_CORES[i % 3]};">${p}</td>
-      <td style="padding:1.2mm 1.8mm; border-bottom:.35mm solid var(--linha); text-align:center;">${campo(notaH)}</td>
-      <td style="padding:1.2mm 1.8mm; border-bottom:.35mm solid var(--linha); text-align:center;">${campo(notaH)}</td>
-      <td style="padding:1.2mm 1.8mm; border-bottom:.35mm solid var(--linha); text-align:center;">${campo(notaH)}</td>
-      <td style="padding:1.2mm 1.8mm; border-bottom:.35mm solid var(--linha);">${campo(acaoH)}</td>
-    </tr>`).join("\n");
-}
-function rodaPilaresSVG() { return construirRodaSVG(PILARES, 46, 43.8); }
+function rodaPilaresSVG() { return construirRodaSVG(PILARES, 86, 81.9); }
 
 // ---------- tabela genérica em branco (linhas e colunas totalmente preenchíveis) ----------
 function tabelaBranco(cols, n, headerBg) {
@@ -498,30 +487,30 @@ paginas.push(pag("impar", `
 // 15 — RODA DOS PILARES DA GESTÃO ESCOLAR
 paginas.push(pag("par", `
   <div style="display:flex; flex-direction:column; height:100%;">
-    <div class="titulo-secao" style="color:var(--verde); margin-bottom:1.6mm; flex:none;">Roda dos pilares<br>da gestão escolar</div>
-    <div style="display:flex; gap:5mm; align-items:center; margin-bottom:1.6mm; flex:none;">
+    <div class="titulo-secao" style="color:var(--verde); margin-bottom:1.4mm; flex:none;">Roda dos pilares<br>da gestão escolar</div>
+    <p class="corpo" style="margin-bottom:2.4mm; flex:none;">Avalie cada pilar de 0 a 10 no início, no meio e no final do ano, e registre uma ação concreta para evoluir. Use a roda para visualizar, de relance, o equilíbrio da sua gestão.</p>
+    <div style="display:flex; gap:6mm; align-items:flex-start; flex:1; min-height:0;">
       <div style="flex:none;">${rodaPilaresSVG()}</div>
-      <div style="flex:1;">
-        <p class="corpo" style="margin-bottom:.8mm;">Uma gestão escolar eficiente exige atenção a diferentes áreas. Quando um dos pilares é negligenciado, toda a estrutura da escola pode ser impactada.</p>
-        <p class="corpo" style="margin-bottom:.8mm;">Use a roda para visualizar, de relance, como cada pilar está hoje — e a tabela abaixo para registrar a nota e a ação em cada um dos três momentos do ano.</p>
-        <p class="corpo" style="margin-bottom:0;">Avalie cada pilar de 0 a 10 no início, no meio e no final do ano. Registre uma ação concreta para evoluir em cada área.</p>
+      <div style="flex:1; min-width:0;">
+        <div style="display:flex; gap:2mm; margin-bottom:1mm; padding-right:1mm;">
+          <span style="flex:1;"></span>
+          <span class="legenda" style="width:9mm; text-align:center; opacity:.6; font-size:2.4mm;">INÍ.</span>
+          <span class="legenda" style="width:9mm; text-align:center; opacity:.6; font-size:2.4mm;">MEIO</span>
+          <span class="legenda" style="width:9mm; text-align:center; opacity:.6; font-size:2.4mm;">FIM</span>
+        </div>
+        ${PILARES.map((p, i) => `
+        <div style="margin-bottom:2.3mm;">
+          <div style="display:flex; align-items:baseline; gap:2mm;">
+            <span class="corpo-medium" style="color:${CICLO_CORES[i % 3]}; flex:1;">${p}</span>
+            ${campo("width:9mm; height:auto; text-align:center;")}
+            ${campo("width:9mm; height:auto; text-align:center;")}
+            ${campo("width:9mm; height:auto; text-align:center;")}
+          </div>
+          ${campo("display:block; width:100%; height:auto; margin-top:.6mm;", "uma ação para evoluir")}
+        </div>`).join("")}
       </div>
     </div>
-    <table style="width:100%; border-collapse:collapse; flex:none;">
-      <thead><tr style="background:var(--verde);">
-        <td class="legenda" style="color:#fff; padding:1.3mm 1.6mm 1.3mm 0;">Pilar</td>
-        <td class="legenda" style="color:#fff; padding:1.3mm; text-align:center;">Início</td>
-        <td class="legenda" style="color:#fff; padding:1.3mm; text-align:center;">Meio</td>
-        <td class="legenda" style="color:#fff; padding:1.3mm; text-align:center;">Final</td>
-        <td class="legenda" style="color:#fff; padding:1.3mm;">Uma ação para evoluir</td>
-      </tr></thead>
-      <tbody>${pilaresRows()}</tbody>
-    </table>
-    <div style="display:flex; gap:8mm; margin-top:1.6mm; flex:none;">
-      <div style="flex:1;"><p class="corpo-medium" style="margin-bottom:.6mm;">Qual pilar exige minha atenção imediata?</p>${campo("display:block; width:100%; height:5mm;")}</div>
-      <div style="flex:1;"><p class="corpo-medium" style="margin-bottom:.6mm;">Qual será minha primeira ação?</p>${campo("display:block; width:100%; height:5mm;")}</div>
-    </div>
-    <p class="epigrafe" style="margin-top:2mm; flex:none;">Uma escola estruturada não depende de uma única área funcionando bem, mas do equilíbrio entre todos os seus pilares.</p>
+    <p class="epigrafe" style="margin-top:1mm; flex:none;">Uma escola estruturada não depende de uma única área funcionando bem, mas do equilíbrio entre todos os seus pilares.</p>
   </div>
 `));
 

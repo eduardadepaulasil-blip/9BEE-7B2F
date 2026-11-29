@@ -233,11 +233,14 @@ para que tudo coubesse sem cortes.
   (já aprovadas), o Calendário anual passou de página ímpar para par.
 - **Roda dos pilares da gestão escolar**: ganhou uma roda circular de verdade
   (mesmo princípio da roda da vida — 8 eixos, um por pilar, escala de 0 a
-  10), ao lado do texto de introdução. A tabela com Início/Meio/Fim/Ação
-  continua abaixo, para os três registros ao longo do ano; a roda é o
-  retrato visual rápido. Extraí a lógica do SVG da roda da vida para uma
-  função única (`construirRodaSVG`) reaproveitada pelas duas páginas, com
-  tamanhos físicos diferentes.
+  10), extraindo a lógica do SVG da roda da vida para uma função única
+  (`construirRodaSVG`) reaproveitada pelas duas páginas, com tamanhos
+  físicos diferentes. Depois de aprovada, a página foi refeita para dar
+  destaque à roda (o item mais importante da página, a pedido): ela cresceu
+  para 86mm — maior até que a da roda da vida — e a antiga tabela de 5
+  colunas (Pilar/Início/Meio/Fim/Ação) virou uma lista ao lado da roda, um
+  item por pilar, com os três campos de nota (Início/Meio/Fim) e a ação
+  para evoluir logo abaixo de cada um.
 - **Roda da vida maior**: voltou de 62×59mm para 70×66,7mm (ainda cabe com
   folga depois dos cortes de espaçamento desta rodada).
 - **Ornamentos "flutuando sozinhos" corrigidos**: nas páginas "Minha palavra
