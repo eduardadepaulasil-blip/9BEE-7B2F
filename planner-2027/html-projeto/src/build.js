@@ -47,8 +47,7 @@ function campoArea(styleExtra = "") {
 
 // ---------- roda da vida (SVG estático, 10 setores) ----------
 const SETORES_RODA = ["Saúde física", "Saúde emocional", "Família", "Relacionamentos e amizades", "Espiritualidade e propósito", "Desenvolvimento pessoal", "Finanças pessoais", "Lazer e descanso", "Trabalho e realização profissional", "Qualidade de vida"];
-function rodaSVG() {
-  const setores = SETORES_RODA;
+function construirRodaSVG(setores, larguraMM, alturaMM) {
   const n = setores.length, cx = 150, cy = 145, rMax = 118;
   let g = "";
   for (let v = 1; v <= 10; v++) {
@@ -69,25 +68,27 @@ function rodaSVG() {
     const tspans = words.map((w, wi) => `<tspan x="${lx}" dy="${wi === 0 ? 0 : 9}">${w}</tspan>`).join("");
     g += `<text x="${lx}" y="${ly}" text-anchor="middle" font-family="Montserrat,sans-serif" font-size="7.3" font-weight="600" fill="#2E2420">${tspans}</text>`;
   }
-  return `<svg width="420" height="400" viewBox="0 0 420 400" style="width:62mm; height:59mm; display:block;"><g transform="translate(60,55)">${g}</g></svg>`;
+  return `<svg width="420" height="400" viewBox="0 0 420 400" style="width:${larguraMM}mm; height:${alturaMM}mm; display:block;"><g transform="translate(60,55)">${g}</g></svg>`;
 }
+function rodaSVG() { return construirRodaSVG(SETORES_RODA, 70, 66.7); }
 function rodaLista() {
   return SETORES_RODA.map((s, i) => `<div style="display:flex; align-items:baseline; gap:1.6mm; margin-bottom:2.2mm;"><span class="corpo-medium" style="flex:none;">${i + 1}. ${s}:</span>${campo("flex:1; height:auto;")}</div>`).join("\n");
 }
 
 // ---------- tabela de pilares ----------
+const PILARES = ["Pedagógico", "Administrativo", "Financeiro", "Gestão de pessoas", "Estrutura física", "Comunicação", "Marketing e captação", "Relacionamento com as famílias"];
 function pilaresRows() {
-  const pilares = ["Pedagógico", "Administrativo", "Financeiro", "Gestão de pessoas", "Estrutura física", "Comunicação", "Marketing e captação", "Relacionamento com as famílias"];
-  const notaH = "height:6mm; width:9mm; text-align:center;";
-  const acaoH = "display:block; width:100%; height:6mm;";
-  return pilares.map((p, i) => `<tr>
-      <td class="corpo-medium" style="padding:1.5mm 2mm 1.5mm 0; border-bottom:.35mm solid var(--linha); color:${CICLO_CORES[i % 3]};">${p}</td>
-      <td style="padding:1.5mm 1.8mm; border-bottom:.35mm solid var(--linha); text-align:center;">${campo(notaH)}</td>
-      <td style="padding:1.5mm 1.8mm; border-bottom:.35mm solid var(--linha); text-align:center;">${campo(notaH)}</td>
-      <td style="padding:1.5mm 1.8mm; border-bottom:.35mm solid var(--linha); text-align:center;">${campo(notaH)}</td>
-      <td style="padding:1.5mm 1.8mm; border-bottom:.35mm solid var(--linha);">${campo(acaoH)}</td>
+  const notaH = "height:5.4mm; width:9mm; text-align:center;";
+  const acaoH = "display:block; width:100%; height:5.4mm;";
+  return PILARES.map((p, i) => `<tr>
+      <td class="corpo-medium" style="padding:1.2mm 2mm 1.2mm 0; border-bottom:.35mm solid var(--linha); color:${CICLO_CORES[i % 3]};">${p}</td>
+      <td style="padding:1.2mm 1.8mm; border-bottom:.35mm solid var(--linha); text-align:center;">${campo(notaH)}</td>
+      <td style="padding:1.2mm 1.8mm; border-bottom:.35mm solid var(--linha); text-align:center;">${campo(notaH)}</td>
+      <td style="padding:1.2mm 1.8mm; border-bottom:.35mm solid var(--linha); text-align:center;">${campo(notaH)}</td>
+      <td style="padding:1.2mm 1.8mm; border-bottom:.35mm solid var(--linha);">${campo(acaoH)}</td>
     </tr>`).join("\n");
 }
+function rodaPilaresSVG() { return construirRodaSVG(PILARES, 46, 43.8); }
 
 // ---------- tabela genérica em branco (linhas e colunas totalmente preenchíveis) ----------
 function tabelaBranco(cols, n, headerBg) {
@@ -317,8 +318,8 @@ paginas.push(pag("impar", `
 
 // 7 — MINHA PALAVRA PARA 2027
 paginas.push(pag("par", `
-  ${ornamento("paisley_pequeno_1.png", "top:2mm; left:2mm; width:16mm;")}
-  ${ornamento("paisley_pequeno_2.png", "bottom:2mm; right:2mm; width:16mm;")}
+  ${ornamento("ramo_esquerdo.png", "top:-1mm; left:-1mm; width:20mm;")}
+  ${ornamento("ramo_direito.png", "bottom:-1mm; right:-1mm; width:20mm;")}
   <div style="display:flex; flex-direction:column; height:100%; position:relative;">
     <div class="titulo-secao" style="text-align:center; margin-bottom:2.5mm; flex:none;">Minha palavra para 2027</div>
     <p class="corpo" style="max-width:150mm; margin:0 auto 1mm; text-align:center; flex:none;">Se você pudesse escolher uma palavra para orientar suas decisões, atitudes e prioridades durante este ano, qual seria?</p>
@@ -444,7 +445,7 @@ paginas.push(pag("impar", `
 
 // 13 — MINHA IDENTIDADE COMO LÍDER
 paginas.push(pag("par", `
-  ${ornamento("paisley_pequeno_2.png", "top:-1mm; right:-1mm; width:20mm;")}
+  ${ornamento("canto_superior_direito.png", "top:-2mm; right:-2mm; width:28mm;")}
   <div style="display:flex; flex-direction:column; height:100%;">
     <div class="eyebrow" style="flex:none;">Parte 2 — A escola que eu quero construir</div>
     <div class="titulo-secao" style="color:var(--vinho); margin-bottom:3mm; flex:none;">Minha identidade<br>como líder</div>
@@ -496,11 +497,16 @@ paginas.push(pag("impar", `
 
 // 15 — RODA DOS PILARES DA GESTÃO ESCOLAR
 paginas.push(pag("par", `
-  ${ornamento("ramo_direito.png", "bottom:-2mm; right:2mm; width:22mm;")}
   <div style="display:flex; flex-direction:column; height:100%;">
     <div class="titulo-secao" style="color:var(--verde); margin-bottom:1.6mm; flex:none;">Roda dos pilares<br>da gestão escolar</div>
-    <p class="corpo" style="margin-bottom:.8mm; flex:none;">Uma gestão escolar eficiente exige atenção a diferentes áreas. Quando um dos pilares é negligenciado, toda a estrutura da escola pode ser impactada.</p>
-    <p class="corpo" style="margin-bottom:1.6mm; flex:none;">Avalie cada pilar de 0 a 10 no início, no meio e no final do ano. Registre uma ação concreta para evoluir em cada área.</p>
+    <div style="display:flex; gap:5mm; align-items:center; margin-bottom:1.6mm; flex:none;">
+      <div style="flex:none;">${rodaPilaresSVG()}</div>
+      <div style="flex:1;">
+        <p class="corpo" style="margin-bottom:.8mm;">Uma gestão escolar eficiente exige atenção a diferentes áreas. Quando um dos pilares é negligenciado, toda a estrutura da escola pode ser impactada.</p>
+        <p class="corpo" style="margin-bottom:.8mm;">Use a roda para visualizar, de relance, como cada pilar está hoje — e a tabela abaixo para registrar a nota e a ação em cada um dos três momentos do ano.</p>
+        <p class="corpo" style="margin-bottom:0;">Avalie cada pilar de 0 a 10 no início, no meio e no final do ano. Registre uma ação concreta para evoluir em cada área.</p>
+      </div>
+    </div>
     <table style="width:100%; border-collapse:collapse; flex:none;">
       <thead><tr style="background:var(--verde);">
         <td class="legenda" style="color:#fff; padding:1.3mm 1.6mm 1.3mm 0;">Pilar</td>
@@ -740,7 +746,7 @@ paginas.push(pag("par", `
 `));
 
 // 24 — CALENDÁRIO ANUAL 2027
-paginas.push(pag("impar", `
+paginas.push(pag("par", `
   <div style="display:flex; flex-direction:column; height:100%;">
     <div style="display:flex; align-items:baseline; gap:3mm; margin-bottom:3mm; flex:none;">
       <div class="h1" style="color:var(--vinho);">Calendário anual</div>
@@ -750,6 +756,22 @@ paginas.push(pag("impar", `
       ${[...Array(12)].map((_, i) => miniMes(i)).join("")}
     </div>
     <p class="legenda" style="opacity:.6; margin-top:2.5mm; flex:none;">Em vinho, os feriados nacionais já considerados neste planner.</p>
+  </div>
+`));
+
+// 25 — CALENDÁRIO ESCOLAR (cole o seu)
+paginas.push(pag("impar", `
+  ${ornamento("canto_superior_direito.png", "top:-2mm; right:-2mm; width:30mm;")}
+  <div style="display:flex; flex-direction:column; height:100%;">
+    <div class="titulo-secao" style="color:var(--laranja); margin-bottom:2.5mm; flex:none;">Calendário escolar</div>
+    <p class="corpo" style="max-width:170mm; margin-bottom:3mm; flex:none;">Cada escola tem o seu próprio calendário letivo. Cole aqui o calendário oficial da sua instituição ou registre abaixo as datas que não podem passar despercebidas.</p>
+    <div style="flex:1; min-height:0; background:#F3EFE8; border-radius:4mm; border:.4mm dashed var(--linha); padding:4mm; margin-bottom:3.5mm;">
+      ${campoArea("display:block; width:100%; height:100%; border:none; background:transparent;")}
+    </div>
+    <div class="legenda" style="color:var(--vinho); margin-bottom:2mm; flex:none;">Datas que não posso esquecer</div>
+    <div style="display:grid; grid-template-columns:1fr 1fr; gap:2mm 8mm; flex:none;">
+      ${["Início do ano letivo", "Recesso escolar", "Conselhos de classe", "Reuniões de pais", "Provas e avaliações finais", "Formatura / encerramento"].map(l => `<div style="display:flex; align-items:center; gap:2mm;">${campoCheck()}<span class="corpo-medium" style="flex:none;">${l}:</span>${campo("flex:1; height:auto;")}</div>`).join("")}
+    </div>
   </div>
 `));
 
@@ -827,6 +849,7 @@ const INDICE = [
   { titulo: "Qualidade pedagógica e experiência do aluno", parte: "Parte 2 — A escola que eu quero construir", paginas: 1 },
   { titulo: "Marketing, comunicação e relacionamento", parte: "Parte 2 — A escola que eu quero construir", paginas: 1 },
   { titulo: "Calendário anual 2027", parte: "Parte 2 — A escola que eu quero construir", paginas: 1 },
+  { titulo: "Calendário escolar", parte: "Parte 2 — A escola que eu quero construir", paginas: 1 },
   { titulo: "Abertura de janeiro", parte: "Parte 3 — Meus 12 meses de 2027", paginas: 1 },
   { titulo: "Calendário de janeiro", parte: "Parte 3 — Meus 12 meses de 2027", paginas: 1 },
   { titulo: "Semana de 04 a 10 de janeiro", parte: "Parte 3 — Meus 12 meses de 2027", paginas: 2 },

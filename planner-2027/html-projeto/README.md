@@ -217,18 +217,34 @@ checklists e tabelas pedida. O Calendário anual 2027 (12 mini-calendários)
 foi reposicionado para ser a página 24, no lugar do final da Parte 2, como
 pedido no script mais recente.
 
-**O que ficou de fora**: a página "Calendário escolar" (onde a diretora colava
-o calendário letivo da própria instituição), criada numa rodada anterior a
-pedido, **não está na lista das 24 páginas aprovadas neste script** e foi
-removida da sequência principal. Se ainda fizer sentido, ela pode voltar
-como um apêndice — só avisar.
-
 Cada uma das 24 páginas foi conferida individualmente via `pdftoppm`
 (fidelidade de texto, sequência, estouro de conteúdo, sobreposição de
 ornamento, dimensão física) — alguns ajustes de espaçamento foram
 necessários em "Retrato atual da minha escola", "Roda dos pilares",
 "Planejamento financeiro anual" e "Marketing, comunicação e relacionamento"
 para que tudo coubesse sem cortes.
+
+## Ajustes depois da primeira entrega das 24 páginas
+
+- **Calendário escolar de volta**: a página foi reinserida logo depois do
+  Calendário anual 2027, como página 25 (empurrando a abertura de janeiro e
+  o restante da Parte 3 uma posição adiante). Para a alternância de margem
+  de encadernação continuar correta sem tocar nas páginas do mês de janeiro
+  (já aprovadas), o Calendário anual passou de página ímpar para par.
+- **Roda dos pilares da gestão escolar**: ganhou uma roda circular de verdade
+  (mesmo princípio da roda da vida — 8 eixos, um por pilar, escala de 0 a
+  10), ao lado do texto de introdução. A tabela com Início/Meio/Fim/Ação
+  continua abaixo, para os três registros ao longo do ano; a roda é o
+  retrato visual rápido. Extraí a lógica do SVG da roda da vida para uma
+  função única (`construirRodaSVG`) reaproveitada pelas duas páginas, com
+  tamanhos físicos diferentes.
+- **Roda da vida maior**: voltou de 62×59mm para 70×66,7mm (ainda cabe com
+  folga depois dos cortes de espaçamento desta rodada).
+- **Ornamentos "flutuando sozinhos" corrigidos**: nas páginas "Minha palavra
+  para 2027" e "Minha identidade como líder", os pequenos recortes isolados
+  (`paisley_pequeno_*`) foram trocados por ornamentos que nascem da borda da
+  página (`ramo_*`/`canto_*`), como em todas as outras páginas — o problema
+  era a posição (dentro da margem, sem tocar a borda), não o motivo em si.
 
 ## Pendências antes de qualquer impressão em gráfica real
 
