@@ -250,6 +250,73 @@ para que tudo coubesse sem cortes.
   página (`ramo_*`/`canto_*`), como em todas as outras páginas — o problema
   era a posição (dentro da margem, sem tocar a borda), não o motivo em si.
 
+## Janeiro completo (Parte 3, 17 páginas) — Desenvolvimento dos meses
+
+Antes de construir qualquer mês, foi apresentado e aprovado um mapa completo
+de distribuição de páginas para o ano inteiro de 2027, calculado em cima do
+calendário real (52 semanas + 2 semanas parciais nas pontas do ano, já que
+01/jan/2027 é sexta-feira e 31/dez/2027 também). Estrutura fixa por mês: capa
+(1) + conversa/ferramenta estratégica (2) + calendário (1) + financeiro e
+matrículas (1) + semanas reais do mês (variável) + fechamento (2) +
+preparação do mês seguinte (1). Projeção total: 24 (Partes 1–2) + 200 (12
+meses) + 1 (contracapa) = **225 páginas** — 1 acima das 224 preferenciais da
+diretora, dentro do limite de 226, por ela aprovado.
+
+Janeiro usou exatamente as 17 páginas previstas no mapa:
+
+1. **Capa de janeiro** — página artística, fundo laranja full-bleed (cor do
+   1º trimestre), um círculo verde-petróleo assimétrico, o paisley oficial
+   em grande escala sangrando no canto, nome do mês em minúsculas Montserrat
+   Black gigante, tema estratégico e frase inspiradora. Sem calendário, sem
+   campos — como pedido.
+2. **Na Sala da Diretora · Janeiro** — a conversa/mentoria do mês, com
+   trechos em negrito e cor, e a frase-chave em um quadro colorido.
+3. **Minha escola está preparada?** — a ferramenta estratégica do mês: 7
+   categorias (administrativa, financeira, pessoas, pedagógica, estrutura
+   física, comunicação, marketing) em quadros de fundo suave, 4 itens
+   clicáveis cada, em duas colunas.
+4. **Calendário de janeiro** — modelo já aprovado, com o detalhe na cor do
+   mês (laranja) e 4 linhas de anotações (antes eram 3; havia espaço sobrando).
+5. **Meus números, minhas decisões** — financeiro e matrículas do mês numa
+   só página: indicadores em destaque (Resultado do mês, Saldo final,
+   calculados automaticamente), os 8 + 7 campos da ficha, e a régua mensal
+   de evolução (10 segmentos pintáveis à mão na impressão, com leitura
+   automática ao lado quando os dados existem).
+6–14. **Semanas reais de janeiro** — 01–03/jan (parcial, 1 página,
+   reaproveitando o layout da página direita) + as 4 semanas completas
+   (04–10, 11–17, 18–24, 25–31), cada uma com uma provocação diferente no
+   rodapé da barra "Esta semana".
+15–16. **Fechamento de janeiro** — agora em 2 páginas: Minha gestão (6
+   perguntas) + Pendências na primeira; Minha vida (4 perguntas) +
+   Prioridades de fevereiro + frase final na segunda.
+17. **Preparação de fevereiro** — checklist recorrente de 9 itens + uma
+   grande área colorida para "o que preciso antecipar".
+
+Infraestrutura nova para suportar isso:
+- `pag(cls, inner, estiloExtra)` ganhou um terceiro parâmetro opcional para
+  fundo colorido full-bleed nas capas mensais, sem alterar nenhuma chamada
+  existente.
+- `construirRodaSVG` (já usada pela roda da vida e pela roda dos pilares)
+  permanece a mesma função; nenhuma roda nova foi necessária em janeiro.
+- `semanaParcial()` e a extração de `colunaDia`/`barraLateralSemana` de
+  dentro de `semanalAltA` permitem montar semanas de qualquer tamanho (3,
+  5 ou 7 dias) reaproveitando o mesmo layout — usado agora para a semana de
+  01–03/jan e será usado de novo na última semana de dezembro (27–31, 5
+  dias).
+- Régua de evolução: classe `.segmento` (checkbox estilizado como
+  quadrado pintável) + `reguaEvolucao()` no `build.js` + `janeiroRecalc()`
+  no `app.js`, calculando Resultado do mês, Saldo final e as duas réguas
+  automaticamente a partir dos campos da própria página, só na versão
+  digital.
+- A página "Calendário escolar" (apêndice da Parte 2) permanece como estava.
+
+Conferido: as 17 páginas renderizadas individualmente via `pdftoppm`, a
+alternância de margem de encadernação (par/ímpar) verificada em toda a
+sequência, e os cálculos automáticos testados via Playwright (um bug real
+foi encontrado e corrigido: o listener de `input` comparava a string inteira
+de `className` com uma regex que só casava no início, então nunca disparava
+— corrigido para testar cada classe individualmente via `classList`).
+
 ## Pendências antes de qualquer impressão em gráfica real
 
 - **Cor**: este PDF está em **RGB** (saída padrão do Chromium). Gráficas offset

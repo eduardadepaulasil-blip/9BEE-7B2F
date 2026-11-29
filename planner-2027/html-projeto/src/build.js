@@ -94,6 +94,24 @@ function quadroIndicador(label, cor) {
 function checklistItens(itens) {
   return itens.map(t => `<div style="display:flex; align-items:center; gap:2mm; margin-bottom:1.6mm;">${campoCheck()}<span class="corpo-medium">${t}</span></div>`).join("");
 }
+function quadroChecklist(cor, corClara, titulo, itens) {
+  return `<div style="background:${corClara}; border-radius:2.6mm; padding:2.2mm 2.8mm; margin-bottom:2.4mm;">
+    <div class="legenda" style="color:${cor}; margin-bottom:1.3mm;">${titulo}</div>
+    ${itens.map(t => `<div style="display:flex; align-items:center; gap:1.6mm; margin-bottom:1mm;">${campoCheck()}<span class="corpo-medium" style="font-size:3mm;">${t}</span></div>`).join("")}
+  </div>`;
+}
+// régua de evolução: 10 segmentos pintáveis/clicáveis (0–100%) + leitura numérica,
+// calculada automaticamente via app.js quando os campos-fonte citados existirem, ou preenchida à mão.
+function reguaEvolucao(label, cor, outputClass) {
+  const segmentos = [...Array(10)].map(() => { fieldSeq++; return `<input type="checkbox" class="campo-check segmento" style="--seg-cor:${cor};" data-field="f${fieldSeq}">`; }).join("");
+  return `<div style="margin-bottom:2.6mm;">
+    <div style="display:flex; align-items:baseline; justify-content:space-between; margin-bottom:1mm;">
+      <span class="corpo-medium" style="font-size:3.2mm;">${label}</span>
+      <span class="legenda" style="opacity:.6;">cálculo automático: <output class="${outputClass}" style="font-weight:800; opacity:1; color:${cor};">—</output></span>
+    </div>
+    <div style="display:flex; width:100%;">${segmentos}</div>
+  </div>`;
+}
 
 // ---------- calendário mensal ----------
 // 7 colunas rigorosamente iguais (minmax(0,1fr), não "1fr" puro — isso impede que um
@@ -123,7 +141,7 @@ function calendarioMes(ano, mes) {
 
   const notas = `<div style="flex:none; margin-top:3mm;">`
     + `<div class="legenda" style="color:var(--verde); margin-bottom:1.6mm;">Anotações do mês</div>`
-    + [1, 2, 3].map(() => `<div class="campo" style="margin-bottom:2.2mm;"></div>`).join("") + `</div>`;
+    + [1, 2, 3, 4].map(() => `<div class="campo" style="margin-bottom:2.2mm;"></div>`).join("") + `</div>`;
 
   return `<div style="display:flex; flex-direction:column; height:100%;">${header}${grid}${notas}</div>`;
 }
@@ -156,36 +174,50 @@ function miniMes(mesIdx) {
 const SEMANA_COL_W = "46.5mm";
 function semanaDatas(segunda) { const out = []; for (let i = 0; i < 7; i++) out.push(addDias(segunda, i)); return out; }
 function campoSemana(extra = "") { return campo(`border-bottom-color:var(--cinza-claro); ${extra}`); }
-function cabecalhoDia(d, i) {
+function diaSemanaIdx(d) { return (d.getDay() + 6) % 7; }
+function cabecalhoDia(d) {
   const feriado = FERIADOS[ymd(d)];
   return `<div style="display:flex; align-items:baseline; justify-content:space-between; border-bottom:.35mm solid var(--tinta); padding-bottom:.8mm; margin-bottom:1.8mm;">`
-    + `<span class="legenda" style="color:var(--verde);">${DIAS_SEMANA[i]}</span><span class="numero-data">${String(d.getDate()).padStart(2, "0")}</span></div>`
+    + `<span class="legenda" style="color:var(--verde);">${DIAS_SEMANA[diaSemanaIdx(d)]}</span><span class="numero-data">${String(d.getDate()).padStart(2, "0")}</span></div>`
     + (feriado ? `<div class="feriado-label" style="margin:-1mm 0 1.6mm;">${feriado}</div>` : "");
 }
-function semanalAltA(segunda) {
-  const datasSemana = semanaDatas(segunda);
+function colunaDia(d) {
   const periodos = ["MANHÃ", "TARDE", "NOITE"];
-  function coluna(d, i) {
-    let h = `<div style="flex:0 0 ${SEMANA_COL_W}; min-width:0; padding:0 1.6mm; border-right:.3mm solid var(--cinza-claro); display:flex; flex-direction:column;">${cabecalhoDia(d, i)}`;
-    periodos.forEach((p, pi) => {
-      h += `<div class="legenda" style="opacity:.55; margin:${pi === 0 ? "0" : "1.8mm"} 0 .9mm;">${p}</div>`
-        + `<div style="flex:1; display:flex; flex-direction:column; justify-content:space-between; min-height:0;">`
-        + [0, 1, 2, 3, 4].map(() => campoSemana("display:block; width:100%;")).join("")
-        + `</div>`;
-    });
-    return h + "</div>";
-  }
-  const esquerda = `<section class="pagina par semanal"><div style="display:flex; height:100%;">${[0, 1, 2, 3].map(j => coluna(datasSemana[j], j)).join("")}</div></section>`;
-  const direita = `<section class="pagina impar semanal"><div style="display:flex; height:100%;">`
-    + [4, 5, 6].map(j => coluna(datasSemana[j], j)).join("")
-    + `<div style="flex:1; min-width:0; padding-left:3mm; display:flex; flex-direction:column;">`
+  let h = `<div style="flex:0 0 ${SEMANA_COL_W}; min-width:0; padding:0 1.6mm; border-right:.3mm solid var(--cinza-claro); display:flex; flex-direction:column;">${cabecalhoDia(d)}`;
+  periodos.forEach((p, pi) => {
+    h += `<div class="legenda" style="opacity:.55; margin:${pi === 0 ? "0" : "1.8mm"} 0 .9mm;">${p}</div>`
+      + `<div style="flex:1; display:flex; flex-direction:column; justify-content:space-between; min-height:0;">`
+      + [0, 1, 2, 3, 4].map(() => campoSemana("display:block; width:100%;")).join("")
+      + `</div>`;
+  });
+  return h + "</div>";
+}
+function barraLateralSemana(provocacao) {
+  return `<div style="flex:1; min-width:0; padding-left:3mm; display:flex; flex-direction:column;">`
     + `<div class="h2" style="color:var(--vinho); margin-bottom:3mm;">Esta semana</div>`
     + `<div class="legenda" style="color:var(--vinho); margin-bottom:1mm;">Prioridades</div>${[0, 1, 2, 3].map(() => campoSemana("display:block; margin-bottom:1.4mm;")).join("")}`
     + `<div class="legenda" style="color:var(--vinho); margin:2.4mm 0 1mm;">Delegações</div>${[0, 1, 2, 3].map(() => campoSemana("display:block; margin-bottom:1.4mm;")).join("")}`
     + `<div class="legenda" style="color:var(--vinho); margin:2.4mm 0 1mm;">Pendências</div>`
     + `<div style="flex:1; min-height:0; display:flex; flex-direction:column; justify-content:space-between;">${[0, 1, 2, 3, 4].map(() => campoSemana("display:block;")).join("")}</div>`
-    + `</div></div></section>`;
+    + (provocacao ? `<p class="epigrafe" style="font-size:2.9mm; opacity:.7; margin-top:1.6mm; flex:none;">${provocacao}</p>` : "")
+    + `</div>`;
+}
+function semanalAltA(segunda, provocacao) {
+  const datasSemana = semanaDatas(segunda);
+  const esquerda = `<section class="pagina par semanal"><div style="display:flex; height:100%;">${[0, 1, 2, 3].map(j => colunaDia(datasSemana[j])).join("")}</div></section>`;
+  const direita = `<section class="pagina impar semanal"><div style="display:flex; height:100%;">`
+    + [4, 5, 6].map(j => colunaDia(datasSemana[j])).join("")
+    + barraLateralSemana(provocacao)
+    + `</div></section>`;
   return `<div class="dupla">${esquerda}${direita}</div>`;
+}
+// semana parcial: menos de 7 dias (início ou fim do ano) — cabe numa página só,
+// no mesmo layout da página direita (colunas de dia + barra "Esta semana").
+function semanaParcial(datas, provocacao) {
+  return pag("impar", `<div style="display:flex; height:100%;">`
+    + datas.map(d => colunaDia(d)).join("")
+    + barraLateralSemana(provocacao)
+    + `</div>`);
 }
 
 // ---------- ornamentos paisley: pack oficial, PNG com canal alfa real ----------
@@ -194,7 +226,7 @@ function semanalAltA(segunda) {
 function ornamento(src, style) { return `<img class="orn" src="assets/ornamentos/${src}" style="${style}">`; }
 
 // ---------- montagem das páginas ----------
-function pag(cls, inner) { return `<section class="pagina ${cls}">${inner}</section>`; }
+function pag(cls, inner, estiloExtra) { return `<section class="pagina ${cls}"${estiloExtra ? ` style="${estiloExtra}"` : ""}>${inner}</section>`; }
 
 const paginas = [];
 
@@ -764,15 +796,56 @@ paginas.push(pag("impar", `
   </div>
 `));
 
-// 12 — ABERTURA MENSAL (exemplo: janeiro)
+// 12a — CAPA DE JANEIRO (abertura mensal, artística)
 paginas.push(pag("par", `
-  ${ornamento("canto_superior_esquerdo.png", "top:-4mm; left:-4mm; width:58mm;")}
-  ${ornamento("canto_inferior_direito.png", "bottom:-4mm; right:-4mm; width:58mm;")}
-  <div style="display:flex; flex-direction:column; justify-content:center; height:100%; text-align:center;">
-    <div class="titulo-mes" style="margin-bottom:3mm;">Janeiro</div>
-    <div class="eyebrow">Foco do mês</div>
-    <div class="h1" style="margin-bottom:3mm;">Planejar e preparar.</div>
-    <p class="corpo" style="max-width:130mm; margin:0 auto;">Antes de a correria do ano letivo começar, decida o que vai guiar os próximos doze meses — para a escola e para você.</p>
+  <div style="position:absolute; width:140mm; height:140mm; border-radius:50%; background:var(--verde); top:-58mm; left:-48mm; z-index:0;"></div>
+  ${ornamento("paisley_central.png", "bottom:-22mm; right:-26mm; width:125mm; z-index:1;")}
+  ${ornamento("ramo_esquerdo.png", "top:9mm; right:11mm; width:20mm; z-index:1; transform:scaleX(-1);")}
+  <div style="position:relative; z-index:2; display:flex; flex-direction:column; justify-content:flex-end; height:100%;">
+    <div style="font-family:'Montserrat',sans-serif; font-weight:800; font-size:27mm; line-height:.85; letter-spacing:-1.4mm; text-transform:lowercase; color:#fff;">janeiro.</div>
+    <div style="font-family:'Montserrat',sans-serif; font-weight:800; font-size:5.4mm; letter-spacing:-.1mm; color:var(--bege); margin:4mm 0 3mm;">Tempo de preparar.</div>
+    <p class="epigrafe" style="color:#fff; opacity:.92; max-width:150mm; font-size:5mm;">O que você organiza hoje sustenta aquilo que deseja construir amanhã.</p>
+  </div>
+`, "background:var(--laranja);"));
+
+// 12b/12c — NA SALA DA DIRETORA (conversa de janeiro) + FERRAMENTA ESTRATÉGICA
+paginas.push(pag("impar", `
+  ${ornamento("ramo_direito.png", "top:-1mm; right:-1mm; width:20mm;")}
+  <div style="display:flex; flex-direction:column; height:100%;">
+    <div class="eyebrow" style="color:var(--laranja); flex:none;">Na Sala da Diretora · Janeiro</div>
+    <div class="titulo-secao" style="margin-bottom:5mm; flex:none;">Antes de começar</div>
+    <p class="corpo" style="font-size:4.3mm; margin-bottom:4mm; flex:none;">Diretora, um bom ano letivo começa antes da chegada dos alunos.</p>
+    <p class="corpo" style="font-size:4.3mm; margin-bottom:4mm; flex:none;">Janeiro é o momento de preparar a escola, organizar processos, alinhar a equipe e revisar tudo aquilo que precisa funcionar quando as aulas começarem.</p>
+    <p class="corpo-medium" style="font-size:4.3mm; color:var(--vinho); margin-bottom:4mm; flex:none;">Não espere os problemas aparecerem para decidir como resolvê-los. Antecipe situações, distribua responsabilidades e estabeleça prioridades.</p>
+    <p class="corpo-medium" style="font-size:4.3mm; margin-bottom:4mm; flex:none;">Uma escola organizada não é aquela que nunca enfrenta imprevistos, mas aquela que possui estrutura para lidar com eles.</p>
+    <p class="corpo" style="font-size:4.3mm; margin-bottom:0; flex:none;">Neste mês, concentre sua energia em construir uma base sólida para o ano que está começando.</p>
+    <div style="flex:1; min-height:0; display:flex; align-items:flex-end;">
+      <p class="corpo-medium" style="background:#FDEDDF; color:var(--laranja); border-radius:3mm; padding:4mm 5mm; font-size:4.8mm; text-align:center; width:100%;">E lembre-se: você não precisa fazer tudo sozinha.</p>
+    </div>
+  </div>
+`));
+paginas.push(pag("par", `
+  <div style="display:flex; flex-direction:column; height:100%;">
+    <div class="titulo-secao" style="color:var(--laranja); margin-bottom:1.4mm; flex:none;">Minha escola está preparada?</div>
+    <p class="corpo" style="margin-bottom:2mm; font-size:3.3mm; flex:none;">Utilize este checklist para acompanhar a preparação da escola para o início do ano letivo.</p>
+    <div style="display:grid; grid-template-columns:1fr 1fr; gap:0 6mm; flex:1; min-height:0;">
+      <div>
+        ${quadroChecklist("var(--vinho)", "#F4E6EE", "Gestão administrativa", ["Conferir contratos e documentos dos alunos.", "Atualizar cadastros e autorizações.", "Revisar regulamentos e procedimentos internos.", "Organizar horários e funcionamento da escola."])}
+        ${quadroChecklist("var(--verde)", "#E2EDEB", "Gestão financeira", ["Atualizar a previsão de receitas e despesas.", "Conferir os pagamentos de matrículas.", "Organizar o fluxo de cobrança.", "Revisar o orçamento para o início do ano."])}
+        ${quadroChecklist("var(--rosa)", "#F8E3EF", "Gestão de pessoas", ["Definir a distribuição da equipe.", "Organizar a formação inicial.", "Alinhar funções e responsabilidades.", "Apresentar os procedimentos internos."])}
+        ${quadroChecklist("var(--laranja)", "#FDEDDF", "Gestão pedagógica", ["Revisar o planejamento pedagógico.", "Organizar o período de adaptação.", "Conferir os materiais das turmas.", "Alinhar as rotinas com a coordenação."])}
+      </div>
+      <div style="display:flex; flex-direction:column;">
+        ${quadroChecklist("var(--vinho)", "#F4E6EE", "Estrutura física", ["Revisar os ambientes da escola.", "Conferir materiais e equipamentos.", "Organizar a limpeza e a manutenção.", "Verificar as condições de segurança."])}
+        ${quadroChecklist("var(--verde)", "#E2EDEB", "Comunicação e relacionamento", ["Enviar as orientações de início do ano às famílias.", "Atualizar os canais de comunicação.", "Organizar a reunião inicial com os responsáveis.", "Alinhar as informações que serão repassadas pela equipe."])}
+        ${quadroChecklist("var(--rosa)", "#F8E3EF", "Marketing e captação", ["Atualizar a disponibilidade de vagas.", "Revisar os materiais de divulgação.", "Retomar o contato com famílias interessadas.", "Organizar as ações de captação do mês."])}
+        <div style="flex:1; min-height:0; display:flex; flex-direction:column;">
+          <p class="corpo-medium" style="margin-bottom:1mm;">O que ainda preciso resolver?</p>
+          <div style="flex:1; min-height:0; display:flex; flex-direction:column; justify-content:space-between;">${[0, 1].map(() => campo("display:block; width:100%;")).join("")}</div>
+        </div>
+      </div>
+    </div>
+    <p class="epigrafe" style="margin-top:2mm; flex:none;">Uma escola preparada não depende de improvisos.</p>
   </div>
 `));
 
@@ -780,37 +853,109 @@ paginas.push(pag("par", `
 paginas.push(pag("impar", `
   ${ornamento("ramo_horizontal_1.png", "top:1mm; right:-2mm; width:30mm;")}
   <div style="display:flex; flex-direction:column; height:100%;">
-    <div class="h1" style="color:var(--verde); text-transform:uppercase; margin-bottom:3mm; flex:none;">Calendário de janeiro</div>
+    <div class="h1" style="color:var(--laranja); text-transform:uppercase; margin-bottom:3mm; flex:none;">Calendário de janeiro</div>
     <div style="flex:1; min-height:0;">${calendarioMes(ANO, 0)}</div>
   </div>
 `));
 
-// 14/15 — DUPLA SEMANAL
-paginas.push(semanalAltA(new Date(2027, 0, 4)));
-
-// 16 — FECHAMENTO MENSAL
+// 13b — ACOMPANHAMENTO FINANCEIRO E DE MATRÍCULAS DE JANEIRO
 (function () {
-  const linhaH = "display:block; width:100%; height:5.4mm; margin-bottom:1.2mm;";
-  const tituloRow = (cor, texto) => `<div class="h2" style="color:${cor}; margin-bottom:1.3mm;">${texto}</div>`;
-  const caixa = (cor, corClara, texto, n) => `<div style="background:${corClara}; border-radius:3mm; padding:2.6mm 3mm 1.8mm;">${tituloRow(cor, texto)}${[...Array(n)].map(() => campo(linhaH)).join("")}</div>`;
+  const campoFin2 = (cls, extra = "") => { fieldSeq++; return `<input type="text" class="campo campo-input ${cls}" data-field="f${fieldSeq}" style="width:26mm; height:auto; text-align:right; ${extra}" placeholder="R$">`; };
+  const campoNum = (cls, extra = "") => { fieldSeq++; return `<input type="text" class="campo campo-input ${cls}" data-field="f${fieldSeq}" style="width:18mm; height:auto; text-align:right; ${extra}">`; };
+  const linhaFin = (label, cls) => `<div style="display:flex; justify-content:space-between; align-items:baseline; margin-bottom:2.1mm;"><span class="corpo-medium" style="font-size:3.5mm;">${label}</span>${campoFin2(cls)}</div>`;
+  const linhaAluno = (label, cls) => `<div style="display:flex; justify-content:space-between; align-items:baseline; margin-bottom:2.1mm;"><span class="corpo-medium" style="font-size:3.5mm;">${label}</span>${campoNum(cls)}</div>`;
+  const indicadorCalc = (label, cls, cor) => `<div style="flex:1; background:#F5EBDD; border-radius:2.6mm; padding:2.2mm 3mm; text-align:center;"><div class="legenda" style="opacity:.65; margin-bottom:1mm;">${label}</div><output class="${cls}" style="display:block; font-family:'Montserrat',sans-serif; font-weight:800; font-size:5mm; color:${cor};">R$ 0,00</output></div>`;
   paginas.push(pag("par", `
   <div style="display:flex; flex-direction:column; height:100%;">
-    <div class="h1" style="color:var(--verde); margin-bottom:2.2mm; flex:none;">Fechamento de janeiro</div>
-    <div style="flex:1; min-height:0; display:flex; flex-direction:column; justify-content:space-between;">
-      <div style="display:grid; grid-template-columns:1fr 1fr; gap:3mm 6mm; flex:none;">
-        ${caixa("var(--vinho)", "#F4E6EE", "Metas alcançadas", 4)}
-        ${caixa("var(--laranja)", "#FDEDDF", "Metas não alcançadas", 4)}
+    <div class="titulo-secao" style="color:var(--verde); font-size:6.4mm; margin-bottom:1mm; flex:none;">Meus números,<br>minhas decisões</div>
+    <p class="corpo" style="margin-bottom:3mm; font-size:3.4mm; flex:none;">Acompanhamento financeiro e de matrículas de janeiro.</p>
+    <div style="display:flex; gap:5mm; flex:none; margin-bottom:3.5mm;">
+      ${indicadorCalc("Resultado do mês", "jf-resultado", "var(--verde)")}
+      ${indicadorCalc("Saldo final", "jf-saldo-final", "var(--vinho)")}
+    </div>
+    <div style="display:flex; gap:9mm; flex:none; margin-bottom:3.5mm;">
+      <div style="flex:1;">
+        <div class="legenda" style="color:var(--vinho); margin-bottom:2mm;">Acompanhamento financeiro</div>
+        ${linhaFin("Saldo inicial", "jf-saldo-inicial")}
+        ${linhaFin("Receita prevista", "jf-receita-prevista")}
+        ${linhaFin("Receita realizada", "jf-receita-realizada")}
+        ${linhaFin("Despesas previstas", "jf-despesas-previstas")}
+        ${linhaFin("Despesas realizadas", "jf-despesas-realizadas")}
+        ${linhaFin("Valores em aberto", "jf-valores-aberto")}
       </div>
-      <div style="flex:none;">${tituloRow("var(--verde)", "Resultados da escola e conquistas pessoais")}${[0, 1, 2].map(() => campo(linhaH)).join("")}</div>
-      <div style="flex:none;">${tituloRow("var(--rosa)", "Dificuldades enfrentadas e ajustes necessários")}${[0, 1, 2].map(() => campo(linhaH)).join("")}</div>
-      <div style="display:grid; grid-template-columns:1fr 1fr; gap:3mm 6mm; flex:none;">
-        ${caixa("var(--vinho)", "#F4E6EE", "Pendências para fevereiro", 4)}
-        ${caixa("var(--laranja)", "#FDEDDF", "Prioridades de fevereiro", 4)}
+      <div style="flex:1;">
+        <div class="legenda" style="color:var(--vinho); margin-bottom:2mm;">Acompanhamento de alunos</div>
+        ${linhaAluno("Alunos no início do mês", "ja-inicio")}
+        ${linhaAluno("Meta de novas matrículas", "ja-meta")}
+        ${linhaAluno("Novas matrículas realizadas", "ja-realizadas")}
+        ${linhaAluno("Cancelamentos", "ja-cancelamentos")}
+        ${linhaAluno("Alunos no final do mês", "ja-final")}
+        ${linhaAluno("Vagas disponíveis", "ja-vagas")}
+        <div style="display:flex; justify-content:space-between; align-items:baseline;"><span class="corpo-medium" style="font-size:3.5mm;">Taxa de ocupação</span><output class="ja-ocupacao" style="font-weight:800; color:var(--vinho); font-size:3.8mm;">—</output></div>
       </div>
+    </div>
+    <div class="legenda" style="color:var(--vinho); margin-bottom:1.8mm; flex:none;">Régua mensal de evolução</div>
+    ${reguaEvolucao("Ocupação das vagas", "var(--verde)", "regua-ocupacao-jan")}
+    ${reguaEvolucao("Alcance da meta de faturamento", "var(--laranja)", "regua-faturamento-jan")}
+    <div style="display:flex; gap:7mm; flex:1; min-height:0; margin-top:2mm;">
+      <div style="flex:1; display:flex; flex-direction:column;"><p class="corpo-medium" style="margin-bottom:1mm; font-size:3.4mm;">Minha principal ação financeira neste mês:</p>${campoArea("flex:1; width:100%;")}</div>
+      <div style="flex:1; display:flex; flex-direction:column;"><p class="corpo-medium" style="margin-bottom:1mm; font-size:3.4mm;">O que preciso acompanhar com mais atenção?</p>${campoArea("flex:1; width:100%;")}</div>
     </div>
   </div>
 `));
 })();
+
+// 14 — SEMANA PARCIAL: 01 A 03 DE JANEIRO
+paginas.push(semanaParcial(
+  [new Date(2027, 0, 1), new Date(2027, 0, 2), new Date(2027, 0, 3)],
+  "O que você está fazendo que já deveria ter delegado?"
+));
+
+// 15–22 — QUATRO SEMANAS COMPLETAS DE JANEIRO
+paginas.push(semanalAltA(new Date(2027, 0, 4), "Você está gerenciando sua escola ou apenas resolvendo problemas?"));
+paginas.push(semanalAltA(new Date(2027, 0, 11), "Sua equipe sabe exatamente o que você espera dela?"));
+paginas.push(semanalAltA(new Date(2027, 0, 18), "O que você fez nesta semana pelo crescimento da sua escola?"));
+paginas.push(semanalAltA(new Date(2027, 0, 25), "O que você fez nesta semana por você?"));
+
+// 23 — FECHAMENTO DE JANEIRO (página A: gestão + pendências)
+paginas.push(pag("par", `
+  <div style="display:flex; flex-direction:column; height:100%;">
+    <div class="eyebrow" style="flex:none;">Antes de seguir, reconheça o caminho</div>
+    <div class="h1" style="color:var(--verde); margin-bottom:2.4mm; flex:none;">Fechamento de janeiro</div>
+    <p class="corpo" style="margin-bottom:2.4mm; font-size:3.3mm; flex:none;">Reserve alguns minutos para avaliar o mês que está terminando.</p>
+    <div class="legenda" style="color:var(--vinho); margin-bottom:1.4mm; flex:none;">Minha gestão</div>
+    <div style="flex:1; min-height:0; display:flex; flex-direction:column; justify-content:space-between;">
+      ${["Metas alcançadas:", "Metas não alcançadas:", "Principais resultados:", "Dificuldades enfrentadas:", "Uma decisão importante que precisei tomar:", "Algo que aprendi como líder:"].map(l => `<div><p class="corpo-medium" style="margin-bottom:.8mm; font-size:3.2mm;">${l}</p>${campo("display:block; width:100%; height:5mm;")}</div>`).join("")}
+    </div>
+    <div class="legenda" style="color:var(--vinho); margin:2mm 0 1mm; flex:none;">Pendências</div>
+    <div style="flex:none;">${campo("display:block; width:100%; margin-bottom:1.4mm;")}${campo("display:block; width:100%;")}</div>
+  </div>
+`));
+// 24 — FECHAMENTO DE JANEIRO (página B: vida + prioridades)
+paginas.push(pag("impar", `
+  ${ornamento("paisley_pequeno_1.png", "bottom:-1mm; left:-1mm; width:18mm;")}
+  <div style="display:flex; flex-direction:column; height:100%;">
+    <div class="legenda" style="color:var(--rosa); margin-bottom:1.4mm; flex:none;">Minha vida</div>
+    <div style="flex:1; min-height:0; display:flex; flex-direction:column; justify-content:space-between;">
+      ${["Uma conquista da qual me orgulho:", "Um momento especial que vivi fora da escola:", "O que consegui fazer por mim:", "O que não quero carregar para o próximo mês:"].map(l => `<div><p class="corpo-medium" style="margin-bottom:.8mm; font-size:3.2mm;">${l}</p>${campo("display:block; width:100%; height:5mm;")}</div>`).join("")}
+    </div>
+    <div class="legenda" style="color:var(--rosa); margin:2mm 0 1mm; flex:none;">Prioridades para fevereiro</div>
+    <div style="flex:none; margin-bottom:2mm;">${campo("display:block; width:100%; margin-bottom:1.4mm;")}${campo("display:block; width:100%;")}</div>
+    <p class="epigrafe" style="flex:none;">Nem todo progresso pode ser medido em números. Reconheça também aquilo que mudou em você.</p>
+  </div>
+`));
+
+// 25 — PREPARAÇÃO DE FEVEREIRO
+paginas.push(pag("par", `
+  ${ornamento("ramo_horizontal_2.png", "bottom:-2mm; right:-2mm; width:38mm;")}
+  <div style="display:flex; flex-direction:column; height:100%;">
+    <div class="eyebrow" style="font-size:3.6mm; flex:none;">O próximo mês começa agora</div>
+    <div class="titulo-secao" style="color:var(--laranja); font-size:9mm; margin-bottom:5mm; flex:none;">Preparação de fevereiro</div>
+    <div style="flex:none; margin-bottom:5mm;">${["Revisar o calendário escolar.", "Definir as prioridades de gestão.", "Organizar o comunicado “O que vem por aí” para as famílias.", "Preparar o cronograma de orientações para a equipe.", "Conferir as demandas de manutenção e estrutura física.", "Organizar as ações pedagógicas e os eventos.", "Revisar as previsões financeiras.", "Planejar as ações de comunicação e marketing.", "Reservar tempo para meus compromissos pessoais."].map(t => `<div style="display:flex; align-items:center; gap:2.6mm; margin-bottom:3.2mm;">${campoCheck()}<span class="corpo-medium" style="font-size:4mm;">${t}</span></div>`).join("")}</div>
+    <p class="corpo-medium" style="font-size:4mm; margin-bottom:1.6mm; flex:none;">O que preciso antecipar?</p>
+    <div style="flex:1; min-height:0; background:#FDEDDF; border-radius:3mm; padding:3.5mm 4mm;">${campoArea("display:block; width:100%; height:100%; border:none; background:transparent; font-size:4mm;")}</div>
+  </div>
+`));
 
 // ---------- índice lógico (para a barra lateral do site) ----------
 const INDICE = [
@@ -839,10 +984,18 @@ const INDICE = [
   { titulo: "Marketing, comunicação e relacionamento", parte: "Parte 2 — A escola que eu quero construir", paginas: 1 },
   { titulo: "Calendário anual 2027", parte: "Parte 2 — A escola que eu quero construir", paginas: 1 },
   { titulo: "Calendário escolar", parte: "Parte 2 — A escola que eu quero construir", paginas: 1 },
-  { titulo: "Abertura de janeiro", parte: "Parte 3 — Meus 12 meses de 2027", paginas: 1 },
+  { titulo: "Janeiro", parte: "Parte 3 — Meus 12 meses de 2027", paginas: 1 },
+  { titulo: "Na Sala da Diretora · Janeiro", parte: "Parte 3 — Meus 12 meses de 2027", paginas: 1 },
+  { titulo: "Minha escola está preparada?", parte: "Parte 3 — Meus 12 meses de 2027", paginas: 1 },
   { titulo: "Calendário de janeiro", parte: "Parte 3 — Meus 12 meses de 2027", paginas: 1 },
+  { titulo: "Meus números, minhas decisões — janeiro", parte: "Parte 3 — Meus 12 meses de 2027", paginas: 1 },
+  { titulo: "Semana de 01 a 03 de janeiro", parte: "Parte 3 — Meus 12 meses de 2027", paginas: 1 },
   { titulo: "Semana de 04 a 10 de janeiro", parte: "Parte 3 — Meus 12 meses de 2027", paginas: 2 },
-  { titulo: "Fechamento de janeiro", parte: "Parte 3 — Meus 12 meses de 2027", paginas: 1 },
+  { titulo: "Semana de 11 a 17 de janeiro", parte: "Parte 3 — Meus 12 meses de 2027", paginas: 2 },
+  { titulo: "Semana de 18 a 24 de janeiro", parte: "Parte 3 — Meus 12 meses de 2027", paginas: 2 },
+  { titulo: "Semana de 25 a 31 de janeiro", parte: "Parte 3 — Meus 12 meses de 2027", paginas: 2 },
+  { titulo: "Fechamento de janeiro", parte: "Parte 3 — Meus 12 meses de 2027", paginas: 2 },
+  { titulo: "Preparação de fevereiro", parte: "Parte 3 — Meus 12 meses de 2027", paginas: 1 },
 ];
 
 const corpo = paginas.join("\n");

@@ -209,7 +209,48 @@
     if (e.target.classList && e.target.classList.contains("fin-input")) financeiroRecalc();
   });
 
+  // ---------- painel mensal (financeiro + matrículas + régua) ----------
+  function valorDe(cls) {
+    var el = document.querySelector("." + cls);
+    return el ? parseReais(el.value) : 0;
+  }
+  function fmtPct(n) {
+    if (!isFinite(n)) return "—";
+    return Math.round(n) + "%";
+  }
+  // janeiro: campos jf-..., ja-..., outputs regua-ocupacao-jan / regua-faturamento-jan
+  function janeiroRecalc() {
+    var saldoInicial = valorDe("jf-saldo-inicial");
+    var receitaPrevista = valorDe("jf-receita-prevista");
+    var receitaRealizada = valorDe("jf-receita-realizada");
+    var despesasRealizadas = valorDe("jf-despesas-realizadas");
+    var resultado = receitaRealizada - despesasRealizadas;
+    var saldoFinal = saldoInicial + resultado;
+    var outResultado = document.querySelector(".jf-resultado");
+    var outSaldoFinal = document.querySelector(".jf-saldo-final");
+    if (outResultado) outResultado.textContent = fmtReais(resultado);
+    if (outSaldoFinal) outSaldoFinal.textContent = fmtReais(saldoFinal);
+
+    var alunosFinal = valorDe("ja-final");
+    var vagas = valorDe("ja-vagas");
+    var ocupacao = (alunosFinal + vagas) > 0 ? (alunosFinal / (alunosFinal + vagas)) * 100 : NaN;
+    var outOcupacao = document.querySelector(".ja-ocupacao");
+    if (outOcupacao) outOcupacao.textContent = fmtPct(ocupacao);
+    var outReguaOcupacao = document.querySelector(".regua-ocupacao-jan");
+    if (outReguaOcupacao) outReguaOcupacao.textContent = fmtPct(ocupacao);
+
+    var alcance = receitaPrevista > 0 ? (receitaRealizada / receitaPrevista) * 100 : NaN;
+    var outReguaFaturamento = document.querySelector(".regua-faturamento-jan");
+    if (outReguaFaturamento) outReguaFaturamento.textContent = fmtPct(alcance);
+  }
+  stageInner.addEventListener("input", function (e) {
+    var el = e.target;
+    if (!el.dataset || !el.dataset.field) return;
+    if (Array.prototype.some.call(el.classList, function (c) { return /^j[fa]-/.test(c); })) janeiroRecalc();
+  });
+
   restoreFields();
   financeiroRecalc();
+  janeiroRecalc();
   render();
 })();
