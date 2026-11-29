@@ -26,7 +26,9 @@ FERIADOS[ymd(addDias(PASCOA, -2))] = "Sexta-feira Santa";
 FERIADOS[ymd(PASCOA)] = "Páscoa";
 
 const DIAS_SEMANA = ["SEGUNDA", "TERÇA", "QUARTA", "QUINTA", "SEXTA", "SÁBADO", "DOMINGO"];
+const MESES = ["Janeiro", "Fevereiro", "Março", "Abril", "Maio", "Junho", "Julho", "Agosto", "Setembro", "Outubro", "Novembro", "Dezembro"];
 const CICLO_CORES = ["#246B64", "#D33683", "#ED8749"];
+const CICLO4 = ["var(--vinho)", "var(--laranja)", "var(--verde)", "var(--rosa)"];
 
 // ---------- campos digitáveis (ids estáveis por ordem de aparição) ----------
 let fieldSeq = 0;
@@ -118,6 +120,27 @@ function calendarioMes(ano, mes) {
     + [1, 2, 3].map(() => `<div class="campo" style="margin-bottom:2.2mm;"></div>`).join("") + `</div>`;
 
   return `<div style="display:flex; flex-direction:column; height:100%;">${header}${grid}${notas}</div>`;
+}
+
+// ---------- mini-mês (calendário anual, visão do ano inteiro) ----------
+const LETRAS_SEMANA = ["S", "T", "Q", "Q", "S", "S", "D"];
+function miniMes(mesIdx) {
+  const cor = CICLO4[mesIdx % 4];
+  const primeiro = new Date(ANO, mesIdx, 1);
+  let inicio = new Date(primeiro); inicio.setDate(inicio.getDate() - ((inicio.getDay() + 6) % 7));
+  const dias = []; for (let d = new Date(inicio); dias.length < 42; d.setDate(d.getDate() + 1)) dias.push(new Date(d));
+  const header = LETRAS_SEMANA.map(l => `<div style="text-align:center; font-size:2.3mm; font-weight:700; opacity:.4;">${l}</div>`).join("");
+  const corpoGrid = dias.map(d => {
+    const foraDoMes = d.getMonth() !== mesIdx;
+    const feriado = FERIADOS[ymd(d)];
+    const estilo = foraDoMes ? "opacity:.2;" : feriado ? `font-weight:800; color:var(--vinho);` : "";
+    return `<div style="text-align:center; font-size:2.6mm; padding:.5mm 0; ${estilo}">${d.getDate()}</div>`;
+  }).join("");
+  return `<div>
+    <div style="font-family:'Montserrat',sans-serif; font-weight:800; font-size:3.6mm; letter-spacing:-.05mm; text-transform:uppercase; color:${cor}; margin-bottom:1mm;">${MESES[mesIdx]}</div>
+    <div style="display:grid; grid-template-columns:repeat(7,1fr); gap:.2mm; margin-bottom:.3mm;">${header}</div>
+    <div style="display:grid; grid-template-columns:repeat(7,1fr); grid-template-rows:repeat(6,1fr); gap:.2mm;">${corpoGrid}</div>
+  </div>`;
 }
 
 // ---------- página dupla semanal — Alternativa A ----------
@@ -360,6 +383,37 @@ paginas.push(pag("impar", `
   </table>
 `));
 
+// 11b — CALENDÁRIO ANUAL 2027
+paginas.push(pag("par", `
+  ${ornamento("ramo_horizontal_2.png", "top:-1mm; left:-2mm; width:34mm;")}
+  <div style="display:flex; flex-direction:column; height:100%;">
+    <div style="display:flex; align-items:baseline; gap:3mm; margin-bottom:3mm; flex:none;">
+      <div class="h1" style="color:var(--vinho);">Calendário anual</div>
+      <div class="h1" style="color:var(--verde);">2027</div>
+    </div>
+    <div style="display:grid; grid-template-columns:repeat(4,1fr); grid-template-rows:repeat(3,1fr); gap:4mm 6mm; flex:1; min-height:0;">
+      ${[...Array(12)].map((_, i) => miniMes(i)).join("")}
+    </div>
+    <p class="legenda" style="opacity:.6; margin-top:2.5mm; flex:none;">Em vinho, os feriados nacionais já considerados neste planner.</p>
+  </div>
+`));
+
+// 11c — CALENDÁRIO ESCOLAR (cole o seu)
+paginas.push(pag("impar", `
+  ${ornamento("canto_superior_direito.png", "top:-2mm; right:-2mm; width:30mm;")}
+  <div style="display:flex; flex-direction:column; height:100%;">
+    <div class="titulo-secao" style="color:var(--laranja); margin-bottom:2.5mm; flex:none;">Calendário escolar</div>
+    <p class="corpo" style="max-width:170mm; margin-bottom:3mm; flex:none;">Cada escola tem o seu próprio calendário letivo. Cole aqui o calendário oficial da sua instituição ou registre abaixo as datas que não podem passar despercebidas.</p>
+    <div style="flex:1; min-height:0; background:#F3EFE8; border-radius:4mm; border:.4mm dashed var(--linha); padding:4mm; margin-bottom:3.5mm;">
+      ${campoArea("display:block; width:100%; height:100%; border:none; background:transparent;")}
+    </div>
+    <div class="legenda" style="color:var(--vinho); margin-bottom:2mm; flex:none;">Datas que não posso esquecer</div>
+    <div style="display:grid; grid-template-columns:1fr 1fr; gap:2mm 8mm; flex:none;">
+      ${["Início do ano letivo", "Recesso escolar", "Conselhos de classe", "Reuniões de pais", "Provas e avaliações finais", "Formatura / encerramento"].map(l => `<div style="display:flex; align-items:center; gap:2mm;">${campoCheck()}<span class="corpo-medium" style="flex:none;">${l}:</span>${campo("flex:1; height:auto;")}</div>`).join("")}
+    </div>
+  </div>
+`));
+
 // 12 — ABERTURA MENSAL (exemplo: janeiro)
 paginas.push(pag("par", `
   ${ornamento("canto_superior_esquerdo.png", "top:-4mm; left:-4mm; width:58mm;")}
@@ -421,6 +475,8 @@ const INDICE = [
   { titulo: "Pequenos hábitos, grandes mudanças", parte: "Parte 1 — Eu, além da direção", paginas: 1 },
   { titulo: "Meu compromisso comigo mesma", parte: "Parte 1 — Eu, além da direção", paginas: 1 },
   { titulo: "Os pilares da minha gestão", parte: "Parte 2 — A escola que eu quero construir", paginas: 1 },
+  { titulo: "Calendário anual 2027", parte: "Parte 3 — Meus 12 meses de 2027", paginas: 1 },
+  { titulo: "Calendário escolar", parte: "Parte 3 — Meus 12 meses de 2027", paginas: 1 },
   { titulo: "Abertura de janeiro", parte: "Parte 3 — Meus 12 meses de 2027", paginas: 1 },
   { titulo: "Calendário de janeiro", parte: "Parte 3 — Meus 12 meses de 2027", paginas: 1 },
   { titulo: "Semana de 04 a 10 de janeiro", parte: "Parte 3 — Meus 12 meses de 2027", paginas: 2 },
