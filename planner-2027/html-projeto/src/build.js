@@ -70,9 +70,9 @@ function construirRodaSVG(setores, larguraMM, alturaMM) {
   }
   return `<svg width="420" height="400" viewBox="0 0 420 400" style="width:${larguraMM}mm; height:${alturaMM}mm; display:block;"><g transform="translate(60,55)">${g}</g></svg>`;
 }
-function rodaSVG() { return construirRodaSVG(SETORES_RODA, 70, 66.7); }
+function rodaSVG() { return construirRodaSVG(SETORES_RODA, 112, 106.7); }
 function rodaLista() {
-  return SETORES_RODA.map((s, i) => `<div style="display:flex; align-items:baseline; gap:1.6mm; margin-bottom:2.2mm;"><span class="corpo-medium" style="flex:none;">${i + 1}. ${s}:</span>${campo("flex:1; height:auto;")}</div>`).join("\n");
+  return SETORES_RODA.map((s, i) => `<div style="display:flex; align-items:baseline; gap:1.3mm; margin-bottom:1.4mm;"><span class="corpo-medium" style="flex:none; font-size:3.1mm;">${i + 1}. ${s}:</span>${campo("flex:1; height:auto;")}</div>`).join("\n");
 }
 
 // ---------- roda dos pilares da gestão escolar ----------
@@ -264,19 +264,19 @@ paginas.push(pag("impar", `
 // 5 — MINHA RODA DA VIDA
 paginas.push(pag("par", `
   ${ornamento("canto_superior_direito.png", "top:-2mm; right:-2mm; width:32mm;")}
-  <div class="titulo-secao" style="margin-bottom:1.8mm;">Minha roda da vida</div>
-  <p class="corpo" style="max-width:165mm; margin-bottom:1.8mm;">A vida é feita de diferentes áreas que, juntas, influenciam nosso bem-estar. Nem todas estarão em equilíbrio o tempo inteiro, e tudo bem. O importante é reconhecer quais precisam de mais cuidado neste momento.</p>
-  <p class="corpo-medium" style="color:var(--vinho); margin-bottom:2mm;">Avalie de 0 a 10 o quanto você está satisfeita com cada área da sua vida.</p>
-  <div style="display:flex; gap:7mm; align-items:flex-start;">
+  <div class="titulo-secao" style="margin-bottom:1.2mm;">Minha roda da vida</div>
+  <p class="corpo" style="max-width:178mm; font-size:3.2mm; margin-bottom:1mm;">A vida é feita de diferentes áreas que, juntas, influenciam nosso bem-estar. Nem todas estarão em equilíbrio o tempo inteiro, e tudo bem. O importante é reconhecer quais precisam de mais cuidado neste momento.</p>
+  <p class="corpo-medium" style="color:var(--vinho); font-size:3.2mm; margin-bottom:1.4mm;">Avalie de 0 a 10 o quanto você está satisfeita com cada área da sua vida.</p>
+  <div style="display:flex; gap:6mm; align-items:flex-start;">
     <div style="flex:none;">${rodaSVG()}</div>
-    <div style="flex:1;">${rodaLista()}</div>
+    <div style="flex:1; padding-top:1mm;">${rodaLista()}</div>
   </div>
-  <p class="corpo-medium" style="color:var(--vinho); margin:1.4mm 0 .7mm;">Depois de preencher sua roda, reflita:</p>
-  <p class="corpo-medium" style="margin-bottom:.6mm;">Qual área está pedindo mais atenção?</p>
-  ${campo("display:block; margin-bottom:.6mm; width:100%;")}
-  <p class="corpo-medium" style="margin:1.1mm 0 .6mm;">Qual pequena atitude posso tomar para melhorá-la?</p>
-  ${campo("display:block; width:100%; margin-bottom:1.1mm;")}
-  <p class="epigrafe" style="margin-bottom:.8mm;">Equilíbrio não significa dedicar o mesmo tempo a tudo, mas não abandonar o que também importa.</p>
+  <p class="corpo-medium" style="color:var(--vinho); font-size:3.2mm; margin:1mm 0 .5mm;">Depois de preencher sua roda, reflita:</p>
+  <p class="corpo-medium" style="font-size:3.2mm; margin-bottom:.5mm;">Qual área está pedindo mais atenção?</p>
+  ${campo("display:block; margin-bottom:.5mm; width:100%; height:5mm;")}
+  <p class="corpo-medium" style="font-size:3.2mm; margin:.8mm 0 .5mm;">Qual pequena atitude posso tomar para melhorá-la?</p>
+  ${campo("display:block; width:100%; height:5mm; margin-bottom:.8mm;")}
+  <p class="epigrafe" style="font-size:3.3mm; margin-bottom:.6mm;">Equilíbrio não significa dedicar o mesmo tempo a tudo, mas não abandonar o que também importa.</p>
   <div class="assinatura" style="text-align:right;">@nasaladadiretora</div>
 `));
 
