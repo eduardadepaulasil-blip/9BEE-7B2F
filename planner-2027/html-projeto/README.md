@@ -16,7 +16,7 @@ html-projeto/
   styles/app.js         navegação, zoom, campos digitáveis com autosalvamento, exportar/importar, imprimir
   fonts/                 Montserrat, Cormorant Garamond (woff2, licença OFL)
   assets/capa-aprovada.png         a imagem de capa exatamente como aprovada
-  assets/paisley/        recortes orgânicos do paisley, fundo transparente (ver abaixo)
+  assets/ornamentos/     pack oficial de 11 ornamentos paisley, PNG com canal alfa (ver abaixo)
   planner.html           gerado — só as páginas, para impressão/Playwright (não editar à mão)
   index.html             gerado — o site navegável completo (não editar à mão)
   planner-2027-prototipos.pdf   PDF exportado
@@ -54,36 +54,28 @@ sandbox do navegador bloqueia `window.print()` e o download por `<a download>`
 `index.html` direto no seu navegador (pelo ZIP ou pelo repositório), as duas
 funções funcionam normalmente.
 
-## Paisley como imagem de fundo de página inteira
+## Ornamentos paisley (pack oficial, 11 PNGs com canal alfa)
 
-As duas artes (`assets/fundo/fundo-frente-*.png`, `fundo-verso-*.png`) são
-usadas como **background da página inteira** via CSS
-(`background-size:100% 100%; background-position:center; background-repeat:no-repeat`),
-não como miniatura decorativa de canto. Cada variante existe em duas versões:
+Substituiu de vez a tentativa anterior de usar a estampa inteira como fundo de
+página. Cada ornamento (`assets/ornamentos/*.png`) é um recorte individual com
+transparência real — conferida por varredura de pixel antes de usar (ver nota
+de rodapé) — aplicado como `<img class="orn">` posicionado por CSS, em
+`position:absolute; z-index:-1`, nascendo de um canto ou borda da página.
+`.pagina` recebe `z-index:0` para criar um contexto de empilhamento próprio,
+garantindo que o `z-index:-1` do ornamento valha só dentro daquela página (e
+não vaze para trás de outras seções) e que o ornamento sempre fique atrás do
+título, do texto e dos campos — sem precisar tocar no CSS do conteúdo.
 
-- `*-branco.png` — centro recolorido para branco puro (processamento de
-  imagem: distância de cor ao fundo original, sem recorte/redesenho do
-  traço). Para páginas de escrita.
-- `*-creme.png` — a arte original, centro no tom creme. Para páginas sem
-  campo de preenchimento (ex.: abertura de mês).
+- `canto_superior_esquerdo/direito.png`, `canto_inferior_esquerdo/direito.png`
+  — peças de canto, usadas em 1–2 por página, 15–20% da largura da página em
+  páginas de escrita (≈30–40mm), maiores (≈55–58mm) só nas aberturas de mês.
+- `ramo_esquerdo/direito.png`, `ramo_horizontal_1/2.png`, `paisley_pequeno_1/2.png`,
+  `paisley_central.png` — acentos pequenos/secundários, usados com moderação
+  para variar entre páginas sem repetir sempre o mesmo canto.
 
-Uma página usa o fundo aplicando a classe `bg-frente-branco`, `bg-verso-branco`,
-`bg-frente-creme` ou `bg-verso-creme` ao `.pagina` (ver `ornamento`/`pag()` em
-`src/build.js`). Texto, tabelas e campos ficam numa camada acima — é a ordem
-normal do HTML, sem necessidade de z-index.
-
-**Limite real medido nesta arte**: a área 100% livre de traço (onde um campo
-pode ficar sem tocar o desenho) é de ~37% da largura × ~40% da altura da
-página — medido por varredura de pixel, não estimado por olho. Nos 216×186mm
-do artboard isso dá uma caixa útil de ~77 × 71mm, com margens de
-`padding: 54mm 70mm 61mm 69mm` em `.pagina[class*="bg-"]`. Isso é suficiente
-para títulos e 4–6 campos curtos (ex.: "Este planner pertence a"), mas **não**
-para conteúdo denso (ex.: as 3 metas com 4 campos cada) sem ou encolher o
-texto a ponto de prejudicar a legibilidade, ou encostar no desenho. Nessas
-páginas mais densas, mantive o fundo branco liso em vez de forçar a
-sobreposição — sinalizado no comentário acima de cada página em `build.js`.
-Se preferir, posso tentar encaixar mesmo assim com fonte menor, mas não faço
-isso sem confirmar com você, já que fere a legibilidade.
+Nenhuma página de escrita usa a estampa completa como fundo. Páginas muito
+densas (pilares de gestão, calendário, dupla semanal, fechamento mensal) ficam
+sem ornamento — a prioridade ali é o espaço de preenchimento, não a decoração.
 
 ## Dimensões físicas
 
@@ -99,10 +91,17 @@ isso sem confirmar com você, já que fere a legibilidade.
 
 ## Verificado nesta rodada
 
-- `pdfinfo`: 16 páginas, 612 × 527.04pt = 216 × 186mm exatos.
-- `pdffonts`: as fontes saem **embarcadas e subsetadas** no PDF.
+- `pdfinfo`: 16 páginas, 612 × 527.04pt = exatamente 216 × 186mm (210 × 180mm
+  de corte + 3mm de sangria) — não é A4 (que seria 595 × 842pt).
+- Transparência dos 11 PNGs do pack conferida por script (fração de pixel
+  transparente/opaco por canal alfa) antes de usar, não por inspeção visual.
 - Conferido visualmente, página por página, via `pdftoppm` — sem cortes de
-  texto, sem sobreposição de ornamento sobre conteúdo, fundo branco puro.
+  texto, sem sobreposição de ornamento sobre título/texto/campo, fundo branco
+  puro em todas as páginas de preenchimento.
+- `pdffonts`: as fontes saem **embarcadas e subsetadas** no PDF.
+- A régua de zoom do site (`index.html`) só aplica `transform: scale()` em
+  tela; `@media print` zera esse transform e usa as dimensões físicas reais —
+  a visualização no navegador não influencia o tamanho exportado.
 - Site testado via Playwright: navegação, modo dupla, zoom, campo digitável e
   autosalvamento no `localStorage` funcionando.
 

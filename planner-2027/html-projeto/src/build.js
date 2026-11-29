@@ -132,9 +132,10 @@ function semanalAltA(segunda) {
   return `<div class="dupla">${esquerda}${direita}</div>`;
 }
 
-// ---------- ornamentos paisley: recortes orgânicos de fundo transparente ----------
-// nunca posicionados sobre título, texto ou campo de preenchimento.
-function ornamento(src, style) { return `<div class="corner" style="${style}"><img src="assets/paisley/${src}"></div>`; }
+// ---------- ornamentos paisley: pack oficial, PNG com canal alfa real ----------
+// aplicados individualmente, pequenos, nascendo da borda — nunca como estampa
+// inteira, nunca sobre título/texto/campo de preenchimento.
+function ornamento(src, style) { return `<img class="orn" src="assets/ornamentos/${src}" style="${style}">`; }
 
 // ---------- montagem das páginas ----------
 function pag(cls, inner) { return `<section class="pagina ${cls}">${inner}</section>`; }
@@ -145,7 +146,8 @@ const paginas = [];
 paginas.push(`<section class="pagina unica" style="padding:0;"><img src="assets/capa-aprovada.png" alt="Capa — Planner da Diretora 2027" style="position:absolute; inset:0; width:100%; height:100%; object-fit:cover;"></section>`);
 
 // 2 — ESTE PLANNER PERTENCE A
-paginas.push(pag("impar bg-verso-branco", `
+paginas.push(pag("impar", `
+  ${ornamento("canto_superior_direito.png", "top:-3mm; right:-3mm; width:40mm;")}
   <div class="eyebrow">Planner da Diretora · 2027</div>
   <div class="titulo-secao" style="margin-bottom:5mm;">Este planner pertence a</div>
   <div style="display:flex; flex-direction:column; height:calc(100% - 19mm); justify-content:space-between;">
@@ -161,34 +163,38 @@ paginas.push(pag("impar bg-verso-branco", `
 // 3 — CARTA DE BOAS-VINDAS
 paginas.push(pag("par", `
   <div class="rascunho">rascunho</div>
-  <div class="eyebrow">Uma carta para você</div>
-  <div class="titulo-secao" style="margin-bottom:5mm;">Antes de começarmos</div>
-  <div class="epigrafe" style="margin-bottom:4.5mm; max-width:155mm;">Diagnóstico → Metas → Planejamento → Execução → Avaliação → Replanejamento.</div>
-  <p class="corpo" style="max-width:155mm; margin-bottom:3.5mm;">Diretora,</p>
-  <p class="corpo" style="max-width:155mm; margin-bottom:3.5mm;">Esse planner nasceu de uma constatação simples: você não vive duas vidas. É a mesma mulher que fecha a folha de pagamento da escola e que também precisa lembrar da consulta médica, do aniversário da equipe e do seu próprio descanso. Por isso ele não separa o profissional do pessoal — ele junta.</p>
-  <p class="corpo" style="max-width:155mm; margin-bottom:3.5mm;">Nas próximas páginas você vai planejar sua escola e vai planejar você. Use-o com a mesma seriedade que usa para tomar as decisões mais importantes do seu ano.</p>
-  <p class="corpo">Com carinho,<br>Eduarda de Paula</p>
+  ${ornamento("canto_superior_esquerdo.png", "top:-3mm; left:-3mm; width:36mm;")}
+  ${ornamento("ramo_horizontal_2.png", "bottom:-1mm; right:4mm; width:46mm;")}
+  <div style="display:flex; flex-direction:column; height:100%;">
+    <div class="eyebrow" style="margin-top:9mm;">Uma carta para você</div>
+    <div class="titulo-secao" style="margin-bottom:6mm;">Antes de começarmos</div>
+    <div class="epigrafe" style="margin-bottom:6mm; max-width:175mm;">Diagnóstico → Metas → Planejamento → Execução → Avaliação → Replanejamento.</div>
+    <p class="corpo" style="max-width:175mm; margin-bottom:4.5mm;">Diretora,</p>
+    <p class="corpo" style="max-width:175mm; margin-bottom:4.5mm;">Esse planner nasceu de uma constatação simples: você não vive duas vidas. É a mesma mulher que fecha a folha de pagamento da escola e que também precisa lembrar da consulta médica, do aniversário da equipe e do seu próprio descanso. Por isso ele não separa o profissional do pessoal — ele junta.</p>
+    <p class="corpo" style="max-width:175mm; margin-bottom:4.5mm;">Nas próximas páginas você vai planejar sua escola e vai planejar você. Use-o com a mesma seriedade que usa para tomar as decisões mais importantes do seu ano.</p>
+    <p class="corpo" style="margin-top:auto;">Com carinho,<br>Eduarda de Paula</p>
+  </div>
 `));
 
 // 4 — ANTES DE PLANEJAR, OLHE PARA VOCÊ
 paginas.push(pag("impar", `
   <div class="rascunho">rascunho</div>
-  ${ornamento("ornament-frente-top-right.png", "right:-2mm; top:-2mm; width:48mm; opacity:.95;")}
+  ${ornamento("canto_superior_direito.png", "top:-2mm; right:-2mm; width:30mm;")}
   <div class="eyebrow">Parte 1 — Eu, além da direção</div>
-  <div class="titulo-secao" style="margin-bottom:6mm;">Antes de planejar,<br>olhe para você</div>
-  <div style="max-width:150mm;">
-    <p class="corpo-medium" style="margin-bottom:2mm;">O que mudou em mim desde o último ano letivo?</p>
-    ${campo("display:block; margin-bottom:1.8mm;")}${campo("display:block; margin-bottom:1.8mm;")}${campo("display:block; margin-bottom:6mm;")}
-    <p class="corpo-medium" style="margin-bottom:2mm;">O que eu preciso deixar de lado para 2027 ser mais leve?</p>
-    ${campo("display:block; margin-bottom:1.8mm;")}${campo("display:block; margin-bottom:1.8mm;")}${campo("display:block; margin-bottom:6mm;")}
-    <p class="corpo-medium" style="margin-bottom:2mm;">O que eu quero sentir, com mais frequência, no dia a dia da escola?</p>
-    ${campo("display:block; margin-bottom:1.8mm;")}${campo("display:block; margin-bottom:1.8mm;")}${campo("display:block;")}
+  <div class="titulo-secao" style="margin-bottom:7mm;">Antes de planejar,<br>olhe para você</div>
+  <div style="display:flex; flex-direction:column; height:calc(100% - 28mm); justify-content:space-between; max-width:178mm;">
+    <div><p class="corpo-medium" style="margin-bottom:2.2mm;">O que mudou em mim desde o último ano letivo?</p>
+    ${campo("display:block; margin-bottom:2.4mm; width:100%;")}${campo("display:block; margin-bottom:2.4mm; width:100%;")}${campo("display:block; width:100%;")}</div>
+    <div><p class="corpo-medium" style="margin-bottom:2.2mm;">O que eu preciso deixar de lado para 2027 ser mais leve?</p>
+    ${campo("display:block; margin-bottom:2.4mm; width:100%;")}${campo("display:block; margin-bottom:2.4mm; width:100%;")}${campo("display:block; width:100%;")}</div>
+    <div><p class="corpo-medium" style="margin-bottom:2.2mm;">O que eu quero sentir, com mais frequência, no dia a dia da escola?</p>
+    ${campo("display:block; margin-bottom:2.4mm; width:100%;")}${campo("display:block; margin-bottom:2.4mm; width:100%;")}${campo("display:block; width:100%;")}</div>
   </div>
 `));
 
 // 5 — MINHA RODA DA VIDA
 paginas.push(pag("par", `
-  ${ornamento("ornament-verso-top-right.png", "right:-2mm; top:-2mm; width:42mm; opacity:.95;")}
+  ${ornamento("canto_superior_direito.png", "top:-2mm; right:-2mm; width:32mm;")}
   <div class="titulo-secao" style="margin-bottom:2.5mm;">Minha roda da vida</div>
   <p class="corpo" style="max-width:165mm; margin-bottom:2.5mm;">A vida é feita de diferentes áreas que, juntas, influenciam nosso bem-estar. Nem todas estarão em equilíbrio o tempo inteiro, e tudo bem. O importante é reconhecer quais precisam de mais cuidado neste momento.</p>
   <p class="corpo-medium" style="color:var(--vinho); margin-bottom:3mm;">Avalie de 0 a 10 o quanto você está satisfeita com cada área da sua vida.</p>
@@ -205,9 +211,9 @@ paginas.push(pag("par", `
 
 // 6 — MEUS SONHOS E INSPIRAÇÕES
 paginas.push(pag("impar", `
-  ${ornamento("ornament-frente-top-left.png", "left:-2mm; top:-2mm; width:20mm; opacity:.95;")}
-  ${ornamento("ornament-verso-bottom.png", "right:-3mm; bottom:-3mm; width:46mm; opacity:.95;")}
-  <div class="titulo-secao" style="margin:13mm 0 3.5mm;">Meus sonhos<br>e inspirações</div>
+  ${ornamento("canto_superior_esquerdo.png", "top:-3mm; left:-3mm; width:46mm;")}
+  ${ornamento("canto_inferior_direito.png", "bottom:-3mm; right:-3mm; width:50mm;")}
+  <div class="titulo-secao" style="margin:17mm 0 3.5mm;">Meus sonhos<br>e inspirações</div>
   <p class="corpo" style="max-width:165mm; margin-bottom:1.5mm;">Nem tudo precisa ser uma meta com prazo e resultado. Algumas coisas começam como uma vontade, uma ideia, uma viagem que desejamos fazer, um lugar que queremos conhecer ou uma experiência que sonhamos viver.</p>
   <p class="corpo" style="max-width:165mm; margin-bottom:4.5mm;">Esta página é um espaço para imaginar sem precisar resolver como tudo vai acontecer.</p>
   <p class="corpo-medium" style="color:var(--vinho); margin-bottom:1.6mm;">O que eu desejo viver, conhecer, aprender ou conquistar?</p>
@@ -215,9 +221,9 @@ paginas.push(pag("impar", `
   <p class="epigrafe" style="position:absolute; left:13mm; bottom:14mm;">Permita-se sonhar com coisas que não tenham nenhuma relação com a sua escola.</p>
 `));
 
-// 7 — MINHAS METAS PESSOAIS (sem fundo paisley: o conteúdo é denso demais para
-// caber na área 100% livre desta arte sem encostar no desenho — ver nota ao lado)
+// 7 — MINHAS METAS PESSOAIS
 paginas.push(pag("par", `
+  ${ornamento("canto_inferior_esquerdo.png", "bottom:-3mm; left:-3mm; width:30mm;")}
   <div class="titulo-secao" style="margin-bottom:2mm; font-size:6.6mm;">Minhas metas<br>pessoais para 2027</div>
   <p class="corpo" style="margin-bottom:.8mm;">Sonhos nos inspiram. Metas nos ajudam a transformar desejos em realidade. Mas não precisamos transformar cada área da vida em uma lista interminável de obrigações.</p>
   <p class="corpo-medium" style="color:var(--vinho); margin-bottom:2mm;">Escolha até três metas pessoais que realmente façam sentido para você neste momento.</p>
@@ -236,7 +242,7 @@ paginas.push(pag("par", `
 
 // 8 — EU TAMBÉM PRECISO DE CUIDADO
 paginas.push(pag("impar", `
-  ${ornamento("ornament-verso-top-right.png", "right:-2mm; top:-2mm; width:52mm; opacity:.95;")}
+  ${ornamento("canto_superior_direito.png", "top:-2mm; right:-2mm; width:38mm;")}
   <div class="titulo-secao" style="margin-bottom:3mm;"><span class="acento">Eu também</span><br>preciso de cuidado</div>
   <p class="corpo" style="max-width:165mm; margin-bottom:1mm;">Cuidar de uma escola exige presença, responsabilidade e dedicação. Mas nenhuma dessas responsabilidades elimina a necessidade de cuidar de si mesma. Seu descanso não precisa ser conquistado depois de terminar todas as tarefas. Sua saúde não pode ser sempre o último compromisso da agenda.</p>
   <p class="corpo-medium" style="color:var(--verde); margin-bottom:4mm;">Cuidar de você também faz parte do seu planejamento.</p>
@@ -251,8 +257,8 @@ paginas.push(pag("impar", `
 
 // 9 — PEQUENOS HÁBITOS, GRANDES MUDANÇAS
 paginas.push(pag("par", `
-  ${ornamento("ornament-frente-top-left.png", "left:-3mm; top:-3mm; width:20mm; opacity:.95;")}
-  <div class="titulo-secao" style="margin:11mm 0 2.5mm;">Pequenos hábitos,<br><span class="acento">grandes mudanças</span></div>
+  ${ornamento("canto_superior_esquerdo.png", "top:-3mm; left:-3mm; width:32mm;")}
+  <div class="titulo-secao" style="margin:14mm 0 2.5mm;">Pequenos hábitos,<br><span class="acento">grandes mudanças</span></div>
   <p class="corpo" style="max-width:165mm; margin-bottom:1mm;">Nem sempre são as grandes decisões que transformam nossa vida. Muitas vezes, são as pequenas atitudes que conseguimos repetir, mesmo nos dias comuns, que nos aproximam de quem desejamos ser.</p>
   <p class="corpo" style="max-width:165mm; margin-bottom:4mm;">Pense em hábitos simples, possíveis e alinhados à sua realidade.</p>
   <div style="display:flex; gap:10mm;">
@@ -278,9 +284,9 @@ paginas.push(pag("par", `
 
 // 10 — MEU COMPROMISSO COMIGO MESMA
 paginas.push(pag("impar", `
-  ${ornamento("ornament-frente-top-left.png", "left:-2mm; top:-2mm; width:20mm; opacity:.95;")}
-  ${ornamento("ornament-verso-bottom.png", "right:-3mm; bottom:-3mm; width:38mm; opacity:.95;")}
-  <div class="titulo-secao" style="margin:13mm 0 3mm;">Meu compromisso<br>comigo mesma</div>
+  ${ornamento("ramo_esquerdo.png", "top:2mm; left:-1mm; width:20mm;")}
+  ${ornamento("canto_inferior_direito.png", "bottom:-3mm; right:-3mm; width:34mm;")}
+  <div class="titulo-secao" style="margin-bottom:3mm;">Meu compromisso<br>comigo mesma</div>
   <p class="corpo" style="max-width:165mm; margin-bottom:1mm;">Antes de começar a planejar a escola, quero que você faça um último exercício. Pense em tudo o que escreveu até aqui: seus sonhos, suas necessidades, seus limites, suas metas e a mulher que deseja ser.</p>
   <p class="corpo-medium" style="margin-bottom:4mm;">Agora, transforme essas reflexões em um compromisso pessoal.</p>
   <p class="h1" style="color:var(--vinho); margin-bottom:2.5mm;">Em 2027, eu me comprometo a…</p>
@@ -311,12 +317,14 @@ paginas.push(pag("impar", `
 `));
 
 // 12 — ABERTURA MENSAL (exemplo: janeiro)
-paginas.push(pag("par bg-frente-creme", `
+paginas.push(pag("par", `
+  ${ornamento("canto_superior_esquerdo.png", "top:-4mm; left:-4mm; width:58mm;")}
+  ${ornamento("canto_inferior_direito.png", "bottom:-4mm; right:-4mm; width:58mm;")}
   <div style="display:flex; flex-direction:column; justify-content:center; height:100%; text-align:center;">
     <div class="titulo-mes" style="margin-bottom:3mm;">Janeiro</div>
     <div class="eyebrow">Foco do mês</div>
     <div class="h1" style="margin-bottom:3mm;">Planejar e preparar.</div>
-    <p class="corpo">Antes de a correria do ano letivo começar, decida o que vai guiar os próximos doze meses — para a escola e para você.</p>
+    <p class="corpo" style="max-width:130mm; margin:0 auto;">Antes de a correria do ano letivo começar, decida o que vai guiar os próximos doze meses — para a escola e para você.</p>
   </div>
 `));
 

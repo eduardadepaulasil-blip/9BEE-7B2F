@@ -12,28 +12,12 @@ body{ font-family:'Montserrat',sans-serif; }
   height: var(--artboard-h);
   background: var(--branco);
   position: relative;
+  z-index: 0; /* cria contexto de empilhamento próprio, para o z-index negativo do .orn valer só aqui dentro */
   overflow: hidden;
   padding: calc(var(--sangria) + var(--mx));
 }
 .pagina.par{ padding-left: calc(var(--sangria) + var(--mx)); padding-right: calc(var(--sangria) + var(--me)); }
 .pagina.impar{ padding-left: calc(var(--sangria) + var(--me)); padding-right: calc(var(--sangria) + var(--mx)); }
-
-/* páginas com imagem de fundo paisley (página inteira, não miniatura de canto) —
-   a área central livre da arte é menor que a página toda, então o preenchimento
-   usa uma margem maior que o padrão para nunca ficar sobre o desenho. */
-.pagina.bg-frente-branco, .pagina.bg-verso-branco, .pagina.bg-frente-creme, .pagina.bg-verso-creme{
-  background-size: 100% 100%;
-  background-position: center;
-  background-repeat: no-repeat;
-  /* a área 100% livre de traço destas artes mede ~37% x ~40% da página — medida
-     por varredura de pixel, não estimada. Fora desta caixa, o próprio desenho
-     cobriria texto. */
-  padding: 54mm 70mm 61mm 69mm;
-}
-.pagina.bg-frente-branco{ background-image: url('../assets/fundo/fundo-frente-branco.png'); }
-.pagina.bg-verso-branco{ background-image: url('../assets/fundo/fundo-verso-branco.png'); }
-.pagina.bg-frente-creme{ background-image: url('../assets/fundo/fundo-frente-creme.png'); }
-.pagina.bg-verso-creme{ background-image: url('../assets/fundo/fundo-verso-creme.png'); }
 
 /* marca de corte discreta, só visível na prova (classe opcional, off por padrão) */
 .pagina::before{
@@ -41,8 +25,10 @@ body{ font-family:'Montserrat',sans-serif; }
 }
 .mostrar-marcas-de-corte .pagina::before{ outline: .25mm dashed rgba(0,0,0,.25); }
 
-.corner{ position:absolute; pointer-events:none; }
-.corner img{ display:block; width:100%; }
+/* ornamento paisley individual (pack com canal alfa real) — sempre numa camada
+   decorativa abaixo do conteúdo, nunca sobre título/texto/campo. z-index negativo
+   já garante que fique atrás de todo o conteúdo normal, sem precisar tocar nele. */
+.orn{ position:absolute; z-index:-1; pointer-events:none; display:block; height:auto; }
 
 /* cada .pagina é uma folha própria do PDF */
 .pagina{ break-after: page; break-inside: avoid; }
