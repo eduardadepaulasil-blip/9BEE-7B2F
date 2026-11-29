@@ -19,7 +19,7 @@ function ymd(d) { return d.getFullYear() + "-" + String(d.getMonth() + 1).padSta
 const PASCOA = pascoa(ANO);
 const FERIADOS = {};
 [[0, 1, "Confraternização Universal"], [3, 21, "Tiradentes"], [4, 1, "Dia do Trabalho"], [8, 7, "Independência do Brasil"],
-[9, 12, "Nossa Senhora Aparecida"], [10, 2, "Finados"], [10, 15, "Proclamação da República"], [11, 25, "Natal"]
+[9, 12, "Nossa Senhora Aparecida"], [10, 2, "Finados"], [10, 15, "Proclamação da República"], [10, 20, "Consciência Negra"], [11, 25, "Natal"]
 ].forEach(([m, d, nome]) => { FERIADOS[ymd(new Date(ANO, m, d))] = nome; });
 FERIADOS[ymd(addDias(PASCOA, -47))] = "Carnaval";
 FERIADOS[ymd(addDias(PASCOA, -2))] = "Sexta-feira Santa";
@@ -37,6 +37,10 @@ function campo(styleExtra = "", placeholder = "") {
 function campoCheck() {
   fieldSeq++;
   return `<input type="checkbox" class="campo-check" data-field="f${fieldSeq}">`;
+}
+function campoArea(styleExtra = "") {
+  fieldSeq++;
+  return `<textarea class="campo campo-input" data-field="f${fieldSeq}" style="${styleExtra}"></textarea>`;
 }
 
 // ---------- roda da vida (SVG estático, 10 setores) ----------
@@ -82,52 +86,71 @@ function pilaresRows() {
 }
 
 // ---------- calendário mensal ----------
+// 7 colunas rigorosamente iguais (minmax(0,1fr), não "1fr" puro — isso impede que um
+// feriado comprido alargue a coluna) e linhas que esticam para ocupar a altura
+// disponível (grid-template-rows com fr), em vez de altura fixa por célula.
 function calendarioMes(ano, mes) {
   const primeiro = new Date(ano, mes, 1), ultimo = new Date(ano, mes + 1, 0);
   let inicio = new Date(primeiro); inicio.setDate(inicio.getDate() - ((inicio.getDay() + 6) % 7));
   let fim = new Date(ultimo); fim.setDate(fim.getDate() + ((7 - ((fim.getDay() + 6) % 7 + 1)) % 7));
   const dias = []; for (let d = new Date(inicio); d <= fim; d.setDate(d.getDate() + 1)) dias.push(new Date(d));
-  let html = '<div style="display:grid; grid-template-columns:repeat(7,1fr); gap:.3mm; background:var(--linha); border:.3mm solid var(--linha);">';
-  DIAS_SEMANA.forEach(d => { html += `<div class="legenda" style="background:var(--branco); padding:1.6mm 2mm;">${d}</div>`; });
+  const semanas = dias.length / 7;
+
+  const header = `<div style="display:grid; grid-template-columns:repeat(7,minmax(0,1fr)); gap:.3mm; margin-bottom:.6mm; flex:none;">`
+    + DIAS_SEMANA.map(d => `<div class="legenda" style="padding:0 2mm 1mm;">${d}</div>`).join("") + `</div>`;
+
+  let grid = `<div style="flex:1; min-height:0; display:grid; grid-template-columns:repeat(7,minmax(0,1fr)); grid-template-rows:repeat(${semanas},1fr); gap:.4mm; background:var(--linha); border:.3mm solid var(--linha);">`;
   dias.forEach(d => {
     const foraDoMes = d.getMonth() !== mes;
     const feriado = FERIADOS[ymd(d)];
-    html += `<div style="background:var(--branco); min-height:19mm; padding:1.2mm 2mm; opacity:${foraDoMes ? ".35" : "1"};">`
-      + `<div class="numero-data">${d.getDate()}</div>`
-      + (feriado ? `<div class="legenda" style="color:var(--vinho); opacity:1;">${feriado}</div>` : "")
+    grid += `<div style="background:#fff; min-width:0; min-height:0; padding:1.4mm 2mm; display:flex; flex-direction:column; overflow:hidden;">`
+      + `<div class="numero-data" style="flex:none;${foraDoMes ? " color:var(--linha);" : ""}">${d.getDate()}</div>`
+      + (feriado ? `<div class="feriado-label">${feriado}</div>` : "")
+      + campoArea("flex:1; min-height:0; margin-top:.6mm; width:100%; font-size:3mm; line-height:1.3; border-bottom:none;")
       + `</div>`;
   });
-  html += "</div>";
-  return html;
+  grid += "</div>";
+
+  const notas = `<div style="flex:none; margin-top:3mm;">`
+    + [1, 2, 3].map(() => `<div class="campo" style="margin-bottom:2.2mm;"></div>`).join("") + `</div>`;
+
+  return `<div style="display:flex; flex-direction:column; height:100%;">${header}${grid}${notas}</div>`;
 }
 
 // ---------- página dupla semanal — Alternativa A ----------
+// Largura de coluna fixa (igual nas duas páginas — 4 colunas à esquerda, 3 +
+// barra lateral à direita, mas todas as 7 colunas de dia com a MESMA largura)
+// e linhas em cinza-claro, não no tom bege do resto do planner.
+const SEMANA_COL_W = "46.5mm";
 function semanaDatas(segunda) { const out = []; for (let i = 0; i < 7; i++) out.push(addDias(segunda, i)); return out; }
+function campoSemana(extra = "") { return campo(`border-bottom-color:var(--cinza-claro); ${extra}`); }
 function cabecalhoDia(d, i) {
   const feriado = FERIADOS[ymd(d)];
-  return `<div style="display:flex; align-items:baseline; justify-content:space-between; border-bottom:.35mm solid var(--tinta); padding-bottom:.8mm; margin-bottom:1.6mm;">`
+  return `<div style="display:flex; align-items:baseline; justify-content:space-between; border-bottom:.35mm solid var(--tinta); padding-bottom:.8mm; margin-bottom:1.8mm;">`
     + `<span class="legenda">${DIAS_SEMANA[i]}</span><span class="numero-data">${String(d.getDate()).padStart(2, "0")}</span></div>`
-    + (feriado ? `<div class="legenda" style="color:var(--vinho); margin:-1mm 0 1.6mm;">${feriado}</div>` : "");
+    + (feriado ? `<div class="feriado-label" style="margin:-1mm 0 1.6mm;">${feriado}</div>` : "");
 }
 function semanalAltA(segunda) {
   const datasSemana = semanaDatas(segunda);
   const periodos = ["MANHÃ", "TARDE", "NOITE"];
   function coluna(d, i) {
-    let h = `<div style="flex:1; min-width:0; padding:0 1.4mm; border-right:.3mm solid var(--linha);">${cabecalhoDia(d, i)}`;
-    periodos.forEach(p => {
-      h += `<div class="legenda" style="opacity:.55; margin:1.8mm 0 .8mm;">${p}</div>`;
-      for (let k = 0; k < 5; k++) h += campo("display:block; margin-bottom:.9mm; width:100%;");
+    let h = `<div style="flex:0 0 ${SEMANA_COL_W}; min-width:0; padding:0 1.6mm; border-right:.3mm solid var(--cinza-claro); display:flex; flex-direction:column;">${cabecalhoDia(d, i)}`;
+    periodos.forEach((p, pi) => {
+      h += `<div class="legenda" style="opacity:.55; margin:${pi === 0 ? "0" : "1.8mm"} 0 .9mm;">${p}</div>`
+        + `<div style="flex:1; display:flex; flex-direction:column; justify-content:space-between; min-height:0;">`
+        + [0, 1, 2, 3, 4].map(() => campoSemana("display:block; width:100%;")).join("")
+        + `</div>`;
     });
     return h + "</div>";
   }
-  const esquerda = `<section class="pagina par"><div style="display:flex; height:100%;">${[0, 1, 2, 3].map(j => coluna(datasSemana[j], j)).join("")}</div></section>`;
-  const direita = `<section class="pagina impar"><div style="display:flex; height:100%;">`
+  const esquerda = `<section class="pagina par semanal"><div style="display:flex; height:100%;">${[0, 1, 2, 3].map(j => coluna(datasSemana[j], j)).join("")}</div></section>`;
+  const direita = `<section class="pagina impar semanal"><div style="display:flex; height:100%;">`
     + [4, 5, 6].map(j => coluna(datasSemana[j], j)).join("")
-    + `<div style="width:28mm; padding-left:2.6mm;">`
+    + `<div style="flex:1; min-width:0; padding-left:3mm; display:flex; flex-direction:column;">`
     + `<div class="h2" style="margin-bottom:2.5mm;">Esta semana</div>`
-    + `<div class="legenda" style="margin-bottom:.8mm;">Prioridades</div>${campo("display:block; margin-bottom:.8mm;")}${campo("display:block; margin-bottom:2.6mm;")}`
-    + `<div class="legenda" style="margin-bottom:.8mm;">Delegações</div>${campo("display:block; margin-bottom:.8mm;")}${campo("display:block; margin-bottom:2.6mm;")}`
-    + `<div class="legenda" style="margin-bottom:.8mm;">Pendências</div>${campo("display:block; margin-bottom:.8mm;")}${campo("display:block;")}`
+    + `<div class="legenda" style="margin-bottom:.8mm;">Prioridades</div>${campoSemana("display:block; margin-bottom:1.2mm;")}${campoSemana("display:block; margin-bottom:3mm;")}`
+    + `<div class="legenda" style="margin-bottom:.8mm;">Delegações</div>${campoSemana("display:block; margin-bottom:1.2mm;")}${campoSemana("display:block; margin-bottom:3mm;")}`
+    + `<div class="legenda" style="margin-bottom:.8mm;">Pendências</div>${campoSemana("display:block; margin-bottom:1.2mm;")}${campoSemana("display:block; flex:1;")}`
     + `</div></div></section>`;
   return `<div class="dupla">${esquerda}${direita}</div>`;
 }
@@ -330,8 +353,10 @@ paginas.push(pag("par", `
 
 // 13 — CALENDÁRIO MENSAL
 paginas.push(pag("impar", `
-  <div class="h1" style="margin-bottom:3.5mm;">Calendário de janeiro</div>
-  ${calendarioMes(ANO, 0)}
+  <div style="display:flex; flex-direction:column; height:100%;">
+    <div class="h1" style="margin-bottom:3mm; flex:none;">Calendário de janeiro</div>
+    <div style="flex:1; min-height:0;">${calendarioMes(ANO, 0)}</div>
+  </div>
 `));
 
 // 14/15 — DUPLA SEMANAL
@@ -404,10 +429,14 @@ const siteHtml = `<!doctype html>
 </head>
 <body>
 <div id="app">
+  <button id="btn-expand" type="button" title="Mostrar menu">☰</button>
   <nav id="sidebar">
     <div id="sidebar-head">
-      <div id="sidebar-title">Planner da Diretora<br>2027</div>
-      <div id="sidebar-sub">${totalPaginasFisicas} páginas</div>
+      <div>
+        <div id="sidebar-title">Planner da Diretora<br>2027</div>
+        <div id="sidebar-sub">${totalPaginasFisicas} páginas</div>
+      </div>
+      <button id="btn-collapse" type="button" title="Recolher menu">‹</button>
     </div>
     <div id="indice"></div>
     <div id="sidebar-foot">
@@ -424,6 +453,7 @@ const siteHtml = `<!doctype html>
     <button id="btn-single" type="button" class="toggle">Página única</button>
     <button id="btn-spread" type="button" class="toggle">Dupla</button>
     <span class="sep"></span>
+    <button id="btn-fit" type="button" class="toggle">Ajustar à tela</button>
     <button id="btn-zoom-out" type="button" title="Reduzir">−</button>
     <span id="zoom-label">100%</span>
     <button id="btn-zoom-in" type="button" title="Ampliar">+</button>

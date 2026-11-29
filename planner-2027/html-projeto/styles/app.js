@@ -2,11 +2,14 @@
   "use strict";
   var PREFIX = "planner2027:";
   var indiceData = JSON.parse(document.getElementById("indice-data").textContent);
+  var appEl = document.getElementById("app");
+  var stage = document.getElementById("stage");
   var stageInner = document.getElementById("stage-inner");
   var nodes = Array.prototype.slice.call(stageInner.children); // 1 <section.pagina> ou <div.dupla> por item do índice
   var current = 0;
   var mode = "single"; // "single" | "spread"
   var zoom = 0.42;
+  var fit = true; // true = recalcula o zoom a cada render/resize para caber na tela
 
   // ---------- barra lateral ----------
   var indiceEl = document.getElementById("indice");
@@ -31,19 +34,56 @@
     });
   })();
 
+  document.getElementById("btn-collapse").addEventListener("click", function () { appEl.classList.add("collapsed"); setTimeout(computeFitIfNeeded, 200); });
+  document.getElementById("btn-expand").addEventListener("click", function () { appEl.classList.remove("collapsed"); setTimeout(computeFitIfNeeded, 200); });
+
   // ---------- navegação ----------
   function isPar(node) { return node.classList && node.classList.contains("par"); }
   function isImpar(node) { return node.classList && node.classList.contains("impar"); }
   function isDupla(node) { return node.classList && node.classList.contains("dupla"); }
 
-  function render() {
-    nodes.forEach(function (n) { n.style.display = "none"; });
+  function paginasVisiveis() {
     var toShow = [current];
     if (mode === "spread" && !isDupla(nodes[current])) {
       var n = nodes[current];
       if (isPar(n) && nodes[current + 1]) toShow = [current, current + 1];
       else if (isImpar(n) && nodes[current - 1] !== undefined && nodes[current - 1]) toShow = [current - 1, current];
     }
+    return toShow;
+  }
+
+  function computeFitScale(visibleIdx) {
+    var totalW = 0, maxH = 0;
+    visibleIdx.forEach(function (i) {
+      var n = nodes[i];
+      if (!n) return;
+      totalW += n.offsetWidth;
+      maxH = Math.max(maxH, n.offsetHeight);
+    });
+    totalW += Math.max(0, visibleIdx.length - 1) * 6;
+    if (!totalW || !maxH) return zoom;
+    var pad = 64;
+    var availW = stage.clientWidth - pad;
+    var availH = stage.clientHeight - pad;
+    var s = Math.min(availW / totalW, availH / maxH);
+    return Math.max(0.1, Math.min(1.5, Math.round(s * 100) / 100));
+  }
+
+  function computeFitIfNeeded() {
+    if (!fit) return;
+    zoom = computeFitScale(paginasVisiveis());
+    applyZoomOnly();
+  }
+
+  function applyZoomOnly() {
+    document.getElementById("zoom-label").textContent = Math.round(zoom * 100) + "%";
+    stageInner.style.transform = "scale(" + zoom + ")";
+    document.getElementById("btn-fit").classList.toggle("is-active", fit);
+  }
+
+  function render() {
+    nodes.forEach(function (n) { n.style.display = "none"; });
+    var toShow = paginasVisiveis();
     toShow.forEach(function (i) { if (nodes[i]) nodes[i].style.display = ""; });
 
     itemEls.forEach(function (el, i) { el.classList.toggle("is-current", i === current); });
@@ -51,8 +91,9 @@
     document.getElementById("toolbar-label").textContent = (current + 1) + " / " + indiceData.length + " — " + entry.titulo;
     document.getElementById("btn-single").classList.toggle("is-active", mode === "single");
     document.getElementById("btn-spread").classList.toggle("is-active", mode === "spread");
-    document.getElementById("zoom-label").textContent = Math.round(zoom * 100) + "%";
-    stageInner.style.transform = "scale(" + zoom + ")";
+
+    if (fit) zoom = computeFitScale(toShow);
+    applyZoomOnly();
 
     var active = itemEls[current];
     if (active) active.scrollIntoView({ block: "nearest" });
@@ -67,12 +108,18 @@
   document.getElementById("btn-next").addEventListener("click", function () { go(current + 1); });
   document.getElementById("btn-single").addEventListener("click", function () { mode = "single"; render(); });
   document.getElementById("btn-spread").addEventListener("click", function () { mode = "spread"; render(); });
-  document.getElementById("btn-zoom-in").addEventListener("click", function () { zoom = Math.min(1, Math.round((zoom + 0.05) * 100) / 100); render(); });
-  document.getElementById("btn-zoom-out").addEventListener("click", function () { zoom = Math.max(0.2, Math.round((zoom - 0.05) * 100) / 100); render(); });
+  document.getElementById("btn-fit").addEventListener("click", function () { fit = true; render(); });
+  document.getElementById("btn-zoom-in").addEventListener("click", function () { fit = false; zoom = Math.min(1.5, Math.round((zoom + 0.05) * 100) / 100); applyZoomOnly(); });
+  document.getElementById("btn-zoom-out").addEventListener("click", function () { fit = false; zoom = Math.max(0.1, Math.round((zoom - 0.05) * 100) / 100); applyZoomOnly(); });
   document.addEventListener("keydown", function (e) {
     if (e.target && (e.target.tagName === "INPUT" || e.target.tagName === "TEXTAREA")) return;
     if (e.key === "ArrowRight") go(current + 1);
     if (e.key === "ArrowLeft") go(current - 1);
+  });
+  var resizeTimer = null;
+  window.addEventListener("resize", function () {
+    clearTimeout(resizeTimer);
+    resizeTimer = setTimeout(computeFitIfNeeded, 120);
   });
 
   // ---------- campos digitáveis: autosalvamento no navegador ----------

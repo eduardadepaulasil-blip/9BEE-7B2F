@@ -39,11 +39,19 @@ Alterar conteúdo/diagramação: editar `src/build.js` (templates de página) ou
 
 ## O site navegável (`index.html`)
 
-- Sidebar com índice de todas as páginas, agrupado por Parte.
-- Botões anterior/próxima, visualização em página única ou dupla, zoom.
-- Todo campo de preenchimento é um `<input>`/`<checkbox>` de verdade — dá para
-  digitar. O preenchimento é salvo automaticamente no navegador (`localStorage`),
-  por página/arquivo aberto.
+- Sidebar com índice de todas as páginas, agrupado por Parte — recolhível
+  (botão `‹` no topo; reabre pelo `☰` que aparece recolhido).
+- Botões anterior/próxima, visualização em página única ou dupla, zoom manual
+  (+/−) e **"Ajustar à tela"**: recalcula o zoom automaticamente para caber a
+  página (ou a dupla) inteira na área visível, e refaz esse cálculo sozinho ao
+  redimensionar a janela ou recolher a sidebar. Clicar em +/− desliga o ajuste
+  automático; clicar em "Ajustar à tela" liga de novo.
+- O zoom é só `transform: scale()` em `#stage-inner` na tela — `@media print`
+  zera esse transform, então a visualização nunca influencia o tamanho físico
+  exportado.
+- Todo campo de preenchimento é um `<input>`/`<textarea>`/`<checkbox>` de
+  verdade — dá para digitar, inclusive dentro de cada célula do calendário
+  mensal. O preenchimento é salvo automaticamente no navegador (`localStorage`).
 - Exportar/importar o preenchimento em `.json` (botões na sidebar).
 - Botão "Exportar / imprimir PDF" chama `window.print()`, que usa as mesmas
   regras de `print.css` (tamanho físico real, sem a sidebar/barra de ferramentas).
@@ -88,6 +96,31 @@ sem ornamento — a prioridade ali é o espaço de preenchimento, não a decora�
 - Na tela, duas páginas (`.par` + `.impar`) dentro de uma `div.dupla` aparecem lado
   a lado só para efeito visual; na impressão, `.dupla` vira `display:contents` e
   cada página sai como folha própria — exatamente como será encadernado.
+
+## Calendário mensal e dupla semanal
+
+- Calendário: 7 colunas com `grid-template-columns: repeat(7, minmax(0,1fr))`
+  — o `minmax(0, ...)` é o que impede um feriado comprido de alargar a coluna
+  (um `1fr` puro não garante isso sozinho). As linhas usam
+  `grid-template-rows: repeat(N, 1fr)` dentro de um container `flex:1`, então a
+  grade estica para ocupar a altura disponível em vez de ter altura fixa por
+  célula; o que sobra vira 3 linhas claras de anotação (sempre presentes, não
+  só quando sobra espaço). Dias de outro mês: fundo branco igual, só o número
+  muda de cor. Feriado em `.feriado-label` (Montserrat Medium, menor). Cada
+  célula tem um `<textarea>` para digitar compromisso na versão digital.
+- Lista de feriados nacionais revisada: incluí a Consciência Negra (20/11),
+  feriado nacional por lei desde 2024 (Lei 14.759/2023) — não estava na lista
+  anterior.
+- Dupla semanal: largura de coluna fixa (`flex: 0 0 46.5mm`) igual nas duas
+  páginas — antes a página direita tinha só 3 colunas de dia dividindo o
+  mesmo espaço de 4, então elas saíam mais largas que as da esquerda. Agora a
+  barra lateral ("Esta semana") é que absorve o espaço restante, não o
+  contrário. Linhas em `--cinza-claro` (não mais o bege do resto do planner).
+  Margem superior/inferior reduzida ao mínimo (`.pagina.semanal`), preservando
+  só a margem de encadernação cheia.
+- A semana-exemplo construída é 04–10/jan; os dias 1–3/jan (fora da primeira
+  segunda-feira) entram numa semana parcial própria quando o mês inteiro for
+  construído — ainda não construí os 12 meses, só os modelos, como pedido.
 
 ## Verificado nesta rodada
 

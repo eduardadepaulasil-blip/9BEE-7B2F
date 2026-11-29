@@ -19,6 +19,10 @@ body{ font-family:'Montserrat',sans-serif; }
 .pagina.par{ padding-left: calc(var(--sangria) + var(--mx)); padding-right: calc(var(--sangria) + var(--me)); }
 .pagina.impar{ padding-left: calc(var(--sangria) + var(--me)); padding-right: calc(var(--sangria) + var(--mx)); }
 
+/* planejamento semanal: só a margem de encadernação precisa ser generosa —
+   topo/base ficam no mínimo (sangria + 3mm) para maximizar a altura de escrita. */
+.pagina.semanal{ padding-top: calc(var(--sangria) + 3mm); padding-bottom: calc(var(--sangria) + 3mm); }
+
 /* marca de corte discreta, só visível na prova (classe opcional, off por padrão) */
 .pagina::before{
   content:""; position:absolute; inset: var(--sangria); border: 0; pointer-events:none;
