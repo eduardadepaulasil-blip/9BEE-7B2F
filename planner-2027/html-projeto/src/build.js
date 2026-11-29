@@ -394,10 +394,10 @@ paginas.push(semanalAltA(new Date(2027, 0, 4)));
     <div style="flex:1; min-height:0; display:flex; flex-direction:column; justify-content:space-between;">
       <div style="display:grid; grid-template-columns:1fr 1fr; gap:3mm 10mm; flex:none;">
         <div>${tituloRow("var(--vinho)", "Metas alcançadas")}${[0, 1, 2, 3].map(() => campo(linhaH)).join("")}</div>
-        <div>${tituloRow("var(--verde)", "Metas não alcançadas")}${[0, 1, 2, 3].map(() => campo(linhaH)).join("")}</div>
+        <div>${tituloRow("var(--laranja)", "Metas não alcançadas")}${[0, 1, 2, 3].map(() => campo(linhaH)).join("")}</div>
       </div>
-      <div style="flex:none;">${tituloRow("var(--vinho)", "Resultados da escola e conquistas pessoais")}${[0, 1, 2].map(() => campo(linhaH)).join("")}</div>
-      <div style="flex:none;">${tituloRow("var(--verde)", "Dificuldades enfrentadas e ajustes necessários")}${[0, 1, 2].map(() => campo(linhaH)).join("")}</div>
+      <div style="flex:none;">${tituloRow("var(--verde)", "Resultados da escola e conquistas pessoais")}${[0, 1, 2].map(() => campo(linhaH)).join("")}</div>
+      <div style="flex:none;">${tituloRow("var(--rosa)", "Dificuldades enfrentadas e ajustes necessários")}${[0, 1, 2].map(() => campo(linhaH)).join("")}</div>
       <div style="display:grid; grid-template-columns:1fr 1fr; gap:3mm 10mm; flex:none;">
         <div>${tituloRow("var(--vinho)", "Pendências para fevereiro")}${[0, 1, 2, 3].map(() => campo(linhaH)).join("")}</div>
         <div>${tituloRow("var(--verde)", "Prioridades de fevereiro")}${[0, 1, 2, 3].map(() => campo(linhaH)).join("")}</div>
