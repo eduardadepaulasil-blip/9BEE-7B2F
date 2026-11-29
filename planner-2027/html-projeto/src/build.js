@@ -77,7 +77,7 @@ function rodaLista() {
 
 // ---------- roda dos pilares da gestão escolar ----------
 const PILARES = ["Pedagógico", "Administrativo", "Financeiro", "Gestão de pessoas", "Estrutura física", "Comunicação", "Marketing e captação", "Relacionamento com as famílias"];
-function rodaPilaresSVG() { return construirRodaSVG(PILARES, 86, 81.9); }
+function rodaPilaresSVG() { return construirRodaSVG(PILARES, 130, 123.8); }
 
 // ---------- tabela genérica em branco (linhas e colunas totalmente preenchíveis) ----------
 function tabelaBranco(cols, n, headerBg) {
@@ -487,30 +487,30 @@ paginas.push(pag("impar", `
 // 15 — RODA DOS PILARES DA GESTÃO ESCOLAR
 paginas.push(pag("par", `
   <div style="display:flex; flex-direction:column; height:100%;">
-    <div class="titulo-secao" style="color:var(--verde); margin-bottom:1.4mm; flex:none;">Roda dos pilares<br>da gestão escolar</div>
-    <p class="corpo" style="margin-bottom:2.4mm; flex:none;">Avalie cada pilar de 0 a 10 no início, no meio e no final do ano, e registre uma ação concreta para evoluir. Use a roda para visualizar, de relance, o equilíbrio da sua gestão.</p>
-    <div style="display:flex; gap:6mm; align-items:flex-start; flex:1; min-height:0;">
+    <div class="titulo-secao" style="color:var(--verde); margin-bottom:1.2mm; flex:none;">Roda dos pilares<br>da gestão escolar</div>
+    <p class="corpo" style="margin-bottom:1.6mm; font-size:3.2mm; flex:none;">Avalie cada pilar de 0 a 10 no início, no meio e no final do ano, e registre uma ação concreta para evoluir.</p>
+    <div style="display:flex; gap:5mm; align-items:flex-start; flex:1; min-height:0;">
       <div style="flex:none;">${rodaPilaresSVG()}</div>
       <div style="flex:1; min-width:0;">
-        <div style="display:flex; gap:2mm; margin-bottom:1mm; padding-right:1mm;">
+        <div style="display:flex; gap:1.5mm; margin-bottom:.8mm; padding-right:1mm;">
           <span style="flex:1;"></span>
-          <span class="legenda" style="width:9mm; text-align:center; opacity:.6; font-size:2.4mm;">INÍ.</span>
-          <span class="legenda" style="width:9mm; text-align:center; opacity:.6; font-size:2.4mm;">MEIO</span>
-          <span class="legenda" style="width:9mm; text-align:center; opacity:.6; font-size:2.4mm;">FIM</span>
+          <span class="legenda" style="width:8mm; text-align:center; opacity:.6; font-size:2.1mm;">INÍ.</span>
+          <span class="legenda" style="width:8mm; text-align:center; opacity:.6; font-size:2.1mm;">MEIO</span>
+          <span class="legenda" style="width:8mm; text-align:center; opacity:.6; font-size:2.1mm;">FIM</span>
         </div>
         ${PILARES.map((p, i) => `
-        <div style="margin-bottom:2.3mm;">
-          <div style="display:flex; align-items:baseline; gap:2mm;">
-            <span class="corpo-medium" style="color:${CICLO_CORES[i % 3]}; flex:1;">${p}</span>
-            ${campo("width:9mm; height:auto; text-align:center;")}
-            ${campo("width:9mm; height:auto; text-align:center;")}
-            ${campo("width:9mm; height:auto; text-align:center;")}
+        <div style="margin-bottom:1.9mm;">
+          <div style="display:flex; align-items:baseline; gap:1.5mm;">
+            <span class="corpo-medium" style="color:${CICLO_CORES[i % 3]}; flex:1; font-size:3mm;">${p}</span>
+            ${campo("width:8mm; height:auto; text-align:center;")}
+            ${campo("width:8mm; height:auto; text-align:center;")}
+            ${campo("width:8mm; height:auto; text-align:center;")}
           </div>
-          ${campo("display:block; width:100%; height:auto; margin-top:.6mm;", "uma ação para evoluir")}
+          ${campo("display:block; width:100%; height:auto; font-size:3mm; margin-top:.5mm;", "uma ação para evoluir")}
         </div>`).join("")}
       </div>
     </div>
-    <p class="epigrafe" style="margin-top:1mm; flex:none;">Uma escola estruturada não depende de uma única área funcionando bem, mas do equilíbrio entre todos os seus pilares.</p>
+    <p class="epigrafe" style="margin-top:1mm; font-size:3.4mm; flex:none;">Uma escola estruturada não depende de uma única área funcionando bem, mas do equilíbrio entre todos os seus pilares.</p>
   </div>
 `));
 

@@ -237,7 +237,8 @@ para que tudo coubesse sem cortes.
   (`construirRodaSVG`) reaproveitada pelas duas páginas, com tamanhos
   físicos diferentes. Depois de aprovada, a página foi refeita para dar
   destaque à roda (o item mais importante da página, a pedido): ela cresceu
-  para 86mm — maior até que a da roda da vida — e a antiga tabela de 5
+  em duas rodadas até 130mm — bem maior que a da roda da vida (70mm) — com
+  os textos ao redor reduzidos para abrir espaço; a antiga tabela de 5
   colunas (Pilar/Início/Meio/Fim/Ação) virou uma lista ao lado da roda, um
   item por pilar, com os três campos de nota (Início/Meio/Fim) e a ação
   para evoluir logo abaixo de cada um.
