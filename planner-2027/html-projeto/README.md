@@ -138,6 +138,51 @@ sem ornamento — a prioridade ali é o espaço de preenchimento, não a decora�
 - Site testado via Playwright: navegação, modo dupla, zoom, campo digitável e
   autosalvamento no `localStorage` funcionando.
 
+## Refinamentos desta rodada
+
+- **Pilares da minha gestão**: linhas mais altas (2 campos de ação por pilar,
+  em vez de 1), cores da paleta ciclando no nome de cada pilar, cabeçalho da
+  tabela com fundo verde-petróleo e texto branco, ornamento `ramo_direito.png`
+  no canto inferior direito. Altura de linha ajustada por tentativa/erro
+  (`height:5.4mm` nos campos, `padding:2mm` na célula) até os 8 pilares
+  caberem sem cortar — a versão inicial com campos mais altos estourava a
+  página e cortava os 3 últimos pilares.
+- **Meu compromisso comigo mesma**: página inteira em coluna flex
+  (`height:100%`), com mais respiro entre os campos de compromisso, a
+  "promessa pessoal" ocupando o espaço restante em 4 linhas
+  (`flex:1; justify-content:space-between`), e Data/Assinatura immediatamente
+  acima do rodapé. Duas frases finais restauradas (a epígrafe de fechamento e
+  a frase de transição para a Parte 2), que tinham ficado de fora numa
+  rodada anterior.
+- **Fechamento do mês**: redesenhado como coluna flex única com os 6 blocos
+  (Metas alcançadas/não alcançadas, Resultados, Dificuldades, Pendências,
+  Prioridades) em `flex:none` e `justify-content:space-between` no
+  container pai — exatamente 4/4/3/3/4/4 linhas, títulos alternando
+  verde-petróleo/vinho, ornamento `paisley_pequeno_1.png` no canto. Precisou
+  reduzir a altura padrão dos campos (de 8,5mm para 5,4mm) só nesta página;
+  do contrário as 22 linhas somadas não cabiam na altura física disponível.
+- **Eu também preciso de cuidado**: removidas as barras verticais rosa ao
+  lado de cada pergunta; cada uma das 5 perguntas ganhou uma segunda linha de
+  resposta; frase reflexiva final e assinatura restauradas. Mesma lógica de
+  altura reduzida de campo (5,4mm) que o Fechamento, pelo mesmo motivo —
+  5 perguntas × 2 linhas não cabiam com a altura padrão de 8,5mm.
+- **Calendário mensal**: título em Montserrat ExtraBold, verde-petróleo,
+  caixa alta; bloco de observações rotulado "Anotações do mês"; ornamento
+  `ramo_horizontal_1.png` no canto superior direito, sem tocar na grade.
+- **Dupla semanal**: nomes dos dias em verde-petróleo, datas em laranja,
+  títulos da barra lateral ("Esta semana") em vinho; Prioridades e
+  Delegações fixas em 4 linhas cada, Pendências ocupando o espaço restante
+  (`flex:1; justify-content:space-between`).
+- **Minha roda da vida**: roda SVG reduzida (72×68,5mm → 62×59mm) e espaços
+  internos comprimidos para abrir espaço para a epígrafe de fechamento e a
+  assinatura "@nasaladadiretora", que tinham ficado de fora numa rodada
+  anterior e, ao serem restauradas, estouravam a página.
+- **Carta de boas-vindas**: ainda não foi substituída pelo texto definitivo —
+  nenhum texto final para esta página chegou a ser enviado nesta conversa
+  (nem em anexo, nem colado). A versão em `build.js` continua sendo o
+  rascunho original. Pendente: receber o texto definitivo para substituir
+  integralmente.
+
 ## Pendências antes de qualquer impressão em gráfica real
 
 - **Cor**: este PDF está em **RGB** (saída padrão do Chromium). Gráficas offset
