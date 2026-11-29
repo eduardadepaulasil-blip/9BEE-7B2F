@@ -387,20 +387,21 @@ paginas.push(semanalAltA(new Date(2027, 0, 4)));
 // 16 — FECHAMENTO MENSAL
 (function () {
   const linhaH = "display:block; width:100%; height:5.4mm; margin-bottom:1.2mm;";
-  const tituloRow = (cor, texto) => `<div class="h2" style="color:${cor}; margin-bottom:1.5mm;">${texto}</div>`;
+  const tituloRow = (cor, texto) => `<div class="h2" style="color:${cor}; margin-bottom:1.3mm;">${texto}</div>`;
+  const caixa = (cor, corClara, texto, n) => `<div style="background:${corClara}; border-radius:3mm; padding:2.6mm 3mm 1.8mm;">${tituloRow(cor, texto)}${[...Array(n)].map(() => campo(linhaH)).join("")}</div>`;
   paginas.push(pag("par", `
   <div style="display:flex; flex-direction:column; height:100%;">
-    <div class="h1" style="color:var(--verde); margin-bottom:2.5mm; flex:none;">Fechamento de janeiro</div>
+    <div class="h1" style="color:var(--verde); margin-bottom:2.2mm; flex:none;">Fechamento de janeiro</div>
     <div style="flex:1; min-height:0; display:flex; flex-direction:column; justify-content:space-between;">
-      <div style="display:grid; grid-template-columns:1fr 1fr; gap:3mm 10mm; flex:none;">
-        <div>${tituloRow("var(--vinho)", "Metas alcançadas")}${[0, 1, 2, 3].map(() => campo(linhaH)).join("")}</div>
-        <div>${tituloRow("var(--laranja)", "Metas não alcançadas")}${[0, 1, 2, 3].map(() => campo(linhaH)).join("")}</div>
+      <div style="display:grid; grid-template-columns:1fr 1fr; gap:3mm 6mm; flex:none;">
+        ${caixa("var(--vinho)", "#F4E6EE", "Metas alcançadas", 4)}
+        ${caixa("var(--laranja)", "#FDEDDF", "Metas não alcançadas", 4)}
       </div>
       <div style="flex:none;">${tituloRow("var(--verde)", "Resultados da escola e conquistas pessoais")}${[0, 1, 2].map(() => campo(linhaH)).join("")}</div>
       <div style="flex:none;">${tituloRow("var(--rosa)", "Dificuldades enfrentadas e ajustes necessários")}${[0, 1, 2].map(() => campo(linhaH)).join("")}</div>
-      <div style="display:grid; grid-template-columns:1fr 1fr; gap:3mm 10mm; flex:none;">
-        <div>${tituloRow("var(--vinho)", "Pendências para fevereiro")}${[0, 1, 2, 3].map(() => campo(linhaH)).join("")}</div>
-        <div>${tituloRow("var(--verde)", "Prioridades de fevereiro")}${[0, 1, 2, 3].map(() => campo(linhaH)).join("")}</div>
+      <div style="display:grid; grid-template-columns:1fr 1fr; gap:3mm 6mm; flex:none;">
+        ${caixa("var(--vinho)", "#F4E6EE", "Pendências para fevereiro", 4)}
+        ${caixa("var(--laranja)", "#FDEDDF", "Prioridades de fevereiro", 4)}
       </div>
     </div>
   </div>
