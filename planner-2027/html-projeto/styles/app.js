@@ -180,6 +180,36 @@
     if (typeof window.print === "function") window.print();
   });
 
+  // ---------- planejamento financeiro: resultado e totais calculados automaticamente ----------
+  function fmtReais(n) {
+    return "R$ " + n.toLocaleString("pt-BR", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  }
+  function parseReais(str) {
+    if (!str) return 0;
+    var v = parseFloat(String(str).replace(/[^\d,.-]/g, "").replace(",", "."));
+    return isNaN(v) ? 0 : v;
+  }
+  function financeiroRecalc() {
+    var totals = { prevista: 0, realizada: 0, despesa: 0 };
+    document.querySelectorAll(".fin-row").forEach(function (row) {
+      var get = function (tipo) { var el = row.querySelector('[data-fin="' + tipo + '"]'); return el ? parseReais(el.value) : 0; };
+      var prevista = get("prevista"), realizada = get("realizada"), despesa = get("despesa");
+      var out = row.querySelector(".fin-resultado");
+      if (out) out.textContent = fmtReais(realizada - despesa);
+      totals.prevista += prevista; totals.realizada += realizada; totals.despesa += despesa;
+    });
+    var totalRow = document.querySelector(".fin-total-row");
+    if (totalRow) {
+      totalRow.querySelectorAll(".fin-total").forEach(function (el) { el.textContent = fmtReais(totals[el.dataset.fin] || 0); });
+      var outTotal = totalRow.querySelector(".fin-resultado-total");
+      if (outTotal) outTotal.textContent = fmtReais(totals.realizada - totals.despesa);
+    }
+  }
+  stageInner.addEventListener("input", function (e) {
+    if (e.target.classList && e.target.classList.contains("fin-input")) financeiroRecalc();
+  });
+
   restoreFields();
+  financeiroRecalc();
   render();
 })();

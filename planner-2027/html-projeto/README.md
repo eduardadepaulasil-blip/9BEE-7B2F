@@ -183,6 +183,53 @@ sem ornamento — a prioridade ali é o espaço de preenchimento, não a decora�
   rascunho original. Pendente: receber o texto definitivo para substituir
   integralmente.
 
+## As 24 primeiras páginas (Parte 1 + Parte 2) — Etapas 2 e 3
+
+Nesta rodada o projeto recebeu os scripts definitivos completos das Partes 1
+e 2 e foi reconstruído para segui-los à risca, com liberdade criativa de
+diagramação (não repete sempre o mesmo modelo de título/texto/linhas; os
+títulos alternam entre vinho, laranja, verde-petróleo e rosa).
+
+**Parte 1 — Eu, além da direção (páginas 1–12)**: Carta de boas-vindas e
+"Antes de planejar, olhe para você" foram reescritas com o texto definitivo
+agora recebido (a carta não tinha texto final antes; o rascunho foi
+substituído integralmente e a identificação "RASCUNHO" removida). "Este
+planner pertence a" ganhou os novos campos do script (Nome, Minha escola,
+Meu contato, Minha palavra para 2027, Um sonho que quero realizar). Duas
+páginas novas foram criadas: "Quem sou e quem desejo ser" (duas colunas,
+vinho × verde) e "Minha palavra para 2027" (campo central em destaque,
+composição mais artística). "Minhas metas pessoais" passou a usar blocos com
+fundo suave em 3 cores da paleta em vez de barra lateral colorida.
+
+**Parte 2 — A escola que eu quero construir (páginas 13–24)**: construída do
+zero a partir dos scripts — Minha identidade como líder, Retrato atual da
+minha escola (com indicadores em quadros e tabela de estrutura), Roda dos
+pilares da gestão escolar (a antiga "Os pilares da minha gestão", com nomes
+de pilares e coluna "Final" ajustados ao script e duas perguntas finais
+acrescentadas), Diagnóstico da minha escola (SWOT em 4 quadros 2×2 com
+fundos suaves verde/rosa/laranja/vinho), Minha visão de futuro, Minhas cinco
+grandes metas de gestão (5 blocos coloridos), Planejamento financeiro anual
+(tabela de 12 meses com **resultado e totais calculados automaticamente**
+via `app.js`, só na versão digital — no PDF de impressão os campos ficam em
+branco), Metas de matrículas e rematrículas, Gestão de pessoas, Qualidade
+pedagógica e Marketing/comunicação — todas com a combinação de quadros,
+checklists e tabelas pedida. O Calendário anual 2027 (12 mini-calendários)
+foi reposicionado para ser a página 24, no lugar do final da Parte 2, como
+pedido no script mais recente.
+
+**O que ficou de fora**: a página "Calendário escolar" (onde a diretora colava
+o calendário letivo da própria instituição), criada numa rodada anterior a
+pedido, **não está na lista das 24 páginas aprovadas neste script** e foi
+removida da sequência principal. Se ainda fizer sentido, ela pode voltar
+como um apêndice — só avisar.
+
+Cada uma das 24 páginas foi conferida individualmente via `pdftoppm`
+(fidelidade de texto, sequência, estouro de conteúdo, sobreposição de
+ornamento, dimensão física) — alguns ajustes de espaçamento foram
+necessários em "Retrato atual da minha escola", "Roda dos pilares",
+"Planejamento financeiro anual" e "Marketing, comunicação e relacionamento"
+para que tudo coubesse sem cortes.
+
 ## Pendências antes de qualquer impressão em gráfica real
 
 - **Cor**: este PDF está em **RGB** (saída padrão do Chromium). Gráficas offset

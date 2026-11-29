@@ -4,7 +4,7 @@
 @font-face{ font-family:'Cormorant Garamond'; src:url('../fonts/CormorantGaramond-Italic.woff2') format('woff2'); font-weight:400; font-style:italic; font-display:swap; }
 
 :root{
-  --branco:#FFFFFF; --vinho:#731C50; --rosa:#D33683; --coral:#F26B78; --laranja:#ED8749; --verde:#246B64;
+  --branco:#FFFFFF; --vinho:#731C50; --rosa:#D33683; --coral:#F26B78; --laranja:#ED8749; --verde:#246B64; --bege:#F5EBDD;
   --tinta:#2E2420; --linha:#D8C6AE; --cinza-claro:#E2E2E2;
 
   /* dimensões físicas */
