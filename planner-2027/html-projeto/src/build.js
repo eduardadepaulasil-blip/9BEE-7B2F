@@ -344,8 +344,6 @@ paginas.push(pag("par", `
 
 // 10 — MEU COMPROMISSO COMIGO MESMA
 paginas.push(pag("impar", `
-  ${ornamento("ramo_esquerdo.png", "top:2mm; left:-1mm; width:20mm;")}
-  ${ornamento("canto_inferior_direito.png", "bottom:-3mm; right:-3mm; width:34mm;")}
   <div style="display:flex; flex-direction:column; height:100%;">
     <div class="titulo-secao" style="margin-bottom:3mm; flex:none;">Meu compromisso<br>comigo mesma</div>
     <p class="corpo" style="max-width:165mm; margin-bottom:1mm; flex:none;">Antes de começar a planejar a escola, quero que você faça um último exercício. Pense em tudo o que escreveu até aqui: seus sonhos, suas necessidades, seus limites, suas metas e a mulher que deseja ser.</p>
@@ -385,7 +383,6 @@ paginas.push(pag("impar", `
 
 // 11b — CALENDÁRIO ANUAL 2027
 paginas.push(pag("par", `
-  ${ornamento("ramo_horizontal_2.png", "top:-1mm; left:-2mm; width:34mm;")}
   <div style="display:flex; flex-direction:column; height:100%;">
     <div style="display:flex; align-items:baseline; gap:3mm; margin-bottom:3mm; flex:none;">
       <div class="h1" style="color:var(--vinho);">Calendário anual</div>
