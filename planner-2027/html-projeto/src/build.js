@@ -145,17 +145,16 @@ const paginas = [];
 paginas.push(`<section class="pagina unica" style="padding:0;"><img src="assets/capa-aprovada.png" alt="Capa — Planner da Diretora 2027" style="position:absolute; inset:0; width:100%; height:100%; object-fit:cover;"></section>`);
 
 // 2 — ESTE PLANNER PERTENCE A
-paginas.push(pag("impar", `
-  ${ornamento("ornament-verso-bottom.png", "right:-3mm; bottom:-3mm; width:62mm; opacity:.95;")}
+paginas.push(pag("impar bg-verso-branco", `
   <div class="eyebrow">Planner da Diretora · 2027</div>
-  <div class="titulo-secao" style="margin-bottom:6mm;">Este planner pertence a</div>
-  ${campo("width:120mm; margin-bottom:10mm; display:block;")}
-  <div style="display:grid; grid-template-columns:1fr 1fr; gap:6mm 10mm; max-width:140mm;">
-    <div><div class="legenda" style="margin-bottom:1mm;">Escola</div>${campo("display:block;")}</div>
-    <div><div class="legenda" style="margin-bottom:1mm;">Ano letivo</div>${campo("display:block;")}</div>
-    <div><div class="legenda" style="margin-bottom:1mm;">Telefone</div>${campo("display:block;")}</div>
-    <div><div class="legenda" style="margin-bottom:1mm;">E-mail</div>${campo("display:block;")}</div>
-    <div style="grid-column:1/3;"><div class="legenda" style="margin-bottom:1mm;">Em caso de emergência, contatar</div>${campo("display:block;")}</div>
+  <div class="titulo-secao" style="margin-bottom:5mm;">Este planner pertence a</div>
+  <div style="display:flex; flex-direction:column; height:calc(100% - 19mm); justify-content:space-between;">
+    <div><div class="legenda" style="margin-bottom:1mm;">Nome</div>${campo("display:block; width:100%;")}</div>
+    <div><div class="legenda" style="margin-bottom:1mm;">Escola</div>${campo("display:block; width:100%;")}</div>
+    <div><div class="legenda" style="margin-bottom:1mm;">Ano letivo</div>${campo("display:block; width:100%;")}</div>
+    <div><div class="legenda" style="margin-bottom:1mm;">Telefone</div>${campo("display:block; width:100%;")}</div>
+    <div><div class="legenda" style="margin-bottom:1mm;">E-mail</div>${campo("display:block; width:100%;")}</div>
+    <div><div class="legenda" style="margin-bottom:1mm;">Em caso de emergência, contatar</div>${campo("display:block; width:100%;")}</div>
   </div>
 `));
 
@@ -216,21 +215,23 @@ paginas.push(pag("impar", `
   <p class="epigrafe" style="position:absolute; left:13mm; bottom:14mm;">Permita-se sonhar com coisas que não tenham nenhuma relação com a sua escola.</p>
 `));
 
-// 7 — MINHAS METAS PESSOAIS
+// 7 — MINHAS METAS PESSOAIS (sem fundo paisley: o conteúdo é denso demais para
+// caber na área 100% livre desta arte sem encostar no desenho — ver nota ao lado)
 paginas.push(pag("par", `
-  ${ornamento("ornament-frente-top-left.png", "left:-3mm; top:-3mm; width:20mm; opacity:.95;")}
-  <div class="titulo-secao" style="margin:12mm 0 2mm; font-size:7mm;">Minhas metas<br>pessoais para 2027</div>
-  <p class="corpo" style="max-width:165mm; margin-bottom:.8mm;">Sonhos nos inspiram. Metas nos ajudam a transformar desejos em realidade. Mas não precisamos transformar cada área da vida em uma lista interminável de obrigações.</p>
+  <div class="titulo-secao" style="margin-bottom:2mm; font-size:6.6mm;">Minhas metas<br>pessoais para 2027</div>
+  <p class="corpo" style="margin-bottom:.8mm;">Sonhos nos inspiram. Metas nos ajudam a transformar desejos em realidade. Mas não precisamos transformar cada área da vida em uma lista interminável de obrigações.</p>
   <p class="corpo-medium" style="color:var(--vinho); margin-bottom:2mm;">Escolha até três metas pessoais que realmente façam sentido para você neste momento.</p>
   ${[1, 2, 3].map(n => `
-  <div style="border-left:1mm solid ${CICLO_CORES[(n - 1) % 3]}; padding-left:3mm; margin-bottom:2.2mm;">
-    <div class="h1" style="color:${CICLO_CORES[(n - 1) % 3]}; margin-bottom:1mm; font-size:5.4mm;">META ${n}</div>
-    <div style="display:flex; gap:2mm; margin-bottom:1mm;"><span class="corpo-medium" style="flex:none;">O que desejo conquistar?</span>${campo("flex:1; height:auto;")}</div>
-    <div style="display:flex; gap:2mm; margin-bottom:1mm;"><span class="corpo-medium" style="flex:none;">Por que isso é importante para mim?</span>${campo("flex:1; height:auto;")}</div>
-    <div style="display:flex; gap:2mm; margin-bottom:1mm;"><span class="corpo-medium" style="flex:none;">Qual será meu primeiro passo?</span>${campo("flex:1; height:auto;")}</div>
-    <div style="display:flex; gap:2mm; align-items:baseline;"><span class="corpo-medium" style="color:var(--vinho); flex:none;">Prazo:</span>${campo("width:30mm; height:auto;", "___/___/___")}</div>
+  <div style="border-left:1mm solid ${CICLO_CORES[(n - 1) % 3]}; padding-left:3.5mm; margin-bottom:8.5mm;">
+    <div class="h1" style="color:${CICLO_CORES[(n - 1) % 3]}; margin-bottom:2.4mm; font-size:5.6mm;">META ${n}</div>
+    <div style="display:flex; gap:2.5mm; margin-bottom:3mm;"><span class="corpo-medium" style="flex:none;">O que desejo conquistar?</span>${campo("flex:1; height:auto;")}</div>
+    <div style="display:flex; gap:2.5mm; margin-bottom:3mm;"><span class="corpo-medium" style="flex:none;">Por que isso é importante?</span>${campo("flex:1; height:auto;")}</div>
+    <div style="display:flex; gap:2.5mm;">
+      <span class="corpo-medium" style="flex:none;">Primeiro passo</span>${campo("flex:1; height:auto;")}
+      <span class="corpo-medium" style="color:var(--vinho); flex:none;">Prazo</span>${campo("width:24mm; height:auto;", "__/__/__")}
+    </div>
   </div>`).join("")}
-  <p class="epigrafe" style="text-align:center;">Não é sobre fazer tudo. É sobre avançar na direção do que realmente importa.</p>
+  <p class="epigrafe" style="text-align:center; margin-top:3mm;">Não é sobre fazer tudo. É sobre avançar na direção do que realmente importa.</p>
 `));
 
 // 8 — EU TAMBÉM PRECISO DE CUIDADO
@@ -310,10 +311,9 @@ paginas.push(pag("impar", `
 `));
 
 // 12 — ABERTURA MENSAL (exemplo: janeiro)
-paginas.push(pag("par", `
-  ${ornamento("ornament-frente-top-right.png", "right:-4mm; top:-4mm; width:88mm; opacity:.95;")}
-  <div style="position:absolute; left:13mm; bottom:16mm; max-width:140mm;">
-    <div class="titulo-mes" style="margin-bottom:2.5mm;">Janeiro</div>
+paginas.push(pag("par bg-frente-creme", `
+  <div style="display:flex; flex-direction:column; justify-content:center; height:100%; text-align:center;">
+    <div class="titulo-mes" style="margin-bottom:3mm;">Janeiro</div>
     <div class="eyebrow">Foco do mês</div>
     <div class="h1" style="margin-bottom:3mm;">Planejar e preparar.</div>
     <p class="corpo">Antes de a correria do ano letivo começar, decida o que vai guiar os próximos doze meses — para a escola e para você.</p>

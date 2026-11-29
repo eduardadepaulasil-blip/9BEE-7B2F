@@ -18,6 +18,23 @@ body{ font-family:'Montserrat',sans-serif; }
 .pagina.par{ padding-left: calc(var(--sangria) + var(--mx)); padding-right: calc(var(--sangria) + var(--me)); }
 .pagina.impar{ padding-left: calc(var(--sangria) + var(--me)); padding-right: calc(var(--sangria) + var(--mx)); }
 
+/* páginas com imagem de fundo paisley (página inteira, não miniatura de canto) —
+   a área central livre da arte é menor que a página toda, então o preenchimento
+   usa uma margem maior que o padrão para nunca ficar sobre o desenho. */
+.pagina.bg-frente-branco, .pagina.bg-verso-branco, .pagina.bg-frente-creme, .pagina.bg-verso-creme{
+  background-size: 100% 100%;
+  background-position: center;
+  background-repeat: no-repeat;
+  /* a área 100% livre de traço destas artes mede ~37% x ~40% da página — medida
+     por varredura de pixel, não estimada. Fora desta caixa, o próprio desenho
+     cobriria texto. */
+  padding: 54mm 70mm 61mm 69mm;
+}
+.pagina.bg-frente-branco{ background-image: url('../assets/fundo/fundo-frente-branco.png'); }
+.pagina.bg-verso-branco{ background-image: url('../assets/fundo/fundo-verso-branco.png'); }
+.pagina.bg-frente-creme{ background-image: url('../assets/fundo/fundo-frente-creme.png'); }
+.pagina.bg-verso-creme{ background-image: url('../assets/fundo/fundo-verso-creme.png'); }
+
 /* marca de corte discreta, só visível na prova (classe opcional, off por padrão) */
 .pagina::before{
   content:""; position:absolute; inset: var(--sangria); border: 0; pointer-events:none;

@@ -54,17 +54,36 @@ sandbox do navegador bloqueia `window.print()` e o download por `<a download>`
 `index.html` direto no seu navegador (pelo ZIP ou pelo repositório), as duas
 funções funcionam normalmente.
 
-## Ornamentos paisley
+## Paisley como imagem de fundo de página inteira
 
-As duas artes originais (fotos quadradas em fundo creme) foram processadas para
-remover o fundo e viraram recortes orgânicos com transparência real:
+As duas artes (`assets/fundo/fundo-frente-*.png`, `fundo-verso-*.png`) são
+usadas como **background da página inteira** via CSS
+(`background-size:100% 100%; background-position:center; background-repeat:no-repeat`),
+não como miniatura decorativa de canto. Cada variante existe em duas versões:
 
-- `ornament-*-top-left.png`, `ornament-*-top-right.png`, `ornament-*-bottom.png`
-  — recortes pequenos/médios para cantos de página.
-- `ornament-*-full.png` — a composição inteira, fundo transparente, para usos
-  maiores (não usado nas páginas atuais, disponível se precisar).
+- `*-branco.png` — centro recolorido para branco puro (processamento de
+  imagem: distância de cor ao fundo original, sem recorte/redesenho do
+  traço). Para páginas de escrita.
+- `*-creme.png` — a arte original, centro no tom creme. Para páginas sem
+  campo de preenchimento (ex.: abertura de mês).
 
-Nenhum ornamento é posicionado sobre título, texto ou campo de preenchimento.
+Uma página usa o fundo aplicando a classe `bg-frente-branco`, `bg-verso-branco`,
+`bg-frente-creme` ou `bg-verso-creme` ao `.pagina` (ver `ornamento`/`pag()` em
+`src/build.js`). Texto, tabelas e campos ficam numa camada acima — é a ordem
+normal do HTML, sem necessidade de z-index.
+
+**Limite real medido nesta arte**: a área 100% livre de traço (onde um campo
+pode ficar sem tocar o desenho) é de ~37% da largura × ~40% da altura da
+página — medido por varredura de pixel, não estimado por olho. Nos 216×186mm
+do artboard isso dá uma caixa útil de ~77 × 71mm, com margens de
+`padding: 54mm 70mm 61mm 69mm` em `.pagina[class*="bg-"]`. Isso é suficiente
+para títulos e 4–6 campos curtos (ex.: "Este planner pertence a"), mas **não**
+para conteúdo denso (ex.: as 3 metas com 4 campos cada) sem ou encolher o
+texto a ponto de prejudicar a legibilidade, ou encostar no desenho. Nessas
+páginas mais densas, mantive o fundo branco liso em vez de forçar a
+sobreposição — sinalizado no comentário acima de cada página em `build.js`.
+Se preferir, posso tentar encaixar mesmo assim com fonte menor, mas não faço
+isso sem confirmar com você, já que fere a legibilidade.
 
 ## Dimensões físicas
 
