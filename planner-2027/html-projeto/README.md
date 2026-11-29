@@ -317,6 +317,49 @@ foi encontrado e corrigido: o listener de `input` comparava a string inteira
 de `className` com uma regex que só casava no início, então nunca disparava
 — corrigido para testar cada classe individualmente via `classList`).
 
+## Refinamento de 4 páginas de janeiro (antes de avançar para fevereiro)
+
+Depois da primeira aprovação de janeiro, quatro páginas foram refeitas a
+pedido, mantendo os conteúdos e as dimensões:
+
+- **Capa de janeiro**: a composição "fundo laranja + círculo verde" foi
+  descartada. Voltou ao modelo da capa principal aprovada — fundo bege,
+  os dois cantos com o ornamento oficial em escala bem maior (96–104mm),
+  mais um ramo e um paisley pequeno de apoio para composição menos
+  simétrica —, com o nome do mês em Montserrat Black minúsculo bem maior,
+  o tema em laranja (cor do mês) e a frase final em Montserrat Italic
+  (nunca mais a fonte serifada `epigrafe`, como pedido).
+- **Na Sala da Diretora · Janeiro**: título maior e bicolor, um parágrafo
+  foi para dentro de um quadro verde-claro ao lado do texto (composição
+  assimétrica em duas colunas), as frases de destaque passaram a usar
+  3 cores diferentes (vinho e rosa), dois campos de reflexão novos foram
+  abertos no rodapé ("O que preciso antecipar neste mês?" / "O que não
+  precisa depender exclusivamente de mim?") e a frase final ganhou mais
+  destaque tipográfico dentro do quadro laranja.
+- **Meus números, minhas decisões**: Resultado do mês e Saldo final agora
+  são quadros de fundo sólido (verde-petróleo e vinho, texto branco),
+  em branco na versão impressa em vez de "R$ 0,00". Os dois blocos de
+  acompanhamento ganharam fundo suave próprio (verde para financeiro,
+  rosa para alunos). A régua de evolução ganhou a legenda 0% / 50% / 100%
+  sob cada barra. As duas perguntas finais viraram quadros coloridos com
+  linhas de escrita. Os cálculos automáticos continuam preservados.
+- **Fechamento de janeiro (as duas páginas)**: a sequência de perguntas
+  com uma linha cada foi substituída por uma grade 2×2 de quadros
+  coloridos (Metas alcançadas/verde, Metas não alcançadas/rosa,
+  Resultados/laranja, Dificuldades/vinho — e, na página pessoal, os
+  quatro campos de "Minha vida" no mesmo formato), cada um com 3 linhas.
+  "Uma decisão importante" e "Algo que aprendi" seguem como campos
+  simples de duas linhas, e Pendências / Prioridades de fevereiro viraram
+  quadros horizontais de largura total com 3–4 linhas cada.
+
+Um bug real de layout foi encontrado e corrigido no caminho: as duas
+grades 2×2 novas usavam `grid-template-rows: 1fr 1fr`, que não impede uma
+célula de crescer além da sua fatia quando o conteúdo é maior — exatamente
+o mesmo problema já visto antes nas colunas do calendário. Corrigido para
+`grid-template-rows: minmax(0,1fr) minmax(0,1fr)` nas três grades 2×2 do
+projeto (diagnóstico SWOT incluído, por segurança), e as linhas dentro dos
+quadros ganharam altura explícita menor para caber com folga.
+
 ## Pendências antes de qualquer impressão em gráfica real
 
 - **Cor**: este PDF está em **RGB** (saída padrão do Chromium). Gráficas offset
