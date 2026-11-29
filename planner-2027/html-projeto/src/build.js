@@ -70,14 +70,14 @@ function construirRodaSVG(setores, larguraMM, alturaMM) {
   }
   return `<svg width="420" height="400" viewBox="0 0 420 400" style="width:${larguraMM}mm; height:${alturaMM}mm; display:block;"><g transform="translate(60,55)">${g}</g></svg>`;
 }
-function rodaSVG() { return construirRodaSVG(SETORES_RODA, 112, 106.7); }
+function rodaSVG() { return construirRodaSVG(SETORES_RODA, 116, 110.5); }
 function rodaLista() {
   return SETORES_RODA.map((s, i) => `<div style="display:flex; align-items:baseline; gap:1.3mm; margin-bottom:1.4mm;"><span class="corpo-medium" style="flex:none; font-size:3.1mm;">${i + 1}. ${s}:</span>${campo("flex:1; height:auto;")}</div>`).join("\n");
 }
 
 // ---------- roda dos pilares da gestão escolar ----------
 const PILARES = ["Pedagógico", "Administrativo", "Financeiro", "Gestão de pessoas", "Estrutura física", "Comunicação", "Marketing e captação", "Relacionamento com as famílias"];
-function rodaPilaresSVG() { return construirRodaSVG(PILARES, 130, 123.8); }
+function rodaPilaresSVG() { return construirRodaSVG(PILARES, 133, 126.7); }
 
 // ---------- tabela genérica em branco (linhas e colunas totalmente preenchíveis) ----------
 function tabelaBranco(cols, n, headerBg) {
@@ -489,22 +489,22 @@ paginas.push(pag("par", `
   <div style="display:flex; flex-direction:column; height:100%;">
     <div class="titulo-secao" style="color:var(--verde); margin-bottom:1.2mm; flex:none;">Roda dos pilares<br>da gestão escolar</div>
     <p class="corpo" style="margin-bottom:1.6mm; font-size:3.2mm; flex:none;">Avalie cada pilar de 0 a 10 no início, no meio e no final do ano, e registre uma ação concreta para evoluir.</p>
-    <div style="display:flex; gap:5mm; align-items:flex-start; flex:1; min-height:0;">
+    <div style="display:flex; gap:4mm; align-items:flex-start; flex:1; min-height:0;">
       <div style="flex:none;">${rodaPilaresSVG()}</div>
       <div style="flex:1; min-width:0;">
-        <div style="display:flex; gap:1.5mm; margin-bottom:.8mm; padding-right:1mm;">
+        <div style="display:flex; gap:1mm; margin-bottom:.8mm; padding-right:.5mm;">
           <span style="flex:1;"></span>
-          <span class="legenda" style="width:8mm; text-align:center; opacity:.6; font-size:2.1mm;">INÍ.</span>
-          <span class="legenda" style="width:8mm; text-align:center; opacity:.6; font-size:2.1mm;">MEIO</span>
-          <span class="legenda" style="width:8mm; text-align:center; opacity:.6; font-size:2.1mm;">FIM</span>
+          <span class="legenda" style="width:6.5mm; text-align:center; opacity:.6; font-size:1.9mm;">INÍ.</span>
+          <span class="legenda" style="width:6.5mm; text-align:center; opacity:.6; font-size:1.9mm;">MEIO</span>
+          <span class="legenda" style="width:6.5mm; text-align:center; opacity:.6; font-size:1.9mm;">FIM</span>
         </div>
         ${PILARES.map((p, i) => `
         <div style="margin-bottom:1.9mm;">
-          <div style="display:flex; align-items:baseline; gap:1.5mm;">
-            <span class="corpo-medium" style="color:${CICLO_CORES[i % 3]}; flex:1; font-size:3mm;">${p}</span>
-            ${campo("width:8mm; height:auto; text-align:center;")}
-            ${campo("width:8mm; height:auto; text-align:center;")}
-            ${campo("width:8mm; height:auto; text-align:center;")}
+          <div style="display:flex; align-items:baseline; gap:1mm;">
+            <span class="corpo-medium" style="color:${CICLO_CORES[i % 3]}; flex:1; font-size:2.9mm;">${p}</span>
+            ${campo("width:6.5mm; height:auto; text-align:center;")}
+            ${campo("width:6.5mm; height:auto; text-align:center;")}
+            ${campo("width:6.5mm; height:auto; text-align:center;")}
           </div>
           ${campo("display:block; width:100%; height:auto; font-size:3mm; margin-top:.5mm;", "uma ação para evoluir")}
         </div>`).join("")}
