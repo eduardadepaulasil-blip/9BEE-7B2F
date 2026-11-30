@@ -443,6 +443,48 @@ e quantidade de páginas (42 páginas físicas / 38 itens) preservados integralm
   janeiro) foram revisadas e já usam boa variedade de cor e preenchimento de
   espaço — nenhum ajuste adicional foi necessário nelas.
 
+## Fevereiro e março completos (Parte 3 segue crescendo)
+
+Com janeiro aprovado, o planner avançou para fevereiro e março — 76 páginas
+físicas no total agora (25 de Parte 1+2, 51 de Parte 3). Cada mês segue o
+mesmo molde de 8 páginas fixas + semanas reais do mês:
+Capa → Conversa "Na Sala da Diretora" → Ferramenta estratégica (checklist) →
+Calendário → Painel financeiro/matrículas → semanas → Fechamento (2 páginas)
+→ Preparação do mês seguinte.
+
+- **Fevereiro — período de adaptação**: fevereiro de 2027 cai perfeitamente
+  em 4 semanas cheias (01–07, 08–14, 15–21, 22–28), sem semana parcial. O
+  Carnaval (08–09/02) aparece destacado no calendário. A conversa e a
+  ferramenta estratégica giram em torno da adaptação das crianças, das
+  famílias e da equipe — tema natural para fevereiro numa escola de educação
+  infantil.
+- **Março — consolidação da rotina**: março também fecha em semanas cheias,
+  mas a última (29/03 a 04/04) atravessa para abril — ela é contada em março,
+  pela convenção já usada em janeiro ("a semana pertence ao mês da
+  segunda-feira"). A conversa e a ferramenta estratégica giram em torno da
+  primeira reunião de pais do ano e da observação do desenvolvimento das
+  crianças depois da adaptação; a Semana Santa (26–28/03) aparece destacada
+  no calendário.
+- **Refatoração para suportar os próximos meses**: o painel financeiro/de
+  matrículas de janeiro era hard-coded com classes `jf-`/`ja-` específicas.
+  Para não repetir esse código a cada mês, foi criada uma função genérica
+  `painelMensal()` (em `build.js`) e um recálculo genérico `painelRecalc()`
+  (em `app.js`), escopados por `.painel-mensal[data-mes]` — uma função só
+  atende qualquer quantidade de meses. O painel de janeiro foi mantido
+  exatamente como estava (nenhum risco de regressão); fevereiro e março já
+  nascem no esquema novo. O mesmo vale para `capaMes()`, `fechamentoMesA/B()`
+  e `preparacaoProximoMes()`, também extraídas como funções reutilizáveis.
+- **Bug real corrigido**: o array `INDICE` (usado pela barra lateral do
+  site) tinha uma entrada a menos do que o número real de páginas — a
+  "Fechamento de janeiro" era 1 entrada só para 2 páginas físicas distintas,
+  desalinhando a navegação a partir dali (a barra lateral ficava sem botão
+  para a última página do planner). Corrigido separando em 2 entradas;
+  verificado com teste automatizado que o número de botões da barra lateral
+  bate exatamente com o número de páginas (63 itens / 76 páginas físicas).
+- Testado via Playwright: cálculos automáticos de fevereiro e março
+  funcionam de forma independente um do outro e do painel de janeiro (sem
+  regressão), navegação até a última página funciona, zero erros de console.
+
 ## Fontes
 
 Montserrat — Google Fonts, licença SIL Open Font License

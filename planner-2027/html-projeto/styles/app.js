@@ -249,8 +249,50 @@
     if (Array.prototype.some.call(el.classList, function (c) { return /^j[fa]-/.test(c); })) janeiroRecalc();
   });
 
+  // painel mensal genérico (fevereiro em diante): campos fin-.../aluno-... e outputs
+  // painel-resultado / painel-saldo-final / painel-ocupacao / painel-regua-ocupacao /
+  // painel-regua-faturamento, todos escopados dentro de ".painel-mensal[data-mes]" —
+  // uma função só serve qualquer quantidade de meses, sem precisar de um recalc por mês.
+  function painelRecalc(wrapper) {
+    function valorDoPainel(cls) {
+      var el = wrapper.querySelector("." + cls);
+      return el ? parseReais(el.value) : 0;
+    }
+    var saldoInicial = valorDoPainel("fin-saldo-inicial");
+    var receitaPrevista = valorDoPainel("fin-receita-prevista");
+    var receitaRealizada = valorDoPainel("fin-receita-realizada");
+    var despesasRealizadas = valorDoPainel("fin-despesas-realizadas");
+    var resultado = receitaRealizada - despesasRealizadas;
+    var saldoFinal = saldoInicial + resultado;
+    var outResultado = wrapper.querySelector(".painel-resultado");
+    var outSaldoFinal = wrapper.querySelector(".painel-saldo-final");
+    if (outResultado) outResultado.textContent = fmtReais(resultado);
+    if (outSaldoFinal) outSaldoFinal.textContent = fmtReais(saldoFinal);
+
+    var alunosFinal = valorDoPainel("aluno-final");
+    var vagas = valorDoPainel("aluno-vagas");
+    var ocupacao = (alunosFinal + vagas) > 0 ? (alunosFinal / (alunosFinal + vagas)) * 100 : NaN;
+    var outOcupacao = wrapper.querySelector(".painel-ocupacao");
+    if (outOcupacao) outOcupacao.textContent = fmtPct(ocupacao);
+    var outReguaOcupacao = wrapper.querySelector(".painel-regua-ocupacao");
+    if (outReguaOcupacao) outReguaOcupacao.textContent = fmtPct(ocupacao);
+
+    var alcance = receitaPrevista > 0 ? (receitaRealizada / receitaPrevista) * 100 : NaN;
+    var outReguaFaturamento = wrapper.querySelector(".painel-regua-faturamento");
+    if (outReguaFaturamento) outReguaFaturamento.textContent = fmtPct(alcance);
+  }
+  function recalcAllPaineis() {
+    stageInner.querySelectorAll(".painel-mensal").forEach(painelRecalc);
+  }
+  stageInner.addEventListener("input", function (e) {
+    var el = e.target;
+    var wrapper = el.closest && el.closest(".painel-mensal");
+    if (wrapper) painelRecalc(wrapper);
+  });
+
   restoreFields();
   financeiroRecalc();
   janeiroRecalc();
+  recalcAllPaineis();
   render();
 })();

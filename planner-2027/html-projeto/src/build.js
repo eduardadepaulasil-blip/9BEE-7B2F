@@ -114,6 +114,125 @@ function reguaEvolucao(label, cor, outputClass) {
   </div>`;
 }
 
+// ---------- capa mensal (artística — mesma família visual da capa principal) ----------
+function capaMes(nomeMes, tema, frase, corMes) {
+  return pag("par", `
+  ${ornamento("canto_superior_esquerdo.png", "top:-8mm; left:-8mm; width:96mm; z-index:1;")}
+  ${ornamento("canto_inferior_direito.png", "bottom:-9mm; right:-9mm; width:104mm; z-index:1;")}
+  <div style="position:relative; z-index:2; display:flex; flex-direction:column; align-items:center; justify-content:center; height:100%; text-align:center;">
+    <div style="font-family:'Montserrat',sans-serif; font-weight:800; font-size:29mm; line-height:.85; letter-spacing:-1.5mm; text-transform:lowercase; color:${corMes};">${nomeMes}.</div>
+    <div style="font-family:'Montserrat',sans-serif; font-weight:800; font-size:5.6mm; letter-spacing:.2mm; text-transform:uppercase; color:var(--laranja); margin:5mm 0 4mm;">${tema}</div>
+    <p style="font-family:'Montserrat',sans-serif; font-weight:500; font-style:italic; font-size:4.6mm; line-height:1.4; color:var(--tinta); opacity:.85; max-width:140mm;">${frase}</p>
+  </div>
+  `, "background:var(--bege);");
+}
+
+// ---------- painel mensal: financeiro + matrículas + régua (genérico, a partir de fevereiro) ----------
+// Campos escopados dentro de .painel-mensal[data-mes] — app.js recalcula por wrapper via closest(),
+// sem precisar de uma função e um conjunto de classes diferentes para cada mês.
+function painelMensal(nomeMes, opt) {
+  const campoFin2 = (cls, extra = "") => { fieldSeq++; return `<input type="text" class="campo campo-input ${cls}" data-field="f${fieldSeq}" style="width:26mm; height:auto; text-align:right; ${extra}" placeholder="R$">`; };
+  const campoNum = (cls, extra = "") => { fieldSeq++; return `<input type="text" class="campo campo-input ${cls}" data-field="f${fieldSeq}" style="width:18mm; height:auto; text-align:right; ${extra}">`; };
+  const linhaFin = (label, cls) => `<div style="display:flex; justify-content:space-between; align-items:baseline; margin-bottom:1.4mm;"><span class="corpo-medium" style="font-size:3.3mm;">${label}</span>${campoFin2(cls)}</div>`;
+  const linhaAluno = (label, cls) => `<div style="display:flex; justify-content:space-between; align-items:baseline; margin-bottom:1.4mm;"><span class="corpo-medium" style="font-size:3.3mm;">${label}</span>${campoNum(cls)}</div>`;
+  const indicadorCalc = (label, cls, bgVar) => `<div style="flex:1; background:${bgVar}; border-radius:2.6mm; padding:2.8mm 3mm; text-align:center;"><div class="legenda" style="color:#fff; opacity:.85; margin-bottom:1.2mm;">${label}</div><output class="${cls}" style="display:block; font-family:'Montserrat',sans-serif; font-weight:800; font-size:5.4mm; color:#fff;"></output></div>`;
+  const quadroReflexao = (label, cor, corClara) => `<div style="flex:1; background:${corClara}; border-radius:2.6mm; padding:2.4mm 3mm; display:flex; flex-direction:column;"><p class="corpo-medium" style="color:${cor}; margin-bottom:1.3mm; font-size:3.3mm; flex:none;">${label}</p><div style="flex:1; min-height:0; display:flex; flex-direction:column; justify-content:space-between;">${[0, 1].map(() => campo("display:block; width:100%; height:5.6mm; background:transparent;")).join("")}</div></div>`;
+  return pag("par", `
+  <div class="painel-mensal" data-mes="${nomeMes}" style="display:flex; flex-direction:column; height:100%;">
+    <div class="titulo-secao" style="color:${opt.corTitulo}; font-size:6mm; margin-bottom:.8mm; flex:none;">Meus números,<br>minhas decisões</div>
+    <p class="corpo" style="margin-bottom:2.2mm; font-size:3.3mm; flex:none;">Acompanhamento financeiro e de matrículas de ${nomeMes}.</p>
+    <div style="display:flex; gap:5mm; flex:none; margin-bottom:2.4mm;">
+      ${indicadorCalc("Resultado do mês", "painel-resultado", opt.corResultado)}
+      ${indicadorCalc("Saldo final", "painel-saldo-final", opt.corSaldo)}
+    </div>
+    <div style="display:flex; gap:6mm; flex:none; margin-bottom:2.6mm;">
+      <div style="flex:1; background:${opt.bgFin}; border-radius:3mm; padding:2.4mm 3.5mm;">
+        <div class="legenda" style="color:${opt.corFinLabel}; margin-bottom:1.5mm;">Acompanhamento financeiro</div>
+        ${linhaFin("Saldo inicial", "fin-saldo-inicial")}
+        ${linhaFin("Receita prevista", "fin-receita-prevista")}
+        ${linhaFin("Receita realizada", "fin-receita-realizada")}
+        ${linhaFin("Despesas previstas", "fin-despesas-previstas")}
+        ${linhaFin("Despesas realizadas", "fin-despesas-realizadas")}
+        ${linhaFin("Valores em aberto", "fin-valores-aberto")}
+      </div>
+      <div style="flex:1; background:${opt.bgAluno}; border-radius:3mm; padding:2.4mm 3.5mm;">
+        <div class="legenda" style="color:${opt.corAlunoLabel}; margin-bottom:1.5mm;">Acompanhamento de alunos</div>
+        ${linhaAluno("Alunos no início do mês", "aluno-inicio")}
+        ${linhaAluno("Meta de novas matrículas", "aluno-meta")}
+        ${linhaAluno("Novas matrículas realizadas", "aluno-realizadas")}
+        ${linhaAluno("Cancelamentos", "aluno-cancelamentos")}
+        ${linhaAluno("Alunos no final do mês", "aluno-final")}
+        ${linhaAluno("Vagas disponíveis", "aluno-vagas")}
+        <div style="display:flex; justify-content:space-between; align-items:baseline;"><span class="corpo-medium" style="font-size:3.4mm;">Taxa de ocupação</span><output class="painel-ocupacao" style="font-weight:800; color:${opt.corAlunoLabel}; font-size:3.8mm;">—</output></div>
+      </div>
+    </div>
+    <div class="legenda" style="color:var(--tinta); opacity:.7; margin-bottom:1.8mm; flex:none;">Régua mensal de evolução</div>
+    ${reguaEvolucao("Ocupação das vagas", opt.corOcupacao, "painel-regua-ocupacao")}
+    ${reguaEvolucao("Alcance da meta de faturamento", opt.corFaturamento, "painel-regua-faturamento")}
+    <div style="display:flex; gap:6mm; flex:1; min-height:0; margin-top:1.5mm;">
+      ${quadroReflexao(opt.labelReflexao1, opt.corReflexao1, opt.bgReflexao1)}
+      ${quadroReflexao(opt.labelReflexao2, opt.corReflexao2, opt.bgReflexao2)}
+    </div>
+  </div>
+  `);
+}
+
+// ---------- fechamento mensal (2 páginas) e preparação do próximo mês — genéricos ----------
+function fechamentoMesA(nomeMes) {
+  const quadro = (cor, corClara, titulo, nLinhas) => `<div style="flex:1; background:${corClara}; border-radius:2.8mm; padding:2.6mm 3mm; display:flex; flex-direction:column;"><p class="corpo-medium" style="color:${cor}; margin-bottom:1.4mm; font-size:3.3mm; flex:none;">${titulo}</p><div style="flex:1; min-height:0; display:flex; flex-direction:column; justify-content:space-between;">${[...Array(nLinhas)].map(() => campo("display:block; width:100%; height:5.6mm; background:transparent;")).join("")}</div></div>`;
+  return pag("par", `
+  <div style="display:flex; flex-direction:column; height:100%;">
+    <div class="eyebrow" style="flex:none;">Antes de seguir, reconheça o caminho</div>
+    <div class="h1" style="color:var(--verde); margin-bottom:2mm; flex:none;">Fechamento de ${nomeMes}</div>
+    <p class="corpo" style="margin-bottom:2.6mm; font-size:3.3mm; flex:none;">Reserve alguns minutos para avaliar o mês que está terminando.</p>
+    <div style="display:grid; grid-template-columns:1fr 1fr; grid-template-rows:minmax(0,1fr) minmax(0,1fr); gap:3mm; flex:1; min-height:0; margin-bottom:3mm;">
+      ${quadro("var(--verde)", "#E2EDEB", "Metas alcançadas", 3)}
+      ${quadro("var(--rosa)", "#F8E3EF", "Metas não alcançadas", 3)}
+      ${quadro("var(--laranja)", "#FDEDDF", "Principais resultados", 3)}
+      ${quadro("var(--vinho)", "#F4E6EE", "Dificuldades enfrentadas", 3)}
+    </div>
+    <div style="display:flex; gap:6mm; flex:none; margin-bottom:2.6mm;">
+      <div style="flex:1;"><p class="corpo-medium" style="color:var(--verde); margin-bottom:1mm; font-size:3.3mm;">Uma decisão importante que precisei tomar:</p>${campo("display:block; width:100%; margin-bottom:1.2mm;")}${campo("display:block; width:100%;")}</div>
+      <div style="flex:1;"><p class="corpo-medium" style="color:var(--vinho); margin-bottom:1mm; font-size:3.3mm;">Algo que aprendi como líder:</p>${campo("display:block; width:100%; margin-bottom:1.2mm;")}${campo("display:block; width:100%;")}</div>
+    </div>
+    <div style="background:var(--bege); border-radius:2.8mm; padding:2.8mm 3.5mm; flex:none;">
+      <p class="corpo-medium" style="color:var(--laranja); margin-bottom:1.4mm; font-size:3.4mm;">Pendências</p>
+      ${[0, 1, 2, 3].map(() => campo("display:block; width:100%; margin-bottom:1.6mm; background:transparent;")).join("")}
+    </div>
+  </div>
+  `);
+}
+function fechamentoMesB(nomeMesSeguinte) {
+  const quadro = (cor, corClara, titulo, nLinhas) => `<div style="flex:1; background:${corClara}; border-radius:2.8mm; padding:2.6mm 3mm; display:flex; flex-direction:column;"><p class="corpo-medium" style="color:${cor}; margin-bottom:1.4mm; font-size:3.3mm; flex:none;">${titulo}</p><div style="flex:1; min-height:0; display:flex; flex-direction:column; justify-content:space-between;">${[...Array(nLinhas)].map(() => campo("display:block; width:100%; height:5.6mm; background:transparent;")).join("")}</div></div>`;
+  return pag("impar", `
+  <div style="display:flex; flex-direction:column; height:100%;">
+    <div class="legenda" style="color:var(--rosa); margin-bottom:1.8mm; flex:none;">Minha vida</div>
+    <div style="display:grid; grid-template-columns:1fr 1fr; grid-template-rows:minmax(0,1fr) minmax(0,1fr); gap:3mm; flex:1; min-height:0; margin-bottom:3mm;">
+      ${quadro("var(--rosa)", "#F8E3EF", "Uma conquista da qual me orgulho", 3)}
+      ${quadro("var(--laranja)", "#FDEDDF", "Um momento especial que vivi fora da escola", 3)}
+      ${quadro("var(--verde)", "#E2EDEB", "O que consegui fazer por mim", 3)}
+      ${quadro("var(--vinho)", "#F4E6EE", "O que não quero carregar para o próximo mês", 3)}
+    </div>
+    <div style="background:var(--bege); border-radius:2.8mm; padding:2.8mm 3.5mm; flex:none; margin-bottom:2.6mm;">
+      <p class="corpo-medium" style="color:var(--rosa); margin-bottom:1.4mm; font-size:3.4mm;">Prioridades para ${nomeMesSeguinte}</p>
+      ${[0, 1, 2].map(() => campo("display:block; width:100%; margin-bottom:1.6mm; background:transparent;")).join("")}
+    </div>
+    <p class="epigrafe" style="flex:none;">Nem todo progresso pode ser medido em números. Reconheça também aquilo que mudou em você.</p>
+  </div>
+  `);
+}
+function preparacaoProximoMes(nomeMesSeguinte) {
+  return pag("par", `
+  <div style="display:flex; flex-direction:column; height:100%;">
+    <div class="eyebrow" style="font-size:3.6mm; flex:none;">O próximo mês começa agora</div>
+    <div class="titulo-secao" style="color:var(--laranja); font-size:9mm; margin-bottom:5mm; flex:none;">Preparação de ${nomeMesSeguinte}</div>
+    <div style="flex:none; margin-bottom:5mm;">${["Revisar o calendário escolar.", "Definir as prioridades de gestão.", "Organizar o comunicado “O que vem por aí” para as famílias.", "Preparar o cronograma de orientações para a equipe.", "Conferir as demandas de manutenção e estrutura física.", "Organizar as ações pedagógicas e os eventos.", "Revisar as previsões financeiras.", "Planejar as ações de comunicação e marketing.", "Reservar tempo para meus compromissos pessoais."].map(t => `<div style="display:flex; align-items:center; gap:2.6mm; margin-bottom:3.2mm;">${campoCheck()}<span class="corpo-medium" style="font-size:4mm;">${t}</span></div>`).join("")}</div>
+    <p class="corpo-medium" style="font-size:4mm; margin-bottom:1.6mm; flex:none;">O que preciso antecipar?</p>
+    <div style="flex:1; min-height:0; background:#FDEDDF; border-radius:3mm; padding:3.5mm 4mm;">${campoArea("display:block; width:100%; height:100%; border:none; background:transparent; font-size:4mm;")}</div>
+  </div>
+  `);
+}
+
 // ---------- calendário mensal ----------
 // 7 colunas rigorosamente iguais (minmax(0,1fr), não "1fr" puro — isso impede que um
 // feriado comprido alargue a coluna) e linhas que esticam para ocupar a altura
@@ -987,6 +1106,172 @@ paginas.push(pag("par", `
   </div>
 `));
 
+// configuração padrão do painel mensal (financeiro + matrículas + régua) — igual em todos os meses,
+// para que seja uma ferramenta reconhecível e previsível mês a mês.
+const PAINEL_PADRAO = {
+  corResultado: "var(--verde)", corSaldo: "var(--laranja)",
+  bgFin: "var(--bege)", corFinLabel: "var(--coral)",
+  bgAluno: "#F8E3EF", corAlunoLabel: "var(--rosa)",
+  corOcupacao: "var(--verde)", corFaturamento: "var(--laranja)",
+  labelReflexao1: "Minha principal ação financeira neste mês:", corReflexao1: "var(--laranja)", bgReflexao1: "#FDE3DE",
+  labelReflexao2: "O que preciso acompanhar com mais atenção?", corReflexao2: "var(--rosa)", bgReflexao2: "#F8E3EF",
+};
+
+// =====================================================================
+// FEVEREIRO — período de adaptação (início do ano letivo)
+// =====================================================================
+
+// 26 — CAPA DE FEVEREIRO
+paginas.push(capaMes("fevereiro", "Tempo de acolher.", "A segurança de uma criança começa no acolhimento de quem a recebe — e o mesmo vale para você.", "var(--rosa)"));
+
+// 27/28 — NA SALA DA DIRETORA (conversa de fevereiro) + FERRAMENTA ESTRATÉGICA
+paginas.push(pag("impar", `
+  <div style="display:flex; flex-direction:column; height:100%;">
+    <div class="eyebrow" style="color:var(--rosa); flex:none;">Na Sala da Diretora · Fevereiro</div>
+    <div style="font-family:'Montserrat',sans-serif; font-weight:800; font-size:9mm; letter-spacing:-.3mm; line-height:1; margin-bottom:4.5mm; flex:none;"><span style="color:var(--tinta);">O começo que</span> <span style="color:var(--laranja);">acolhe</span></div>
+    <div style="display:flex; gap:6mm; flex:none; margin-bottom:3.5mm;">
+      <div style="flex:1.35;">
+        <p class="corpo" style="font-size:4mm; margin-bottom:3mm;">Diretora, se janeiro foi sobre preparar, fevereiro é sobre acolher.</p>
+        <p class="corpo" style="font-size:4mm; margin-bottom:3mm;">As crianças chegam — muitas pela primeira vez — trazendo famílias inteiras cheias de expectativas, dúvidas e, às vezes, medo. O período de adaptação não é só delas: também é seu, e da sua equipe.</p>
+        <p class="corpo-medium" style="font-size:4mm; color:var(--rosa);">Cada choro, cada estranhamento, cada pequena conquista faz parte de um processo que não pode ser apressado.</p>
+      </div>
+      <div style="flex:1; background:#FDEDDF; border-radius:3mm; padding:4mm 3.6mm; display:flex; align-items:center;">
+        <p class="corpo-medium" style="color:var(--laranja); font-size:4.3mm; text-align:center;">Uma adaptação bem conduzida não elimina o choro. Ela constrói confiança.</p>
+      </div>
+    </div>
+    <p class="corpo-medium" style="font-size:4.1mm; color:var(--verde); margin-bottom:3.5mm; flex:none;">Neste mês, acolher é tão importante quanto organizar.</p>
+    <div style="display:flex; gap:7mm; flex:1; min-height:0; margin-bottom:3mm;">
+      <div style="flex:1; display:flex; flex-direction:column;"><p class="corpo-medium" style="font-size:3.8mm; min-height:11.5mm; margin-bottom:1.2mm;">O que preciso observar com mais atenção nesta fase de adaptação?</p>${campo("display:block; width:100%; margin-bottom:1.4mm;")}${campo("display:block; width:100%;")}</div>
+      <div style="flex:1; display:flex; flex-direction:column;"><p class="corpo-medium" style="font-size:3.8mm; min-height:11.5mm; margin-bottom:1.2mm;">Como posso apoiar minha equipe nos momentos mais sensíveis deste mês?</p>${campo("display:block; width:100%; margin-bottom:1.4mm;")}${campo("display:block; width:100%;")}</div>
+    </div>
+    <p style="background:#F8E3EF; color:var(--rosa); border-radius:3mm; padding:4.5mm 5mm; font-family:'Montserrat',sans-serif; font-weight:800; font-size:5.4mm; text-align:center; flex:none;">Toda criança — e toda família — tem o seu próprio tempo de confiança.</p>
+  </div>
+`));
+paginas.push(pag("par", `
+  <div style="display:flex; flex-direction:column; height:100%;">
+    <div class="titulo-secao" style="color:var(--rosa); margin-bottom:1.4mm; flex:none;">Checklist do período<br>de adaptação</div>
+    <p class="corpo" style="margin-bottom:2mm; font-size:3.3mm; flex:none;">Utilize este checklist para acompanhar a adaptação das crianças, das famílias e da equipe em fevereiro.</p>
+    <div style="display:grid; grid-template-columns:1fr 1fr; gap:0 6mm; flex:1; min-height:0;">
+      <div>
+        ${quadroChecklist("var(--vinho)", "#F4E6EE", "Acolhimento das famílias", ["Realizar a reunião de acolhimento com as famílias novas.", "Apresentar a rotina e os combinados da escola.", "Esclarecer dúvidas sobre o processo de adaptação.", "Compartilhar os canais de comunicação com os responsáveis."])}
+        ${quadroChecklist("var(--verde)", "#E2EDEB", "Rotina das crianças", ["Observar o comportamento de cada criança nos primeiros dias.", "Ajustar horários de sono e alimentação conforme necessário.", "Registrar observações individuais de adaptação.", "Criar rituais de acolhimento na chegada e na saída."])}
+        ${quadroChecklist("var(--rosa)", "#F8E3EF", "Comunicação com as famílias", ["Enviar relatos diários da adaptação.", "Agendar conversas individuais quando necessário.", "Orientar sobre os sinais normais da fase de adaptação.", "Reforçar a parceria entre escola e família."])}
+      </div>
+      <div style="display:flex; flex-direction:column;">
+        ${quadroChecklist("var(--laranja)", "#FDEDDF", "Apoio à equipe", ["Garantir suporte emocional para os educadores.", "Organizar escalas que evitem sobrecarga.", "Alinhar o discurso da equipe com as famílias.", "Celebrar os pequenos avanços de cada turma."])}
+        ${quadroChecklist("var(--vinho)", "#F4E6EE", "Observação pedagógica", ["Registrar o desenvolvimento de cada criança.", "Identificar necessidades específicas de apoio.", "Planejar atividades que facilitem o vínculo.", "Avaliar a adequação dos espaços às turmas."])}
+        <div style="flex:1; min-height:0; display:flex; flex-direction:column;">
+          <p class="corpo-medium" style="margin-bottom:1mm;">O que ainda precisa de atenção?</p>
+          <div style="flex:1; min-height:0; display:flex; flex-direction:column; justify-content:space-between;">${[0, 1].map(() => campo("display:block; width:100%;")).join("")}</div>
+        </div>
+      </div>
+    </div>
+    <p class="epigrafe" style="margin-top:2mm; flex:none;">Uma escola preparada acolhe não apenas os alunos, mas também as famílias e a equipe.</p>
+  </div>
+`));
+
+// 29 — CALENDÁRIO DE FEVEREIRO
+paginas.push(pag("impar", `
+  <div style="display:flex; flex-direction:column; height:100%;">
+    <div class="h1" style="color:var(--rosa); text-transform:uppercase; margin-bottom:3mm; flex:none;">Calendário de fevereiro</div>
+    <div style="flex:1; min-height:0;">${calendarioMes(ANO, 1)}</div>
+  </div>
+`));
+
+// 30 — ACOMPANHAMENTO FINANCEIRO E DE MATRÍCULAS DE FEVEREIRO
+paginas.push(painelMensal("fevereiro", Object.assign({ corTitulo: "var(--rosa)" }, PAINEL_PADRAO)));
+
+// 31–34 — QUATRO SEMANAS COMPLETAS DE FEVEREIRO (Carnaval na semana de 08 a 14)
+paginas.push(semanalAltA(new Date(2027, 1, 1), "Como está sendo a adaptação das crianças novas na sua escola?"));
+paginas.push(semanalAltA(new Date(2027, 1, 8), "O recesso de Carnaval também pode ser um descanso para você?"));
+paginas.push(semanalAltA(new Date(2027, 1, 15), "Sua equipe está dando conta emocionalmente deste início de ano?"));
+paginas.push(semanalAltA(new Date(2027, 1, 22), "O que já mudou na rotina da escola desde o primeiro dia de aula?"));
+
+// 35/36 — FECHAMENTO DE FEVEREIRO
+paginas.push(fechamentoMesA("fevereiro"));
+paginas.push(fechamentoMesB("março"));
+
+// 37 — PREPARAÇÃO DE MARÇO
+paginas.push(preparacaoProximoMes("março"));
+
+// =====================================================================
+// MARÇO — consolidação da rotina e primeira reunião de pais
+// =====================================================================
+
+// 38 — CAPA DE MARÇO
+paginas.push(capaMes("março", "Tempo de consolidar.", "Depois do acolhimento, vem a rotina — e é nela que a confiança se constrói todos os dias.", "var(--verde)"));
+
+// 39/40 — NA SALA DA DIRETORA (conversa de março) + FERRAMENTA ESTRATÉGICA
+paginas.push(pag("impar", `
+  <div style="display:flex; flex-direction:column; height:100%;">
+    <div class="eyebrow" style="color:var(--verde); flex:none;">Na Sala da Diretora · Março</div>
+    <div style="font-family:'Montserrat',sans-serif; font-weight:800; font-size:9mm; letter-spacing:-.3mm; line-height:1; margin-bottom:4.5mm; flex:none;"><span style="color:var(--tinta);">Da adaptação</span> <span style="color:var(--coral);">à rotina</span></div>
+    <div style="display:flex; gap:6mm; flex:none; margin-bottom:3.5mm;">
+      <div style="flex:1.35;">
+        <p class="corpo" style="font-size:4mm; margin-bottom:3mm;">Diretora, se fevereiro foi sobre acolher, março é sobre sustentar.</p>
+        <p class="corpo" style="font-size:4mm; margin-bottom:3mm;">As famílias já conhecem a escola. As crianças já têm uma rotina. Agora é hora de observar com mais profundidade o que está funcionando — e o que ainda precisa de ajuste.</p>
+        <p class="corpo-medium" style="font-size:4mm; color:var(--verde);">Março também é o mês da primeira reunião de pais do ano, um momento importante para fortalecer a parceria com as famílias.</p>
+      </div>
+      <div style="flex:1; background:#E2EDEB; border-radius:3mm; padding:4mm 3.6mm; display:flex; align-items:center;">
+        <p class="corpo-medium" style="color:var(--verde); font-size:4.3mm; text-align:center;">Rotina não é repetição vazia. É o que dá segurança para crescer.</p>
+      </div>
+    </div>
+    <p class="corpo-medium" style="font-size:4.1mm; color:var(--coral); margin-bottom:3.5mm; flex:none;">Neste mês, observe, ajuste e comunique com clareza.</p>
+    <div style="display:flex; gap:7mm; flex:1; min-height:0; margin-bottom:3mm;">
+      <div style="flex:1; display:flex; flex-direction:column;"><p class="corpo-medium" style="font-size:3.8mm; min-height:11.5mm; margin-bottom:1.2mm;">O que já está funcionando bem na rotina da escola?</p>${campo("display:block; width:100%; margin-bottom:1.4mm;")}${campo("display:block; width:100%;")}</div>
+      <div style="flex:1; display:flex; flex-direction:column;"><p class="corpo-medium" style="font-size:3.8mm; min-height:11.5mm; margin-bottom:1.2mm;">O que ainda precisa de ajuste?</p>${campo("display:block; width:100%; margin-bottom:1.4mm;")}${campo("display:block; width:100%;")}</div>
+    </div>
+    <p style="background:#FDE3DE; color:var(--coral); border-radius:3mm; padding:4.5mm 5mm; font-family:'Montserrat',sans-serif; font-weight:800; font-size:5.4mm; text-align:center; flex:none;">E neste mês, não esqueça: você também merece ser celebrada.</p>
+  </div>
+`));
+paginas.push(pag("par", `
+  <div style="display:flex; flex-direction:column; height:100%;">
+    <div class="titulo-secao" style="color:var(--laranja); margin-bottom:1.4mm; flex:none;">Checklist da primeira<br>reunião de pais</div>
+    <p class="corpo" style="margin-bottom:2mm; font-size:3.3mm; flex:none;">Utilize este checklist para organizar a primeira reunião de pais e consolidar a rotina do primeiro trimestre.</p>
+    <div style="display:grid; grid-template-columns:1fr 1fr; gap:0 6mm; flex:1; min-height:0;">
+      <div>
+        ${quadroChecklist("var(--vinho)", "#F4E6EE", "Preparação da reunião", ["Definir pauta e objetivos da reunião.", "Preparar relatório de desenvolvimento das turmas.", "Organizar a logística (data, local, materiais).", "Convidar e confirmar presença das famílias."])}
+        ${quadroChecklist("var(--verde)", "#E2EDEB", "Observação do desenvolvimento", ["Registrar avanços individuais de cada criança.", "Identificar pontos de atenção a comunicar às famílias.", "Atualizar portfólios ou registros pedagógicos.", "Alinhar observações com a equipe pedagógica."])}
+        ${quadroChecklist("var(--rosa)", "#F8E3EF", "Comunicação com as famílias", ["Preparar materiais de apoio para a reunião.", "Definir como acolher dúvidas e sugestões.", "Planejar os próximos passos após a reunião.", "Reforçar os canais de comunicação contínua."])}
+      </div>
+      <div style="display:flex; flex-direction:column;">
+        ${quadroChecklist("var(--laranja)", "#FDEDDF", "Gestão de equipe", ["Alinhar o discurso da equipe para a reunião.", "Reconhecer o esforço da equipe neste trimestre.", "Ajustar escalas considerando a Semana Santa.", "Planejar a formação continuada do próximo bimestre."])}
+        ${quadroChecklist("var(--vinho)", "#F4E6EE", "Estrutura e manutenção", ["Revisar manutenções pendentes da estrutura física.", "Conferir materiais pedagógicos para o próximo bimestre.", "Avaliar necessidades de compra ou reposição.", "Organizar o espaço para a reunião de pais."])}
+        <div style="flex:1; min-height:0; display:flex; flex-direction:column;">
+          <p class="corpo-medium" style="margin-bottom:1mm;">O que ainda precisa de atenção?</p>
+          <div style="flex:1; min-height:0; display:flex; flex-direction:column; justify-content:space-between;">${[0, 1].map(() => campo("display:block; width:100%;")).join("")}</div>
+        </div>
+      </div>
+    </div>
+    <p class="epigrafe" style="margin-top:2mm; flex:none;">Consolidar uma rotina é um trabalho silencioso — mas é o que sustenta tudo o que vem depois.</p>
+  </div>
+`));
+
+// 41 — CALENDÁRIO DE MARÇO
+paginas.push(pag("impar", `
+  <div style="display:flex; flex-direction:column; height:100%;">
+    <div class="h1" style="color:var(--verde); text-transform:uppercase; margin-bottom:3mm; flex:none;">Calendário de março</div>
+    <div style="flex:1; min-height:0;">${calendarioMes(ANO, 2)}</div>
+  </div>
+`));
+
+// 42 — ACOMPANHAMENTO FINANCEIRO E DE MATRÍCULAS DE MARÇO
+paginas.push(painelMensal("março", Object.assign({ corTitulo: "var(--verde)" }, PAINEL_PADRAO)));
+
+// 43–47 — CINCO SEMANAS COMPLETAS DE MARÇO (a última cruza para abril; Semana Santa na semana de 22 a 28)
+paginas.push(semanalAltA(new Date(2027, 2, 1), "O que já está funcionando bem na rotina da escola?"));
+paginas.push(semanalAltA(new Date(2027, 2, 8), "Como você tem se preparado para a primeira reunião de pais do ano?"));
+paginas.push(semanalAltA(new Date(2027, 2, 15), "O que as famílias têm comunicado sobre a adaptação dos filhos?"));
+paginas.push(semanalAltA(new Date(2027, 2, 22), "Nesta Semana Santa, o que você quer celebrar antes de descansar?"));
+paginas.push(semanalAltA(new Date(2027, 2, 29), "O que você aprendeu sobre sua liderança neste primeiro trimestre?"));
+
+// 48/49 — FECHAMENTO DE MARÇO
+paginas.push(fechamentoMesA("março"));
+paginas.push(fechamentoMesB("abril"));
+
+// 50 — PREPARAÇÃO DE ABRIL
+paginas.push(preparacaoProximoMes("abril"));
+
 // ---------- índice lógico (para a barra lateral do site) ----------
 const INDICE = [
   { titulo: "Capa", parte: null, paginas: 1 },
@@ -1024,8 +1309,34 @@ const INDICE = [
   { titulo: "Semana de 11 a 17 de janeiro", parte: "Parte 3 — Meus 12 meses de 2027", paginas: 2 },
   { titulo: "Semana de 18 a 24 de janeiro", parte: "Parte 3 — Meus 12 meses de 2027", paginas: 2 },
   { titulo: "Semana de 25 a 31 de janeiro", parte: "Parte 3 — Meus 12 meses de 2027", paginas: 2 },
-  { titulo: "Fechamento de janeiro", parte: "Parte 3 — Meus 12 meses de 2027", paginas: 2 },
+  { titulo: "Fechamento de janeiro", parte: "Parte 3 — Meus 12 meses de 2027", paginas: 1 },
+  { titulo: "Fechamento de janeiro (vida e prioridades)", parte: "Parte 3 — Meus 12 meses de 2027", paginas: 1 },
   { titulo: "Preparação de fevereiro", parte: "Parte 3 — Meus 12 meses de 2027", paginas: 1 },
+  { titulo: "Fevereiro", parte: "Parte 3 — Meus 12 meses de 2027", paginas: 1 },
+  { titulo: "Na Sala da Diretora · Fevereiro", parte: "Parte 3 — Meus 12 meses de 2027", paginas: 1 },
+  { titulo: "Checklist do período de adaptação", parte: "Parte 3 — Meus 12 meses de 2027", paginas: 1 },
+  { titulo: "Calendário de fevereiro", parte: "Parte 3 — Meus 12 meses de 2027", paginas: 1 },
+  { titulo: "Meus números, minhas decisões — fevereiro", parte: "Parte 3 — Meus 12 meses de 2027", paginas: 1 },
+  { titulo: "Semana de 01 a 07 de fevereiro", parte: "Parte 3 — Meus 12 meses de 2027", paginas: 2 },
+  { titulo: "Semana de 08 a 14 de fevereiro", parte: "Parte 3 — Meus 12 meses de 2027", paginas: 2 },
+  { titulo: "Semana de 15 a 21 de fevereiro", parte: "Parte 3 — Meus 12 meses de 2027", paginas: 2 },
+  { titulo: "Semana de 22 a 28 de fevereiro", parte: "Parte 3 — Meus 12 meses de 2027", paginas: 2 },
+  { titulo: "Fechamento de fevereiro", parte: "Parte 3 — Meus 12 meses de 2027", paginas: 1 },
+  { titulo: "Fechamento de fevereiro (vida e prioridades)", parte: "Parte 3 — Meus 12 meses de 2027", paginas: 1 },
+  { titulo: "Preparação de março", parte: "Parte 3 — Meus 12 meses de 2027", paginas: 1 },
+  { titulo: "Março", parte: "Parte 3 — Meus 12 meses de 2027", paginas: 1 },
+  { titulo: "Na Sala da Diretora · Março", parte: "Parte 3 — Meus 12 meses de 2027", paginas: 1 },
+  { titulo: "Checklist da primeira reunião de pais", parte: "Parte 3 — Meus 12 meses de 2027", paginas: 1 },
+  { titulo: "Calendário de março", parte: "Parte 3 — Meus 12 meses de 2027", paginas: 1 },
+  { titulo: "Meus números, minhas decisões — março", parte: "Parte 3 — Meus 12 meses de 2027", paginas: 1 },
+  { titulo: "Semana de 01 a 07 de março", parte: "Parte 3 — Meus 12 meses de 2027", paginas: 2 },
+  { titulo: "Semana de 08 a 14 de março", parte: "Parte 3 — Meus 12 meses de 2027", paginas: 2 },
+  { titulo: "Semana de 15 a 21 de março", parte: "Parte 3 — Meus 12 meses de 2027", paginas: 2 },
+  { titulo: "Semana de 22 a 28 de março", parte: "Parte 3 — Meus 12 meses de 2027", paginas: 2 },
+  { titulo: "Semana de 29 de março a 04 de abril", parte: "Parte 3 — Meus 12 meses de 2027", paginas: 2 },
+  { titulo: "Fechamento de março", parte: "Parte 3 — Meus 12 meses de 2027", paginas: 1 },
+  { titulo: "Fechamento de março (vida e prioridades)", parte: "Parte 3 — Meus 12 meses de 2027", paginas: 1 },
+  { titulo: "Preparação de abril", parte: "Parte 3 — Meus 12 meses de 2027", paginas: 1 },
 ];
 
 const corpo = paginas.join("\n");
