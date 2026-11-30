@@ -1272,6 +1272,315 @@ paginas.push(fechamentoMesB("abril"));
 // 50 — PREPARAÇÃO DE ABRIL
 paginas.push(preparacaoProximoMes("abril"));
 
+// =====================================================================
+// ABRIL — observação pedagógica e fechamento do primeiro bimestre
+// =====================================================================
+
+// CAPA DE ABRIL
+paginas.push(capaMes("abril", "Tempo de observar.", "Observar com atenção é a forma mais honesta de cuidar.", "var(--coral)"));
+
+// NA SALA DA DIRETORA (conversa de abril) + FERRAMENTA ESTRATÉGICA
+paginas.push(pag("impar", `
+  <div style="display:flex; flex-direction:column; height:100%;">
+    <div class="eyebrow" style="color:var(--coral); flex:none;">Na Sala da Diretora · Abril</div>
+    <div style="font-family:'Montserrat',sans-serif; font-weight:800; font-size:9mm; letter-spacing:-.3mm; line-height:1; margin-bottom:4.5mm; flex:none;"><span style="color:var(--tinta);">Olhar que</span> <span style="color:var(--laranja);">transforma</span></div>
+    <div style="display:flex; gap:6mm; flex:none; margin-bottom:3.5mm;">
+      <div style="flex:1.35;">
+        <p class="corpo" style="font-size:4mm; margin-bottom:3mm;">Diretora, depois de acolher e consolidar a rotina, abril convida a um olhar mais profundo.</p>
+        <p class="corpo" style="font-size:4mm; margin-bottom:3mm;">É tempo de observar com atenção o desenvolvimento de cada criança, perceber o que a rotina já revelou e ajustar o que for preciso antes do fechamento do primeiro bimestre.</p>
+        <p class="corpo-medium" style="font-size:4mm; color:var(--verde);">Pequenos ajustes, feitos a tempo, evitam grandes problemas mais à frente.</p>
+      </div>
+      <div style="flex:1; background:#FDEDDF; border-radius:3mm; padding:4mm 3.6mm; display:flex; align-items:center;">
+        <p class="corpo-medium" style="color:var(--laranja); font-size:4.3mm; text-align:center;">Observar não é vigiar. É enxergar o que cada criança está pronta para mostrar.</p>
+      </div>
+    </div>
+    <p class="corpo-medium" style="font-size:4.1mm; color:var(--coral); margin-bottom:3.5mm; flex:none;">Neste mês, o detalhe importa mais do que o volume de tarefas.</p>
+    <div style="display:flex; gap:7mm; flex:1; min-height:0; margin-bottom:3mm;">
+      <div style="flex:1; display:flex; flex-direction:column;"><p class="corpo-medium" style="font-size:3.8mm; min-height:11.5mm; margin-bottom:1.2mm;">O que a observação deste bimestre revelou sobre minha escola?</p>${campo("display:block; width:100%; margin-bottom:1.4mm;")}${campo("display:block; width:100%;")}</div>
+      <div style="flex:1; display:flex; flex-direction:column;"><p class="corpo-medium" style="font-size:3.8mm; min-height:11.5mm; margin-bottom:1.2mm;">Que ajuste pedagógico preciso priorizar agora?</p>${campo("display:block; width:100%; margin-bottom:1.4mm;")}${campo("display:block; width:100%;")}</div>
+    </div>
+    <p style="background:#E2EDEB; color:var(--verde); border-radius:3mm; padding:4.5mm 5mm; font-family:'Montserrat',sans-serif; font-weight:800; font-size:5.4mm; text-align:center; flex:none;">Pequenos ajustes, feitos a tempo, evitam grandes problemas mais à frente.</p>
+  </div>
+`));
+paginas.push(pag("par", `
+  <div style="display:flex; flex-direction:column; height:100%;">
+    <div class="titulo-secao" style="color:var(--coral); margin-bottom:1.4mm; flex:none;">Checklist do fechamento<br>do bimestre</div>
+    <p class="corpo" style="margin-bottom:2mm; font-size:3.3mm; flex:none;">Utilize este checklist para organizar o fechamento do primeiro bimestre e o planejamento do próximo.</p>
+    <div style="display:grid; grid-template-columns:1fr 1fr; gap:0 6mm; flex:1; min-height:0;">
+      <div>
+        ${quadroChecklist("var(--vinho)", "#F4E6EE", "Registro pedagógico", ["Atualizar os registros de desenvolvimento de cada criança.", "Organizar os portfólios do bimestre.", "Revisar os planejamentos semanais aplicados.", "Identificar lacunas a trabalhar no próximo bimestre."])}
+        ${quadroChecklist("var(--verde)", "#E2EDEB", "Avaliação da equipe", ["Conversar individualmente com cada educadora.", "Reconhecer avanços e desafios da equipe.", "Alinhar expectativas para o segundo bimestre.", "Planejar formação sobre os pontos identificados."])}
+        ${quadroChecklist("var(--rosa)", "#F8E3EF", "Comunicação com as famílias", ["Preparar o retorno pedagógico do bimestre.", "Agendar conversas individuais quando necessário.", "Compartilhar conquistas e desafios com transparência.", "Reforçar os combinados para o próximo período."])}
+      </div>
+      <div style="display:flex; flex-direction:column;">
+        ${quadroChecklist("var(--laranja)", "#FDEDDF", "Estrutura e materiais", ["Avaliar o desgaste de materiais e brinquedos.", "Planejar reposições para o próximo bimestre.", "Revisar a adequação dos espaços às turmas.", "Conferir a manutenção preventiva agendada."])}
+        ${quadroChecklist("var(--vinho)", "#F4E6EE", "Planejamento do próximo bimestre", ["Definir os objetivos pedagógicos do 2º bimestre.", "Revisar o calendário de eventos e datas comemorativas.", "Alinhar o projeto pedagógico com a coordenação.", "Preparar a comunicação sobre o que vem a seguir."])}
+        <div style="flex:1; min-height:0; display:flex; flex-direction:column;">
+          <p class="corpo-medium" style="margin-bottom:1mm;">O que ainda precisa de atenção?</p>
+          <div style="flex:1; min-height:0; display:flex; flex-direction:column; justify-content:space-between;">${[0, 1].map(() => campo("display:block; width:100%;")).join("")}</div>
+        </div>
+      </div>
+    </div>
+    <p class="epigrafe" style="margin-top:2mm; flex:none;">Observar com cuidado é o primeiro passo para ajustar com acerto.</p>
+  </div>
+`));
+
+// CALENDÁRIO DE ABRIL
+paginas.push(pag("impar", `
+  <div style="display:flex; flex-direction:column; height:100%;">
+    <div class="h1" style="color:var(--coral); text-transform:uppercase; margin-bottom:3mm; flex:none;">Calendário de abril</div>
+    <div style="flex:1; min-height:0;">${calendarioMes(ANO, 3)}</div>
+  </div>
+`));
+
+// ACOMPANHAMENTO FINANCEIRO E DE MATRÍCULAS DE ABRIL
+paginas.push(painelMensal("abril", Object.assign({ corTitulo: "var(--coral)" }, PAINEL_PADRAO)));
+
+// QUATRO SEMANAS COMPLETAS DE ABRIL (Tiradentes na semana de 19 a 25; a última cruza para maio)
+paginas.push(semanalAltA(new Date(2027, 3, 5), "O que a rotina das últimas semanas revelou sobre cada criança?"));
+paginas.push(semanalAltA(new Date(2027, 3, 12), "Você tem reservado tempo para observar, não só para resolver?"));
+paginas.push(semanalAltA(new Date(2027, 3, 19), "O que precisa de ajuste antes do fechamento do bimestre?"));
+paginas.push(semanalAltA(new Date(2027, 3, 26), "O que você quer celebrar neste fechamento de bimestre?"));
+
+// FECHAMENTO DE ABRIL
+paginas.push(fechamentoMesA("abril"));
+paginas.push(fechamentoMesB("maio"));
+
+// PREPARAÇÃO DE MAIO
+paginas.push(preparacaoProximoMes("maio"));
+
+// =====================================================================
+// MAIO — festa das mães e celebração dos vínculos
+// =====================================================================
+
+// CAPA DE MAIO
+paginas.push(capaMes("maio", "Tempo de celebrar.", "O amor que atravessa gerações também passa pela escola.", "var(--rosa)"));
+
+// NA SALA DA DIRETORA (conversa de maio) + FERRAMENTA ESTRATÉGICA
+paginas.push(pag("impar", `
+  <div style="display:flex; flex-direction:column; height:100%;">
+    <div class="eyebrow" style="color:var(--rosa); flex:none;">Na Sala da Diretora · Maio</div>
+    <div style="font-family:'Montserrat',sans-serif; font-weight:800; font-size:9mm; letter-spacing:-.3mm; line-height:1; margin-bottom:4.5mm; flex:none;"><span style="color:var(--tinta);">O mês que</span> <span style="color:var(--rosa);">celebra</span></div>
+    <div style="display:flex; gap:6mm; flex:none; margin-bottom:3.5mm;">
+      <div style="flex:1.35;">
+        <p class="corpo" style="font-size:4mm; margin-bottom:3mm;">Diretora, maio é um dos meses mais emocionantes do calendário escolar — e um dos mais exigentes.</p>
+        <p class="corpo" style="font-size:4mm; margin-bottom:3mm;">A festa das mães mobiliza a escola inteira: ensaios, lembrancinhas, decoração, logística... e, no meio de tudo isso, é fácil esquecer de também se incluir na celebração.</p>
+        <p class="corpo-medium" style="font-size:4mm; color:var(--coral);">Você também é mãe, filha, ou alguém que ama — não se esqueça de se incluir nesta celebração.</p>
+      </div>
+      <div style="flex:1; background:#F8E3EF; border-radius:3mm; padding:4mm 3.6mm; display:flex; align-items:center;">
+        <p class="corpo-medium" style="color:var(--rosa); font-size:4.3mm; text-align:center;">Celebrar o vínculo entre família e escola é também celebrar o seu trabalho.</p>
+      </div>
+    </div>
+    <p class="corpo-medium" style="font-size:4.1mm; color:var(--verde); margin-bottom:3.5mm; flex:none;">Neste mês, organize a celebração sem se perder dela.</p>
+    <div style="display:flex; gap:7mm; flex:1; min-height:0; margin-bottom:3mm;">
+      <div style="flex:1; display:flex; flex-direction:column;"><p class="corpo-medium" style="font-size:3.8mm; min-height:11.5mm; margin-bottom:1.2mm;">Como você está se sentindo neste mês de tantas emoções?</p>${campo("display:block; width:100%; margin-bottom:1.4mm;")}${campo("display:block; width:100%;")}</div>
+      <div style="flex:1; display:flex; flex-direction:column;"><p class="corpo-medium" style="font-size:3.8mm; min-height:11.5mm; margin-bottom:1.2mm;">O que a festa das mães representa para a cultura da sua escola?</p>${campo("display:block; width:100%; margin-bottom:1.4mm;")}${campo("display:block; width:100%;")}</div>
+    </div>
+    <p style="background:#FDE3DE; color:var(--coral); border-radius:3mm; padding:4.5mm 5mm; font-family:'Montserrat',sans-serif; font-weight:800; font-size:5.4mm; text-align:center; flex:none;">Celebrar o vínculo entre família e escola é também celebrar o seu trabalho.</p>
+  </div>
+`));
+paginas.push(pag("par", `
+  <div style="display:flex; flex-direction:column; height:100%;">
+    <div class="titulo-secao" style="color:var(--rosa); margin-bottom:1.4mm; flex:none;">Checklist da festa<br>das mães</div>
+    <p class="corpo" style="margin-bottom:2mm; font-size:3.3mm; flex:none;">Utilize este checklist para organizar a celebração do Dia das Mães com leveza e cuidado.</p>
+    <div style="display:grid; grid-template-columns:1fr 1fr; gap:0 6mm; flex:1; min-height:0;">
+      <div>
+        ${quadroChecklist("var(--vinho)", "#F4E6EE", "Planejamento do evento", ["Definir data, horário e formato da celebração.", "Reservar ou organizar o espaço do evento.", "Definir o tema e a estética da decoração.", "Elaborar o cronograma do dia."])}
+        ${quadroChecklist("var(--verde)", "#E2EDEB", "Produção pedagógica", ["Planejar a atividade ou apresentação das turmas.", "Preparar as lembrancinhas com as crianças.", "Ensaiar com tempo e sem pressão.", "Envolver as famílias que não puderem comparecer."])}
+        ${quadroChecklist("var(--rosa)", "#F8E3EF", "Comunicação com as famílias", ["Enviar o convite com antecedência.", "Confirmar presença das famílias.", "Orientar sobre horários e logística de chegada.", "Agradecer a presença após o evento."])}
+      </div>
+      <div style="display:flex; flex-direction:column;">
+        ${quadroChecklist("var(--laranja)", "#FDEDDF", "Logística e estrutura", ["Organizar a decoração do espaço.", "Providenciar materiais e lembrancinhas.", "Planejar o cafezinho ou lanche de confraternização.", "Definir responsáveis por cada etapa do evento."])}
+        ${quadroChecklist("var(--vinho)", "#F4E6EE", "Depois da festa", ["Agradecer à equipe pelo empenho.", "Registrar fotos e momentos especiais.", "Coletar feedback das famílias.", "Celebrar o resultado com a equipe."])}
+        <div style="flex:1; min-height:0; display:flex; flex-direction:column;">
+          <p class="corpo-medium" style="margin-bottom:1mm;">O que ainda precisa de atenção?</p>
+          <div style="flex:1; min-height:0; display:flex; flex-direction:column; justify-content:space-between;">${[0, 1].map(() => campo("display:block; width:100%;")).join("")}</div>
+        </div>
+      </div>
+    </div>
+    <p class="epigrafe" style="margin-top:2mm; flex:none;">Uma festa bem planejada não sobrecarrega. Ela aproxima.</p>
+  </div>
+`));
+
+// CALENDÁRIO DE MAIO
+paginas.push(pag("impar", `
+  <div style="display:flex; flex-direction:column; height:100%;">
+    <div class="h1" style="color:var(--rosa); text-transform:uppercase; margin-bottom:3mm; flex:none;">Calendário de maio</div>
+    <div style="flex:1; min-height:0;">${calendarioMes(ANO, 4)}</div>
+  </div>
+`));
+
+// ACOMPANHAMENTO FINANCEIRO E DE MATRÍCULAS DE MAIO
+paginas.push(painelMensal("maio", Object.assign({ corTitulo: "var(--rosa)" }, PAINEL_PADRAO)));
+
+// CINCO SEMANAS COMPLETAS DE MAIO (Dia das Mães em 09/05; Corpus Christi em 27/05; a última cruza para junho)
+paginas.push(semanalAltA(new Date(2027, 4, 3), "Como você está se preparando, emocionalmente, para este mês?"));
+paginas.push(semanalAltA(new Date(2027, 4, 10), "O que a festa das mães revelou sobre a cultura da sua escola?"));
+paginas.push(semanalAltA(new Date(2027, 4, 17), "Você tem comemorado também as suas próprias conquistas?"));
+paginas.push(semanalAltA(new Date(2027, 4, 24), "Um feriado no meio da semana — o que você fez com esse tempo?"));
+paginas.push(semanalAltA(new Date(2027, 4, 31), "O que você quer levar deste mês para o próximo?"));
+
+// FECHAMENTO DE MAIO
+paginas.push(fechamentoMesA("maio"));
+paginas.push(fechamentoMesB("junho"));
+
+// PREPARAÇÃO DE JUNHO
+paginas.push(preparacaoProximoMes("junho"));
+
+// =====================================================================
+// JUNHO — festa junina e cultura escolar
+// =====================================================================
+
+// CAPA DE JUNHO
+paginas.push(capaMes("junho", "Tempo de festejar.", "A alegria também educa — e uma festa bem planejada ensina sobre cultura, comunidade e pertencimento.", "var(--laranja)"));
+
+// NA SALA DA DIRETORA (conversa de junho) + FERRAMENTA ESTRATÉGICA
+paginas.push(pag("impar", `
+  <div style="display:flex; flex-direction:column; height:100%;">
+    <div class="eyebrow" style="color:var(--laranja); flex:none;">Na Sala da Diretora · Junho</div>
+    <div style="font-family:'Montserrat',sans-serif; font-weight:800; font-size:9mm; letter-spacing:-.3mm; line-height:1; margin-bottom:4.5mm; flex:none;"><span style="color:var(--tinta);">A festa que</span> <span style="color:var(--laranja);">une</span></div>
+    <div style="display:flex; gap:6mm; flex:none; margin-bottom:3.5mm;">
+      <div style="flex:1.35;">
+        <p class="corpo" style="font-size:4mm; margin-bottom:3mm;">Diretora, junho traz uma das tradições mais queridas da escola brasileira: a festa junina.</p>
+        <p class="corpo" style="font-size:4mm; margin-bottom:3mm;">Quadrilhas, comidas típicas, decoração caprichada — tudo isso exige organização, mas também é uma oportunidade enorme de fortalecer o senso de comunidade entre famílias, equipe e crianças.</p>
+        <p class="corpo-medium" style="font-size:4mm; color:var(--verde);">Festejar também é uma forma de cuidar da cultura da sua escola.</p>
+      </div>
+      <div style="flex:1; background:#FDE3DE; border-radius:3mm; padding:4mm 3.6mm; display:flex; align-items:center;">
+        <p class="corpo-medium" style="color:var(--coral); font-size:4.3mm; text-align:center;">Uma festa bem planejada não sobrecarrega — ela aproxima.</p>
+      </div>
+    </div>
+    <p class="corpo-medium" style="font-size:4.1mm; color:var(--laranja); margin-bottom:3.5mm; flex:none;">Neste mês, celebre sem perder o controle da logística.</p>
+    <div style="display:flex; gap:7mm; flex:1; min-height:0; margin-bottom:3mm;">
+      <div style="flex:1; display:flex; flex-direction:column;"><p class="corpo-medium" style="font-size:3.8mm; min-height:11.5mm; margin-bottom:1.2mm;">O que esta festa pode ensinar às crianças sobre cultura e comunidade?</p>${campo("display:block; width:100%; margin-bottom:1.4mm;")}${campo("display:block; width:100%;")}</div>
+      <div style="flex:1; display:flex; flex-direction:column;"><p class="corpo-medium" style="font-size:3.8mm; min-height:11.5mm; margin-bottom:1.2mm;">Como posso dividir melhor as responsabilidades da organização?</p>${campo("display:block; width:100%; margin-bottom:1.4mm;")}${campo("display:block; width:100%;")}</div>
+    </div>
+    <p style="background:#E2EDEB; color:var(--verde); border-radius:3mm; padding:4.5mm 5mm; font-family:'Montserrat',sans-serif; font-weight:800; font-size:5.4mm; text-align:center; flex:none;">Festejar também é uma forma de cuidar da cultura da sua escola.</p>
+  </div>
+`));
+paginas.push(pag("par", `
+  <div style="display:flex; flex-direction:column; height:100%;">
+    <div class="titulo-secao" style="color:var(--laranja); margin-bottom:1.4mm; flex:none;">Checklist da festa<br>junina</div>
+    <p class="corpo" style="margin-bottom:2mm; font-size:3.3mm; flex:none;">Utilize este checklist para planejar uma festa junina alegre, segura e bem organizada.</p>
+    <div style="display:grid; grid-template-columns:1fr 1fr; gap:0 6mm; flex:1; min-height:0;">
+      <div>
+        ${quadroChecklist("var(--vinho)", "#F4E6EE", "Planejamento geral", ["Definir data, tema e formato da festa.", "Montar o cronograma de preparação.", "Definir orçamento e fontes de arrecadação.", "Formar uma comissão organizadora."])}
+        ${quadroChecklist("var(--verde)", "#E2EDEB", "Produção pedagógica", ["Planejar atividades culturais com as turmas.", "Ensaiar apresentações ou quadrilha infantil.", "Trabalhar o tema junino em sala de forma lúdica.", "Envolver as crianças na decoração."])}
+        ${quadroChecklist("var(--rosa)", "#F8E3EF", "Comunicação com as famílias", ["Enviar o convite e as orientações do evento.", "Organizar a lista de contribuições (comidas, materiais).", "Confirmar presença e ajudas voluntárias.", "Agradecer o envolvimento das famílias."])}
+      </div>
+      <div style="display:flex; flex-direction:column;">
+        ${quadroChecklist("var(--laranja)", "#FDEDDF", "Logística e estrutura", ["Organizar decoração e ambientação.", "Planejar a praça de alimentação.", "Providenciar materiais e brindes.", "Definir escalas de apoio da equipe no dia."])}
+        ${quadroChecklist("var(--vinho)", "#F4E6EE", "Segurança e organização do dia", ["Definir fluxo de entrada e saída.", "Organizar sinalização e acessibilidade.", "Alinhar protocolos de segurança com a equipe.", "Preparar um plano B para imprevistos (chuva, etc.)."])}
+        <div style="flex:1; min-height:0; display:flex; flex-direction:column;">
+          <p class="corpo-medium" style="margin-bottom:1mm;">O que ainda precisa de atenção?</p>
+          <div style="flex:1; min-height:0; display:flex; flex-direction:column; justify-content:space-between;">${[0, 1].map(() => campo("display:block; width:100%;")).join("")}</div>
+        </div>
+      </div>
+    </div>
+    <p class="epigrafe" style="margin-top:2mm; flex:none;">Uma festa que celebra a cultura também fortalece o pertencimento.</p>
+  </div>
+`));
+
+// CALENDÁRIO DE JUNHO
+paginas.push(pag("impar", `
+  <div style="display:flex; flex-direction:column; height:100%;">
+    <div class="h1" style="color:var(--laranja); text-transform:uppercase; margin-bottom:3mm; flex:none;">Calendário de junho</div>
+    <div style="flex:1; min-height:0;">${calendarioMes(ANO, 5)}</div>
+  </div>
+`));
+
+// ACOMPANHAMENTO FINANCEIRO E DE MATRÍCULAS DE JUNHO
+paginas.push(painelMensal("junho", Object.assign({ corTitulo: "var(--laranja)" }, PAINEL_PADRAO)));
+
+// QUATRO SEMANAS COMPLETAS DE JUNHO (a última cruza para julho)
+paginas.push(semanalAltA(new Date(2027, 5, 7), "O que você quer que as crianças sintam nesta festa?"));
+paginas.push(semanalAltA(new Date(2027, 5, 14), "Como está a divisão de tarefas da organização?"));
+paginas.push(semanalAltA(new Date(2027, 5, 21), "Você reservou um momento para aproveitar a festa, e não só organizá-la?"));
+paginas.push(semanalAltA(new Date(2027, 5, 28), "O que fica de aprendizado desta festa para o próximo ano?"));
+
+// FECHAMENTO DE JUNHO
+paginas.push(fechamentoMesA("junho"));
+paginas.push(fechamentoMesB("julho"));
+
+// PREPARAÇÃO DE JULHO
+paginas.push(preparacaoProximoMes("julho"));
+
+// =====================================================================
+// JULHO — recesso e fechamento do primeiro semestre
+// =====================================================================
+
+// CAPA DE JULHO
+paginas.push(capaMes("julho", "Tempo de pausar.", "Parar não é desistir. É reunir forças para a segunda metade do caminho.", "var(--verde)"));
+
+// NA SALA DA DIRETORA (conversa de julho) + FERRAMENTA ESTRATÉGICA
+paginas.push(pag("impar", `
+  <div style="display:flex; flex-direction:column; height:100%;">
+    <div class="eyebrow" style="color:var(--verde); flex:none;">Na Sala da Diretora · Julho</div>
+    <div style="font-family:'Montserrat',sans-serif; font-weight:800; font-size:9mm; letter-spacing:-.3mm; line-height:1; margin-bottom:4.5mm; flex:none;"><span style="color:var(--tinta);">A pausa que</span> <span style="color:var(--coral);">prepara</span></div>
+    <div style="display:flex; gap:6mm; flex:none; margin-bottom:3.5mm;">
+      <div style="flex:1.35;">
+        <p class="corpo" style="font-size:4mm; margin-bottom:3mm;">Diretora, julho marca o meio do ano — e, para muitas escolas, o recesso escolar.</p>
+        <p class="corpo" style="font-size:4mm; margin-bottom:3mm;">É tempo de olhar para trás com honestidade: o que funcionou no primeiro semestre, o que não funcionou, e o que precisa mudar na volta.</p>
+        <p class="corpo-medium" style="font-size:4mm; color:var(--laranja);">Um bom segundo semestre começa com um bom encerramento do primeiro.</p>
+      </div>
+      <div style="flex:1; background:#E2EDEB; border-radius:3mm; padding:4mm 3.6mm; display:flex; align-items:center;">
+        <p class="corpo-medium" style="color:var(--verde); font-size:4.3mm; text-align:center;">O descanso da equipe também faz parte do planejamento do ano.</p>
+      </div>
+    </div>
+    <p class="corpo-medium" style="font-size:4.1mm; color:var(--coral); margin-bottom:3.5mm; flex:none;">Neste mês, use a pausa para pensar — não apenas para descansar (embora isso também importe).</p>
+    <div style="display:flex; gap:7mm; flex:1; min-height:0; margin-bottom:3mm;">
+      <div style="flex:1; display:flex; flex-direction:column;"><p class="corpo-medium" style="font-size:3.8mm; min-height:11.5mm; margin-bottom:1.2mm;">O que o primeiro semestre me ensinou sobre minha gestão?</p>${campo("display:block; width:100%; margin-bottom:1.4mm;")}${campo("display:block; width:100%;")}</div>
+      <div style="flex:1; display:flex; flex-direction:column;"><p class="corpo-medium" style="font-size:3.8mm; min-height:11.5mm; margin-bottom:1.2mm;">O que preciso fazer diferente no segundo semestre?</p>${campo("display:block; width:100%; margin-bottom:1.4mm;")}${campo("display:block; width:100%;")}</div>
+    </div>
+    <p style="background:#FDEDDF; color:var(--laranja); border-radius:3mm; padding:4.5mm 5mm; font-family:'Montserrat',sans-serif; font-weight:800; font-size:5.4mm; text-align:center; flex:none;">Um bom segundo semestre começa com um bom encerramento do primeiro.</p>
+  </div>
+`));
+paginas.push(pag("par", `
+  <div style="display:flex; flex-direction:column; height:100%;">
+    <div class="titulo-secao" style="color:var(--verde); margin-bottom:1.4mm; flex:none;">Checklist de fechamento<br>do primeiro semestre</div>
+    <p class="corpo" style="margin-bottom:2mm; font-size:3.3mm; flex:none;">Utilize este checklist para avaliar o semestre que termina e preparar o que vem a seguir.</p>
+    <div style="display:grid; grid-template-columns:1fr 1fr; gap:0 6mm; flex:1; min-height:0;">
+      <div>
+        ${quadroChecklist("var(--vinho)", "#F4E6EE", "Avaliação pedagógica", ["Consolidar os registros de desenvolvimento do semestre.", "Avaliar o cumprimento do planejamento pedagógico.", "Identificar os principais avanços das turmas.", "Definir prioridades pedagógicas para o 2º semestre."])}
+        ${quadroChecklist("var(--verde)", "#E2EDEB", "Avaliação financeira", ["Fechar o balanço financeiro do semestre.", "Revisar a taxa de inadimplência acumulada.", "Avaliar o cumprimento das metas de matrícula.", "Ajustar a previsão orçamentária do 2º semestre."])}
+        ${quadroChecklist("var(--rosa)", "#F8E3EF", "Gestão de pessoas", ["Avaliar o desempenho e o bem-estar da equipe.", "Planejar a formação de férias.", "Organizar escalas e folgas do recesso.", "Reconhecer publicamente o esforço do semestre."])}
+      </div>
+      <div style="display:flex; flex-direction:column;">
+        ${quadroChecklist("var(--laranja)", "#FDEDDF", "Estrutura física", ["Planejar manutenções que exigem a escola vazia.", "Avaliar necessidades de reforma ou pintura.", "Organizar a limpeza profunda dos ambientes.", "Revisar o inventário de materiais e equipamentos."])}
+        ${quadroChecklist("var(--vinho)", "#F4E6EE", "Planejamento do 2º semestre", ["Revisar o calendário escolar do semestre.", "Definir as prioridades de gestão até dezembro.", "Planejar as ações de marketing e captação.", "Reservar tempo para o seu próprio descanso."])}
+        <div style="flex:1; min-height:0; display:flex; flex-direction:column;">
+          <p class="corpo-medium" style="margin-bottom:1mm;">O que ainda precisa de atenção?</p>
+          <div style="flex:1; min-height:0; display:flex; flex-direction:column; justify-content:space-between;">${[0, 1].map(() => campo("display:block; width:100%;")).join("")}</div>
+        </div>
+      </div>
+    </div>
+    <p class="epigrafe" style="margin-top:2mm; flex:none;">Encerrar bem um ciclo é também uma forma de liderar.</p>
+  </div>
+`));
+
+// CALENDÁRIO DE JULHO
+paginas.push(pag("impar", `
+  <div style="display:flex; flex-direction:column; height:100%;">
+    <div class="h1" style="color:var(--verde); text-transform:uppercase; margin-bottom:3mm; flex:none;">Calendário de julho</div>
+    <div style="flex:1; min-height:0;">${calendarioMes(ANO, 6)}</div>
+  </div>
+`));
+
+// ACOMPANHAMENTO FINANCEIRO E DE MATRÍCULAS DE JULHO
+paginas.push(painelMensal("julho", Object.assign({ corTitulo: "var(--verde)" }, PAINEL_PADRAO)));
+
+// QUATRO SEMANAS COMPLETAS DE JULHO (a última cruza para agosto)
+paginas.push(semanalAltA(new Date(2027, 6, 5), "O que você faria diferente se pudesse recomeçar o semestre?"));
+paginas.push(semanalAltA(new Date(2027, 6, 12), "Durante o recesso, o que você está priorizando: descanso ou produtividade?"));
+paginas.push(semanalAltA(new Date(2027, 6, 19), "O que você quer deixar para trás ao entrar no segundo semestre?"));
+paginas.push(semanalAltA(new Date(2027, 6, 26), "Qual é a sua intenção para os próximos seis meses?"));
+
+// FECHAMENTO DE JULHO
+paginas.push(fechamentoMesA("julho"));
+paginas.push(fechamentoMesB("agosto"));
+
+// PREPARAÇÃO DE AGOSTO
+paginas.push(preparacaoProximoMes("agosto"));
+
 // ---------- índice lógico (para a barra lateral do site) ----------
 const INDICE = [
   { titulo: "Capa", parte: null, paginas: 1 },
@@ -1337,6 +1646,55 @@ const INDICE = [
   { titulo: "Fechamento de março", parte: "Parte 3 — Meus 12 meses de 2027", paginas: 1 },
   { titulo: "Fechamento de março (vida e prioridades)", parte: "Parte 3 — Meus 12 meses de 2027", paginas: 1 },
   { titulo: "Preparação de abril", parte: "Parte 3 — Meus 12 meses de 2027", paginas: 1 },
+  { titulo: "Abril", parte: "Parte 3 — Meus 12 meses de 2027", paginas: 1 },
+  { titulo: "Na Sala da Diretora · Abril", parte: "Parte 3 — Meus 12 meses de 2027", paginas: 1 },
+  { titulo: "Checklist do fechamento do bimestre", parte: "Parte 3 — Meus 12 meses de 2027", paginas: 1 },
+  { titulo: "Calendário de abril", parte: "Parte 3 — Meus 12 meses de 2027", paginas: 1 },
+  { titulo: "Meus números, minhas decisões — abril", parte: "Parte 3 — Meus 12 meses de 2027", paginas: 1 },
+  { titulo: "Semana de 05 a 11 de abril", parte: "Parte 3 — Meus 12 meses de 2027", paginas: 2 },
+  { titulo: "Semana de 12 a 18 de abril", parte: "Parte 3 — Meus 12 meses de 2027", paginas: 2 },
+  { titulo: "Semana de 19 a 25 de abril", parte: "Parte 3 — Meus 12 meses de 2027", paginas: 2 },
+  { titulo: "Semana de 26 de abril a 02 de maio", parte: "Parte 3 — Meus 12 meses de 2027", paginas: 2 },
+  { titulo: "Fechamento de abril", parte: "Parte 3 — Meus 12 meses de 2027", paginas: 1 },
+  { titulo: "Fechamento de abril (vida e prioridades)", parte: "Parte 3 — Meus 12 meses de 2027", paginas: 1 },
+  { titulo: "Preparação de maio", parte: "Parte 3 — Meus 12 meses de 2027", paginas: 1 },
+  { titulo: "Maio", parte: "Parte 3 — Meus 12 meses de 2027", paginas: 1 },
+  { titulo: "Na Sala da Diretora · Maio", parte: "Parte 3 — Meus 12 meses de 2027", paginas: 1 },
+  { titulo: "Checklist da festa das mães", parte: "Parte 3 — Meus 12 meses de 2027", paginas: 1 },
+  { titulo: "Calendário de maio", parte: "Parte 3 — Meus 12 meses de 2027", paginas: 1 },
+  { titulo: "Meus números, minhas decisões — maio", parte: "Parte 3 — Meus 12 meses de 2027", paginas: 1 },
+  { titulo: "Semana de 03 a 09 de maio", parte: "Parte 3 — Meus 12 meses de 2027", paginas: 2 },
+  { titulo: "Semana de 10 a 16 de maio", parte: "Parte 3 — Meus 12 meses de 2027", paginas: 2 },
+  { titulo: "Semana de 17 a 23 de maio", parte: "Parte 3 — Meus 12 meses de 2027", paginas: 2 },
+  { titulo: "Semana de 24 a 30 de maio", parte: "Parte 3 — Meus 12 meses de 2027", paginas: 2 },
+  { titulo: "Semana de 31 de maio a 06 de junho", parte: "Parte 3 — Meus 12 meses de 2027", paginas: 2 },
+  { titulo: "Fechamento de maio", parte: "Parte 3 — Meus 12 meses de 2027", paginas: 1 },
+  { titulo: "Fechamento de maio (vida e prioridades)", parte: "Parte 3 — Meus 12 meses de 2027", paginas: 1 },
+  { titulo: "Preparação de junho", parte: "Parte 3 — Meus 12 meses de 2027", paginas: 1 },
+  { titulo: "Junho", parte: "Parte 3 — Meus 12 meses de 2027", paginas: 1 },
+  { titulo: "Na Sala da Diretora · Junho", parte: "Parte 3 — Meus 12 meses de 2027", paginas: 1 },
+  { titulo: "Checklist da festa junina", parte: "Parte 3 — Meus 12 meses de 2027", paginas: 1 },
+  { titulo: "Calendário de junho", parte: "Parte 3 — Meus 12 meses de 2027", paginas: 1 },
+  { titulo: "Meus números, minhas decisões — junho", parte: "Parte 3 — Meus 12 meses de 2027", paginas: 1 },
+  { titulo: "Semana de 07 a 13 de junho", parte: "Parte 3 — Meus 12 meses de 2027", paginas: 2 },
+  { titulo: "Semana de 14 a 20 de junho", parte: "Parte 3 — Meus 12 meses de 2027", paginas: 2 },
+  { titulo: "Semana de 21 a 27 de junho", parte: "Parte 3 — Meus 12 meses de 2027", paginas: 2 },
+  { titulo: "Semana de 28 de junho a 04 de julho", parte: "Parte 3 — Meus 12 meses de 2027", paginas: 2 },
+  { titulo: "Fechamento de junho", parte: "Parte 3 — Meus 12 meses de 2027", paginas: 1 },
+  { titulo: "Fechamento de junho (vida e prioridades)", parte: "Parte 3 — Meus 12 meses de 2027", paginas: 1 },
+  { titulo: "Preparação de julho", parte: "Parte 3 — Meus 12 meses de 2027", paginas: 1 },
+  { titulo: "Julho", parte: "Parte 3 — Meus 12 meses de 2027", paginas: 1 },
+  { titulo: "Na Sala da Diretora · Julho", parte: "Parte 3 — Meus 12 meses de 2027", paginas: 1 },
+  { titulo: "Checklist de fechamento do primeiro semestre", parte: "Parte 3 — Meus 12 meses de 2027", paginas: 1 },
+  { titulo: "Calendário de julho", parte: "Parte 3 — Meus 12 meses de 2027", paginas: 1 },
+  { titulo: "Meus números, minhas decisões — julho", parte: "Parte 3 — Meus 12 meses de 2027", paginas: 1 },
+  { titulo: "Semana de 05 a 11 de julho", parte: "Parte 3 — Meus 12 meses de 2027", paginas: 2 },
+  { titulo: "Semana de 12 a 18 de julho", parte: "Parte 3 — Meus 12 meses de 2027", paginas: 2 },
+  { titulo: "Semana de 19 a 25 de julho", parte: "Parte 3 — Meus 12 meses de 2027", paginas: 2 },
+  { titulo: "Semana de 26 de julho a 01 de agosto", parte: "Parte 3 — Meus 12 meses de 2027", paginas: 2 },
+  { titulo: "Fechamento de julho", parte: "Parte 3 — Meus 12 meses de 2027", paginas: 1 },
+  { titulo: "Fechamento de julho (vida e prioridades)", parte: "Parte 3 — Meus 12 meses de 2027", paginas: 1 },
+  { titulo: "Preparação de agosto", parte: "Parte 3 — Meus 12 meses de 2027", paginas: 1 },
 ];
 
 const corpo = paginas.join("\n");

@@ -485,6 +485,45 @@ Calendário → Painel financeiro/matrículas → semanas → Fechamento (2 pág
   funcionam de forma independente um do outro e do painel de janeiro (sem
   regressão), navegação até a última página funciona, zero erros de console.
 
+## Abril a julho completos (Parte 3 chega a 7 meses)
+
+Com o molde genérico já criado na rodada anterior (`capaMes()`,
+`painelMensal()`, `fechamentoMesA/B()`, `preparacaoProximoMes()`), os
+quatro meses seguintes foram construídos reaproveitando essas funções —
+só o conteúdo de cada "Na Sala da Diretora" + ferramenta estratégica é
+escrito à mão, pensado para o momento real do calendário escolar de uma
+escola de educação infantil:
+
+- **Abril — observação e fechamento do bimestre**: 4 semanas cheias
+  (05–11, 12–18, 19–25, 26/04–02/05, esta última já contada em abril).
+  Tiradentes (21/04) e o Dia do Trabalho (01/05, dentro da última semana)
+  aparecem destacados no calendário. Tema: aprofundar a observação
+  pedagógica e fechar bem o primeiro bimestre.
+- **Maio — festa das mães**: 5 semanas cheias (03–09, 10–16, 17–23,
+  24–30, 31/05–06/06). O Dia das Mães (09/05) cai na primeira semana do
+  mês. Tema: organizar a celebração mais importante do semestre sem a
+  diretora se perder dela.
+- **Junho — festa junina**: 4 semanas cheias (07–13, 14–20, 21–27,
+  28/06–04/07). Tema: a tradição cultural mais querida da escola
+  brasileira, com checklist de logística, segurança e produção
+  pedagógica.
+- **Julho — recesso e fechamento do primeiro semestre**: 4 semanas
+  cheias (05–11, 12–18, 19–25, 26/07–01/08). Tema: pausa, avaliação
+  honesta do semestre e planejamento do segundo semestre — incluindo o
+  descanso da equipe como parte do planejamento.
+
+Nenhuma semana parcial foi necessária em nenhum dos quatro meses — o
+calendário de 2027 encaixa naturalmente em semanas cheias de segunda a
+domingo até aqui, com a convenção já estabelecida de que uma semana que
+atravessa dois meses pertence ao mês da sua segunda-feira.
+
+Total depois desta rodada: **142 páginas físicas** (112 itens no
+índice/site), cobrindo Parte 1, Parte 2 e os 7 primeiros meses de Parte 3
+(janeiro a julho). Testado via Playwright: todos os painéis financeiros
+de fevereiro a julho calculam de forma independente entre si (nenhuma
+contaminação cruzada entre meses), a navegação da barra lateral bate
+exatamente com o número de páginas (112/112), e não há erros de console.
+
 ## Fontes
 
 Montserrat — Google Fonts, licença SIL Open Font License
