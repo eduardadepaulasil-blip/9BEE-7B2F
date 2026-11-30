@@ -85,10 +85,10 @@ function tabelaBranco(cols, n, headerBg) {
   const rows = [...Array(n)].map(() => `<tr>` + cols.map(() => `<td style="padding:.7mm 1.6mm; border-bottom:.3mm solid var(--linha);">${campo("display:block; width:100%; height:4mm;")}</td>`).join("") + `</tr>`).join("");
   return `<table style="width:100%; border-collapse:collapse;"><thead>${header}</thead><tbody>${rows}</tbody></table>`;
 }
-function quadroIndicador(label, cor) {
-  return `<div style="background:#F5EBDD; border-radius:2.5mm; padding:1.6mm 2mm; display:flex; flex-direction:column; align-items:center; text-align:center;">
+function quadroIndicador(label, cor, bg = "#F5EBDD", placeholder = "") {
+  return `<div style="background:${bg}; border-radius:2.5mm; padding:1.6mm 2mm; display:flex; flex-direction:column; align-items:center; text-align:center;">
     <div class="legenda" style="opacity:.65; margin-bottom:1mm; font-size:2.5mm;">${label}</div>
-    ${campo("display:block; width:100%; height:5mm; text-align:center; font-family:'Montserrat',sans-serif; font-size:4mm; font-weight:800; border:none; border-bottom:.4mm solid " + cor + ";")}
+    ${campo("display:block; width:100%; height:5mm; text-align:center; font-family:'Montserrat',sans-serif; font-size:4mm; font-weight:800; border:none; border-bottom:.4mm solid " + cor + ";", placeholder)}
   </div>`;
 }
 function checklistItens(itens) {
@@ -236,8 +236,6 @@ paginas.push(`<section class="pagina unica" style="padding:0;"><img src="assets/
 
 // 2 — ESTE PLANNER PERTENCE A
 paginas.push(pag("impar", `
-  ${ornamento("canto_superior_direito.png", "top:-3mm; right:-3mm; width:40mm;")}
-  ${ornamento("canto_inferior_esquerdo.png", "bottom:-3mm; left:-3mm; width:28mm;")}
   <div style="display:flex; flex-direction:column; height:100%;">
     <div class="eyebrow" style="flex:none;">Planner da Diretora · 2027</div>
     <div class="titulo-secao" style="margin-bottom:3mm; flex:none;">Este planner pertence a</div>
@@ -254,10 +252,8 @@ paginas.push(pag("impar", `
 
 // 3 — CARTA DE BOAS-VINDAS
 paginas.push(pag("par", `
-  ${ornamento("canto_superior_esquerdo.png", "top:-3mm; left:-3mm; width:36mm;")}
-  ${ornamento("ramo_horizontal_2.png", "bottom:-1mm; right:4mm; width:46mm;")}
   <div style="display:flex; flex-direction:column; height:100%;">
-    <div class="eyebrow" style="margin-top:11mm;">Uma carta para você</div>
+    <div class="eyebrow" style="flex:none;">Uma carta para você</div>
     <div class="titulo-secao" style="margin-bottom:3.5mm;">Carta de boas-vindas</div>
     <p class="corpo" style="max-width:175mm; margin-bottom:2.6mm;">Querida diretora,</p>
     <p class="corpo" style="max-width:175mm; margin-bottom:2.6mm;">Mais um ano começa. E, com ele, chegam novos planos, desafios, expectativas e aquela vontade de fazer tudo acontecer.</p>
@@ -274,10 +270,9 @@ paginas.push(pag("par", `
 
 // 4 — ANTES DE PLANEJAR, OLHE PARA VOCÊ
 paginas.push(pag("impar", `
-  ${ornamento("canto_superior_direito.png", "top:-2mm; right:-2mm; width:30mm;")}
   <div style="display:flex; flex-direction:column; height:100%;">
     <div class="eyebrow" style="flex:none;">Parte 1 — Eu, além da direção</div>
-    <div class="titulo-secao" style="margin-bottom:3.5mm; flex:none;">Antes de planejar,<br>olhe para você</div>
+    <div class="titulo-secao" style="color:var(--laranja); margin-bottom:3.5mm; flex:none;">Antes de planejar,<br>olhe para você</div>
     <p class="corpo" style="max-width:178mm; margin-bottom:1.2mm; flex:none;">Antes de escrever suas metas, organizar seus compromissos e definir tudo o que deseja conquistar, quero te fazer um convite: olhe para a sua vida como ela está hoje.</p>
     <p class="corpo" style="max-width:178mm; margin-bottom:1.2mm; flex:none;">Não para julgar o que você fez ou deixou de fazer, mas para reconhecer o que precisa de atenção.</p>
     <p class="corpo" style="max-width:178mm; margin-bottom:2.2mm; flex:none;">Às vezes, estamos tão ocupadas construindo uma escola melhor que esquecemos de perguntar se estamos construindo uma vida da qual também gostamos. Reserve alguns minutos para responder com sinceridade.</p>
@@ -296,8 +291,7 @@ paginas.push(pag("impar", `
 
 // 5 — MINHA RODA DA VIDA
 paginas.push(pag("par", `
-  ${ornamento("canto_superior_direito.png", "top:-2mm; right:-2mm; width:32mm;")}
-  <div class="titulo-secao" style="margin-bottom:1.2mm;">Minha roda da vida</div>
+  <div class="titulo-secao" style="color:var(--coral); margin-bottom:1.2mm;">Minha roda da vida</div>
   <p class="corpo" style="max-width:178mm; font-size:3.2mm; margin-bottom:1mm;">A vida é feita de diferentes áreas que, juntas, influenciam nosso bem-estar. Nem todas estarão em equilíbrio o tempo inteiro, e tudo bem. O importante é reconhecer quais precisam de mais cuidado neste momento.</p>
   <p class="corpo-medium" style="color:var(--vinho); font-size:3.2mm; margin-bottom:1.4mm;">Avalie de 0 a 10 o quanto você está satisfeita com cada área da sua vida.</p>
   <div style="display:flex; gap:6mm; align-items:flex-start;">
@@ -315,48 +309,59 @@ paginas.push(pag("par", `
 
 // 6 — QUEM SOU E QUEM DESEJO SER
 paginas.push(pag("impar", `
-  ${ornamento("ramo_esquerdo.png", "top:-1mm; left:-1mm; width:22mm;")}
   <div style="display:flex; flex-direction:column; height:100%;">
-    <div class="titulo-secao" style="margin-bottom:2.5mm; flex:none;">Quem sou e<br>quem desejo ser</div>
+    <div class="titulo-secao" style="color:var(--rosa); margin-bottom:2.5mm; flex:none;">Quem sou e<br>quem desejo ser</div>
     <p class="corpo" style="max-width:178mm; margin-bottom:3mm; flex:none;">Você já parou para pensar em quem está se tornando enquanto constrói tudo aquilo que deseja? Mais do que alcançar resultados, crescer também significa reconhecer nossas qualidades, enfrentar nossos limites e escolher conscientemente a pessoa que queremos ser.</p>
-    <div style="display:flex; gap:8mm; flex:1; min-height:0;">
-      <div style="flex:1; min-width:0; border-right:.35mm solid var(--linha); padding-right:4mm; display:flex; flex-direction:column;">
-        <p class="h2" style="color:var(--vinho); margin-bottom:3mm;">A mulher que sou hoje</p>
-        <p class="corpo-medium" style="margin-bottom:1.3mm;">Três qualidades que reconheço em mim:</p>
-        <div style="flex:none; margin-bottom:2.6mm;">${[1, 2, 3].map(n => `<div style="display:flex; align-items:baseline; gap:2mm; margin-bottom:1.3mm;"><span class="legenda" style="color:var(--vinho); flex:none;">0${n}</span>${campo("flex:1; height:auto;")}</div>`).join("")}</div>
-        <p class="corpo-medium" style="margin-bottom:1.3mm;">Uma característica que desejo desenvolver:</p>
-        ${campo("display:block; width:100%; margin-bottom:2.6mm;")}
-        <p class="corpo-medium" style="margin-bottom:1.3mm;">Algo em mim de que tenho orgulho:</p>
-        ${campo("display:block; width:100%;")}
+    <div style="display:flex; gap:5mm; flex:1; min-height:0; margin-bottom:2.8mm;">
+      <div style="flex:1; min-width:0; background:var(--bege); border-radius:3mm; padding:3.5mm 4mm; display:flex; flex-direction:column;">
+        <p class="h2" style="color:var(--laranja); margin-bottom:2.6mm; flex:none;">A mulher que sou hoje</p>
+        <div style="flex:1; min-height:0; display:flex; flex-direction:column; justify-content:space-between;">
+          <div>
+            <p class="corpo-medium" style="margin-bottom:1.6mm; font-size:3.4mm;">Três qualidades que reconheço em mim:</p>
+            ${[1, 2, 3].map(n => `<div style="display:flex; align-items:baseline; gap:2mm; margin-bottom:1.6mm;"><span class="legenda" style="color:var(--coral); flex:none;">0${n}</span>${campo("flex:1; height:5mm; background:transparent;")}</div>`).join("")}
+          </div>
+          <div>
+            <p class="corpo-medium" style="margin-bottom:1.3mm; font-size:3.4mm;">Uma característica que desejo desenvolver:</p>
+            ${campo("display:block; width:100%; height:5mm; margin-bottom:1mm; background:transparent;")}
+            ${campo("display:block; width:100%; height:5mm; background:transparent;")}
+          </div>
+          <div>
+            <p class="corpo-medium" style="margin-bottom:1.3mm; font-size:3.4mm;">Algo em mim de que tenho orgulho:</p>
+            ${campo("display:block; width:100%; height:5mm; margin-bottom:1mm; background:transparent;")}
+            ${campo("display:block; width:100%; height:5mm; background:transparent;")}
+          </div>
+        </div>
       </div>
-      <div style="flex:1; min-width:0; display:flex; flex-direction:column;">
-        <p class="h2" style="color:var(--verde); margin-bottom:3mm;">A mulher que desejo ser</p>
-        ${["Quero ser mais…", "Quero aprender a…", "Quero ter coragem para…", "Quero parar de…"].map(l => `<div style="margin-bottom:2.8mm;"><p class="corpo-medium" style="margin-bottom:1.3mm;">${l}</p>${campo("display:block; width:100%;")}</div>`).join("")}
+      <div style="flex:1; min-width:0; background:#E2EDEB; border-radius:3mm; padding:3.5mm 4mm; display:flex; flex-direction:column;">
+        <p class="h2" style="color:var(--verde); margin-bottom:2.6mm; flex:none;">A mulher que desejo ser</p>
+        <div style="flex:1; min-height:0; display:flex; flex-direction:column; justify-content:space-between;">
+          ${["Quero ser mais…", "Quero aprender a…", "Quero ter coragem para…", "Quero parar de…"].map((l, i) => `<div><p class="corpo-medium" style="margin-bottom:1.3mm; font-size:3.4mm; color:${["var(--vinho)", "var(--laranja)", "var(--coral)", "var(--rosa)"][i]};">${l}</p>${campo("display:block; width:100%; height:5mm; margin-bottom:1mm; background:transparent;")}${campo("display:block; width:100%; height:5mm; background:transparent;")}</div>`).join("")}
+        </div>
       </div>
     </div>
-    <p class="epigrafe" style="text-align:center; margin-top:2.5mm; flex:none;">Que minhas conquistas não me afastem da pessoa que desejo ser.</p>
+    <p class="epigrafe" style="text-align:center; background:#F8E3EF; color:var(--vinho); border-radius:3mm; padding:3mm 4mm; flex:none;">Que minhas conquistas não me afastem da pessoa que desejo ser.</p>
   </div>
 `));
 
 // 7 — MINHA PALAVRA PARA 2027
 paginas.push(pag("par", `
-  ${ornamento("ramo_esquerdo.png", "top:-1mm; left:-1mm; width:20mm;")}
-  ${ornamento("ramo_direito.png", "bottom:-1mm; right:-1mm; width:20mm;")}
   <div style="display:flex; flex-direction:column; height:100%; position:relative;">
-    <div class="titulo-secao" style="text-align:center; margin-bottom:2.5mm; flex:none;">Minha palavra para 2027</div>
+    <div class="titulo-secao" style="color:var(--vinho); text-align:center; margin-bottom:2.5mm; flex:none;">Minha palavra para 2027</div>
     <p class="corpo" style="max-width:150mm; margin:0 auto 1mm; text-align:center; flex:none;">Se você pudesse escolher uma palavra para orientar suas decisões, atitudes e prioridades durante este ano, qual seria?</p>
     <p class="corpo" style="max-width:150mm; margin:0 auto 1mm; text-align:center; flex:none;">Pode ser coragem, leveza, constância, equilíbrio, prosperidade, presença, fé, transformação…</p>
-    <p class="corpo-medium" style="max-width:150mm; margin:0 auto; text-align:center; color:var(--vinho); flex:none;">Não precisa ser uma palavra bonita para os outros. Precisa fazer sentido para você.</p>
-    <div style="flex:1; min-height:0; display:flex; align-items:center; justify-content:center; flex-direction:column;">
-      <div class="legenda" style="color:var(--rosa); margin-bottom:1.5mm;">Minha palavra é:</div>
-      ${campo("display:block; width:120mm; max-width:90%; text-align:center; height:auto; font-family:'Montserrat',sans-serif; font-size:9mm; font-weight:800; color:var(--verde); border-bottom:.5mm solid var(--rosa); padding-bottom:1.5mm;")}
+    <p class="corpo-medium" style="max-width:150mm; margin:0 auto; text-align:center; color:var(--rosa); flex:none;">Não precisa ser uma palavra bonita para os outros. Precisa fazer sentido para você.</p>
+    <div style="flex:1; min-height:0; display:flex; align-items:center; justify-content:center;">
+      <div style="background:var(--bege); border-radius:4mm; padding:6mm 10mm; display:flex; flex-direction:column; align-items:center; width:100%; max-width:150mm;">
+        <div class="legenda" style="color:var(--rosa); margin-bottom:2.2mm;">Minha palavra é:</div>
+        ${campo("display:block; width:100%; text-align:center; height:auto; font-family:'Montserrat',sans-serif; font-size:10mm; font-weight:800; color:var(--laranja); border:none; border-bottom:.5mm solid var(--coral); padding-bottom:2mm; background:transparent;")}
+      </div>
     </div>
     <div style="max-width:170mm; margin:0 auto; width:100%; flex:none;">
-      <p class="corpo-medium" style="margin-bottom:1mm;">Escolhi essa palavra porque…</p>
+      <p class="corpo-medium" style="color:var(--verde); margin-bottom:1mm;">Escolhi essa palavra porque…</p>
       ${campo("display:block; width:100%; margin-bottom:1mm;")}${campo("display:block; width:100%; margin-bottom:2.2mm;")}
-      <p class="corpo-medium" style="margin-bottom:1mm;">Quero que ela esteja presente nas minhas decisões quando…</p>
+      <p class="corpo-medium" style="color:var(--vinho); margin-bottom:1mm;">Quero que ela esteja presente nas minhas decisões quando…</p>
       ${campo("display:block; width:100%; margin-bottom:1mm;")}${campo("display:block; width:100%; margin-bottom:2.2mm;")}
-      <p class="corpo-medium" style="margin-bottom:1mm;">Uma atitude que vai me aproximar dessa palavra:</p>
+      <p class="corpo-medium" style="color:var(--coral); margin-bottom:1mm;">Uma atitude que vai me aproximar dessa palavra:</p>
       ${campo("display:block; width:100%;")}
     </div>
     <p class="epigrafe" style="text-align:center; margin-top:2.2mm; flex:none;">Que essa palavra seja um lembrete da vida que você escolheu construir.</p>
@@ -378,8 +383,7 @@ paginas.push(pag("impar", `
 
 // 7 — MINHAS METAS PESSOAIS
 paginas.push(pag("par", `
-  ${ornamento("canto_inferior_esquerdo.png", "bottom:-3mm; left:-3mm; width:30mm;")}
-  <div class="titulo-secao" style="margin-bottom:2mm; font-size:6.6mm;">Minhas metas<br>pessoais para 2027</div>
+  <div class="titulo-secao" style="color:var(--laranja); margin-bottom:2mm; font-size:6.6mm;">Minhas metas<br>pessoais para 2027</div>
   <p class="corpo" style="margin-bottom:.8mm;">Sonhos nos inspiram. Metas nos ajudam a transformar desejos em realidade. Mas não precisamos transformar cada área da vida em uma lista interminável de obrigações.</p>
   <p class="corpo-medium" style="color:var(--vinho); margin-bottom:2mm;">Escolha até três metas pessoais que realmente façam sentido para você neste momento.</p>
   ${[["var(--vinho)", "#F4E6EE"], ["var(--laranja)", "#FDEDDF"], ["var(--verde)", "#E2EDEB"]].map(([cor, corClara], i) => { const n = i + 1; return `
@@ -398,9 +402,8 @@ paginas.push(pag("par", `
 
 // 8 — EU TAMBÉM PRECISO DE CUIDADO
 paginas.push(pag("impar", `
-  ${ornamento("canto_superior_direito.png", "top:-2mm; right:-2mm; width:38mm;")}
   <div style="display:flex; flex-direction:column; height:100%;">
-    <div class="titulo-secao" style="margin-bottom:1.8mm; flex:none;"><span class="acento">Eu também</span><br>preciso de cuidado</div>
+    <div class="titulo-secao" style="color:var(--verde); margin-bottom:1.8mm; flex:none;"><span class="acento">Eu também</span><br>preciso de cuidado</div>
     <p class="corpo" style="max-width:165mm; margin-bottom:1mm; flex:none;">Cuidar de uma escola exige presença, responsabilidade e dedicação. Mas nenhuma dessas responsabilidades elimina a necessidade de cuidar de si mesma. Seu descanso não precisa ser conquistado depois de terminar todas as tarefas. Sua saúde não pode ser sempre o último compromisso da agenda.</p>
     <p class="corpo-medium" style="color:var(--verde); margin-bottom:1.5mm; flex:none;">Cuidar de você também faz parte do seu planejamento.</p>
     <div style="flex:1; min-height:0; display:flex; flex-direction:column; justify-content:space-between;">
@@ -419,8 +422,7 @@ paginas.push(pag("impar", `
 
 // 9 — PEQUENOS HÁBITOS, GRANDES MUDANÇAS
 paginas.push(pag("par", `
-  ${ornamento("canto_superior_esquerdo.png", "top:-3mm; left:-3mm; width:32mm;")}
-  <div class="titulo-secao" style="margin:14mm 0 2.5mm;">Pequenos hábitos,<br><span class="acento">grandes mudanças</span></div>
+  <div class="titulo-secao" style="color:var(--coral); margin:0 0 2.5mm;">Pequenos hábitos,<br><span class="acento">grandes mudanças</span></div>
   <p class="corpo" style="max-width:165mm; margin-bottom:1mm;">Nem sempre são as grandes decisões que transformam nossa vida. Muitas vezes, são as pequenas atitudes que conseguimos repetir, mesmo nos dias comuns, que nos aproximam de quem desejamos ser.</p>
   <p class="corpo" style="max-width:165mm; margin-bottom:4mm;">Pense em hábitos simples, possíveis e alinhados à sua realidade.</p>
   <div style="display:flex; gap:10mm;">
@@ -447,27 +449,30 @@ paginas.push(pag("par", `
 // 10 — MEU COMPROMISSO COMIGO MESMA
 paginas.push(pag("impar", `
   <div style="display:flex; flex-direction:column; height:100%;">
-    <div class="titulo-secao" style="margin-bottom:3mm; flex:none;">Meu compromisso<br>comigo mesma</div>
+    <div class="titulo-secao" style="color:var(--rosa); margin-bottom:3mm; flex:none;">Meu compromisso<br>comigo mesma</div>
     <p class="corpo" style="max-width:165mm; margin-bottom:1mm; flex:none;">Antes de começar a planejar a escola, quero que você faça um último exercício. Pense em tudo o que escreveu até aqui: seus sonhos, suas necessidades, seus limites, suas metas e a mulher que deseja ser.</p>
-    <p class="corpo-medium" style="margin-bottom:4mm; flex:none;">Agora, transforme essas reflexões em um compromisso pessoal.</p>
-    <p class="h1" style="color:var(--vinho); margin-bottom:3.5mm; flex:none;">Em 2027, eu me comprometo a…</p>
-    <div style="flex:none;">${["Cuidar mais de:", "Dedicar tempo para:", "Respeitar:", "Ter coragem de:", "Não deixar para depois:"].map(l => `<div style="display:flex; gap:2mm; margin-bottom:4mm;"><span class="corpo-medium" style="color:var(--verde); flex:none;">${l}</span>${campo("flex:1; height:auto;")}</div>`).join("")}</div>
-    <p class="h2" style="margin:3mm 0 2.5mm; flex:none;">Uma promessa que faço a mim mesma:</p>
-    <div style="flex:1; min-height:0; display:flex; flex-direction:column; justify-content:space-between; margin-bottom:3mm;">
-      ${campo("display:block; width:100%;")}${campo("display:block; width:100%;")}${campo("display:block; width:100%;")}${campo("display:block; width:100%;")}
-    </div>
-    <p class="epigrafe" style="margin-bottom:2mm; flex:none;">Que, ao final deste ano, eu possa olhar para trás e reconhecer não apenas tudo o que construí, mas também o quanto vivi.</p>
-    <p class="corpo-medium" style="color:var(--vinho); margin-bottom:4mm; flex:none;">Agora, vamos construir a escola que você deseja liderar.</p>
-    <div style="display:flex; gap:12mm; max-width:160mm; align-items:baseline; flex:none;">
-      <span class="corpo-medium" style="flex:none;">Data:</span>${campo("width:28mm; height:auto;", "___/___/2027")}
-      <span class="corpo-medium" style="flex:none;">Assinatura:</span>${campo("flex:1; height:auto;")}
+    <p class="corpo-medium" style="margin-bottom:3.5mm; flex:none;">Agora, transforme essas reflexões em um compromisso pessoal.</p>
+    <p class="h1" style="color:var(--coral); margin-bottom:3mm; flex:none;">Em 2027, eu me comprometo a…</p>
+    <div style="flex:none; margin-bottom:2.5mm;">${["Cuidar mais de:", "Dedicar tempo para:", "Respeitar:", "Ter coragem de:", "Não deixar para depois:"].map((l, i) => `<div style="display:flex; gap:2mm; margin-bottom:3mm;"><span class="corpo-medium" style="color:${["var(--laranja)", "var(--verde)", "var(--rosa)", "var(--vinho)", "var(--coral)"][i]}; flex:none;">${l}</span>${campo("flex:1; height:auto;")}</div>`).join("")}</div>
+    <div style="flex:1; min-height:0; display:flex; flex-direction:column; justify-content:space-between;">
+      <div style="background:var(--bege); border-radius:3mm; padding:3.5mm 4mm; flex:none;">
+        <p class="h2" style="color:var(--laranja); margin-bottom:2mm;">Uma promessa que faço a mim mesma:</p>
+        <div style="display:flex; flex-direction:column; gap:2mm;">${[0, 1, 2].map(() => campo("display:block; width:100%; background:transparent;")).join("")}</div>
+      </div>
+      <p class="epigrafe" style="flex:none;">Que, ao final deste ano, eu possa olhar para trás e reconhecer não apenas tudo o que construí, mas também o quanto vivi.</p>
+      <div style="flex:none;">
+        <p class="corpo-medium" style="color:var(--verde); margin-bottom:3mm;">Agora, vamos construir a escola que você deseja liderar.</p>
+        <div style="display:flex; gap:12mm; max-width:160mm; align-items:baseline; padding-top:2.5mm; border-top:.3mm solid var(--linha);">
+          <span class="corpo-medium" style="flex:none;">Data:</span>${campo("width:28mm; height:auto;", "___/___/2027")}
+          <span class="corpo-medium" style="flex:none;">Assinatura:</span>${campo("flex:1; height:auto;")}
+        </div>
+      </div>
     </div>
   </div>
 `));
 
 // 13 — MINHA IDENTIDADE COMO LÍDER
 paginas.push(pag("par", `
-  ${ornamento("canto_superior_direito.png", "top:-2mm; right:-2mm; width:28mm;")}
   <div style="display:flex; flex-direction:column; height:100%;">
     <div class="eyebrow" style="flex:none;">Parte 2 — A escola que eu quero construir</div>
     <div class="titulo-secao" style="color:var(--vinho); margin-bottom:3mm; flex:none;">Minha identidade<br>como líder</div>
@@ -566,20 +571,19 @@ paginas.push(pag("impar", `
 
 // 17 — MINHA VISÃO DE FUTURO PARA 2027
 paginas.push(pag("par", `
-  ${ornamento("ramo_horizontal_1.png", "bottom:-1mm; left:-2mm; width:34mm;")}
   <div style="display:flex; flex-direction:column; height:100%;">
-    <div class="titulo-secao" style="color:var(--vinho); margin-bottom:2.2mm; flex:none;">Minha visão de futuro<br>para 2027</div>
+    <div class="titulo-secao" style="color:var(--coral); margin-bottom:2.2mm; flex:none;">Minha visão de futuro<br>para 2027</div>
     <p class="corpo" style="max-width:178mm; margin-bottom:1mm; flex:none;">Imagine que chegamos ao último dia de 2027 e você está olhando para tudo o que sua escola construiu ao longo do ano.</p>
-    <p class="corpo-medium" style="color:var(--vinho); margin-bottom:2.4mm; flex:none;">Quais resultados fariam você sentir orgulho da gestão que realizou?</p>
-    <div style="flex:none;">${[
-      "Quero que minha escola seja reconhecida por…",
-      "Quero alcançar os seguintes resultados financeiros…",
-      "Quero que minha equipe esteja…",
-      "Quero que nossas famílias e nossos alunos vivenciem…",
-      "Quero que minha rotina como diretora seja…"
-    ].map(q => `<div style="display:flex; gap:2.5mm; margin-bottom:2.4mm; align-items:baseline;"><span class="corpo-medium" style="flex:none; max-width:68mm;">${q}</span>${campo("flex:1; height:auto;")}</div>`).join("")}</div>
-    <div class="legenda" style="color:var(--rosa); margin:1mm 0 1.4mm; flex:none;">Minha visão de sucesso para 2027</div>
-    <div style="flex:1; min-height:0; background:#F4E6EE; border-radius:3mm; padding:3mm;">${campoArea("display:block; width:100%; height:100%; border:none; background:transparent;")}</div>
+    <p class="corpo-medium" style="color:var(--laranja); margin-bottom:2.4mm; flex:none;">Quais resultados fariam você sentir orgulho da gestão que realizou?</p>
+    <div style="display:flex; flex-direction:column; gap:1.8mm; flex:none;">${[
+      ["Quero que minha escola seja reconhecida por…", "var(--laranja)", "#FDEDDF"],
+      ["Quero alcançar os seguintes resultados financeiros…", "var(--verde)", "#E2EDEB"],
+      ["Quero que minha equipe esteja…", "var(--rosa)", "#F8E3EF"],
+      ["Quero que nossas famílias e nossos alunos vivenciem…", "var(--vinho)", "#F4E6EE"],
+      ["Quero que minha rotina como diretora seja…", "var(--coral)", "var(--bege)"]
+    ].map(([q, cor, bg]) => `<div style="background:${bg}; border-radius:2.5mm; padding:2mm 3mm; display:flex; gap:2.5mm; align-items:baseline;"><span class="corpo-medium" style="color:${cor}; flex:none; max-width:64mm; font-size:3.4mm;">${q}</span>${campo("flex:1; height:auto; background:transparent;")}</div>`).join("")}</div>
+    <div class="legenda" style="color:var(--rosa); margin:2.2mm 0 1.4mm; flex:none;">Minha visão de sucesso para 2027</div>
+    <div style="flex:1; min-height:0; background:#FDE3DE; border-radius:3mm; padding:3mm;">${campoArea("display:block; width:100%; height:100%; border:none; background:transparent;")}</div>
     <p class="epigrafe" style="margin-top:2.4mm; flex:none;">Antes de construir um plano, precisamos saber onde queremos chegar.</p>
   </div>
 `));
@@ -609,51 +613,54 @@ paginas.push(pag("impar", `
 (function () {
   function campoFin(tipo, placeholder) {
     fieldSeq++;
-    return `<input type="text" class="campo campo-input fin-input" data-field="f${fieldSeq}" data-fin="${tipo}" style="display:block; width:100%; height:3.6mm; text-align:center; font-size:2.7mm;" placeholder="${placeholder || "R$ 0,00"}">`;
+    return `<input type="text" class="campo campo-input fin-input" data-field="f${fieldSeq}" data-fin="${tipo}" style="display:block; width:100%; height:4.6mm; text-align:center; font-size:2.9mm;" placeholder="${placeholder || "R$ 0,00"}">`;
   }
-  const linhasFin = MESES.map(m => `<tr class="fin-row">
-      <td class="corpo-medium" style="padding:.4mm 1.6mm; border-bottom:.3mm solid var(--linha); font-size:2.8mm;">${m}</td>
-      <td style="padding:.4mm 1mm; border-bottom:.3mm solid var(--linha);">${campoFin("prevista")}</td>
-      <td style="padding:.4mm 1mm; border-bottom:.3mm solid var(--linha);">${campoFin("realizada")}</td>
-      <td style="padding:.4mm 1mm; border-bottom:.3mm solid var(--linha);">${campoFin("despesa")}</td>
-      <td style="padding:.4mm 1mm; border-bottom:.3mm solid var(--linha); text-align:center; font-size:2.7mm;" class="fin-resultado">R$ 0,00</td>
+  const linhasFin = MESES.map((m, i) => `<tr class="fin-row" style="background:${i % 2 ? "#FBF6EF" : "transparent"};">
+      <td class="corpo-medium" style="padding:.6mm 1.6mm; border-bottom:.3mm solid var(--linha); font-size:2.9mm;">${m}</td>
+      <td style="padding:.6mm 1mm; border-bottom:.3mm solid var(--linha);">${campoFin("prevista")}</td>
+      <td style="padding:.6mm 1mm; border-bottom:.3mm solid var(--linha);">${campoFin("realizada")}</td>
+      <td style="padding:.6mm 1mm; border-bottom:.3mm solid var(--linha);">${campoFin("despesa")}</td>
+      <td style="padding:.6mm 1mm; border-bottom:.3mm solid var(--linha); background:#E2EDEB; text-align:center; font-size:2.9mm; font-weight:700; color:var(--verde);" class="fin-resultado">R$ 0,00</td>
     </tr>`).join("");
+  const quadroPrioridade = (cor, bg, titulo, nLinhas) => `<div style="flex:1; background:${bg}; border-radius:2.8mm; padding:2.4mm 3mm; display:flex; flex-direction:column;"><p class="corpo-medium" style="color:${cor}; margin-bottom:1.2mm; font-size:3.3mm; flex:none;">${titulo}</p><div style="display:flex; flex-direction:column; gap:1mm;">${[...Array(nLinhas)].map(() => campo("display:block; width:100%; height:5mm; background:transparent;")).join("")}</div></div>`;
   paginas.push(pag("par", `
   <div style="display:flex; flex-direction:column; height:100%;">
-    <div class="titulo-secao" style="color:var(--verde); margin-bottom:1.6mm; flex:none;">Planejamento<br>financeiro anual</div>
-    <p class="corpo" style="max-width:178mm; margin-bottom:1.4mm; flex:none;">Uma escola financeiramente saudável consegue investir, crescer e oferecer melhores condições de trabalho e atendimento. Planejar as finanças é uma responsabilidade estratégica da direção.</p>
-    <div class="legenda" style="color:var(--vinho); margin-bottom:1mm; flex:none;">Meus objetivos financeiros</div>
-    <div style="display:grid; grid-template-columns:1fr 1fr 1fr; gap:1.4mm 6mm; margin-bottom:1.6mm; flex:none;">
-      <div><span class="corpo-medium">Meta de faturamento mensal:</span> ${campo("width:26mm; height:auto;", "R$")}</div>
-      <div><span class="corpo-medium">Meta de faturamento anual:</span> ${campo("width:26mm; height:auto;", "R$")}</div>
-      <div><span class="corpo-medium">Limite de despesas mensais:</span> ${campo("width:26mm; height:auto;", "R$")}</div>
-      <div><span class="corpo-medium">Meta de reserva financeira:</span> ${campo("width:26mm; height:auto;", "R$")}</div>
-      <div><span class="corpo-medium">Meta de inadimplência:</span> ${campo("width:18mm; height:auto;", "%")}</div>
-      <div><span class="corpo-medium">Margem de resultado desejada:</span> ${campo("width:18mm; height:auto;", "%")}</div>
+    <div class="titulo-secao" style="color:var(--laranja); margin-bottom:1.6mm; flex:none;">Planejamento<br>financeiro anual</div>
+    <p class="corpo" style="max-width:178mm; margin-bottom:2mm; flex:none;">Uma escola financeiramente saudável consegue investir, crescer e oferecer melhores condições de trabalho e atendimento. Planejar as finanças é uma responsabilidade estratégica da direção.</p>
+    <div class="legenda" style="color:var(--laranja); margin-bottom:1.2mm; flex:none;">Meus objetivos financeiros</div>
+    <div style="display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:2mm; margin-bottom:2.4mm; flex:none;">
+      ${quadroIndicador("Meta de faturamento mensal", "var(--laranja)", "#FDEDDF", "R$")}
+      ${quadroIndicador("Meta de faturamento anual", "var(--verde)", "#E2EDEB", "R$")}
+      ${quadroIndicador("Limite de despesas mensais", "var(--vinho)", "#F4E6EE", "R$")}
+      ${quadroIndicador("Meta de reserva financeira", "var(--rosa)", "#F8E3EF", "R$")}
+      ${quadroIndicador("Meta de inadimplência", "var(--coral)", "#FDE3DE", "%")}
+      ${quadroIndicador("Margem de resultado desejada", "var(--verde)", "var(--bege)", "%")}
     </div>
-    <div class="legenda" style="color:var(--vinho); margin-bottom:.8mm; flex:none;">Acompanhamento financeiro anual</div>
+    <div class="legenda" style="color:var(--verde); margin-bottom:.8mm; flex:none;">Acompanhamento financeiro anual</div>
     <div style="flex:none;">
       <table style="width:100%; border-collapse:collapse;">
         <thead><tr style="background:var(--verde);">
-          <td class="legenda" style="color:#fff; padding:.8mm 1.6mm;">Mês</td>
-          <td class="legenda" style="color:#fff; padding:.8mm; text-align:center;">Receita prevista</td>
-          <td class="legenda" style="color:#fff; padding:.8mm; text-align:center;">Receita realizada</td>
-          <td class="legenda" style="color:#fff; padding:.8mm; text-align:center;">Despesas</td>
-          <td class="legenda" style="color:#fff; padding:.8mm; text-align:center;">Resultado</td>
+          <td class="legenda" style="color:#fff; padding:1mm 1.6mm;">Mês</td>
+          <td class="legenda" style="color:#fff; padding:1mm; text-align:center;">Receita prevista</td>
+          <td class="legenda" style="color:#fff; padding:1mm; text-align:center;">Receita realizada</td>
+          <td class="legenda" style="color:#fff; padding:1mm; text-align:center;">Despesas</td>
+          <td class="legenda" style="color:#fff; padding:1mm; text-align:center;">Resultado</td>
         </tr></thead>
         <tbody>${linhasFin}
-        <tr class="fin-total-row" style="background:var(--bege);">
-          <td class="corpo-medium" style="padding:.8mm 1.6mm; font-size:2.8mm;">TOTAL</td>
-          <td class="fin-total" data-fin="prevista" style="padding:.8mm; text-align:center; font-size:2.7mm; font-weight:700;">R$ 0,00</td>
-          <td class="fin-total" data-fin="realizada" style="padding:.8mm; text-align:center; font-size:2.7mm; font-weight:700;">R$ 0,00</td>
-          <td class="fin-total" data-fin="despesa" style="padding:.8mm; text-align:center; font-size:2.7mm; font-weight:700;">R$ 0,00</td>
-          <td class="fin-resultado-total" style="padding:.8mm; text-align:center; font-size:2.7mm; font-weight:700;">R$ 0,00</td>
+        <tr class="fin-total-row" style="background:var(--laranja);">
+          <td class="corpo-medium" style="color:#fff; padding:1mm 1.6mm; font-size:2.9mm; font-weight:800;">TOTAL</td>
+          <td class="fin-total" data-fin="prevista" style="color:#fff; padding:1mm; text-align:center; font-size:2.8mm; font-weight:700;">R$ 0,00</td>
+          <td class="fin-total" data-fin="realizada" style="color:#fff; padding:1mm; text-align:center; font-size:2.8mm; font-weight:700;">R$ 0,00</td>
+          <td class="fin-total" data-fin="despesa" style="color:#fff; padding:1mm; text-align:center; font-size:2.8mm; font-weight:700;">R$ 0,00</td>
+          <td class="fin-resultado-total" style="color:#fff; padding:1mm; text-align:center; font-size:2.8mm; font-weight:800;">R$ 0,00</td>
         </tr>
         </tbody>
       </table>
     </div>
-    <p class="corpo-medium" style="margin-top:2mm; margin-bottom:1mm; flex:none;">Minha principal prioridade financeira em 2027:</p>
-    ${campo("display:block; width:100%; flex:none;")}
+    <div style="display:flex; gap:6mm; margin-top:2.6mm; flex:none;">
+      ${quadroPrioridade("var(--coral)", "#FDE3DE", "Minha principal prioridade financeira em 2027:", 2)}
+      ${quadroPrioridade("var(--rosa)", "#F8E3EF", "O que preciso deixar de fazer para alcançá-la:", 2)}
+    </div>
   </div>
 `));
 })();
@@ -661,39 +668,39 @@ paginas.push(pag("impar", `
 // 20 — METAS DE MATRÍCULAS E REMATRÍCULAS
 (function () {
   const colEsq = ["JAN", "FEV", "MAR", "ABR", "MAI", "JUN"], colDir = ["JUL", "AGO", "SET", "OUT", "NOV", "DEZ"];
-  const linhasMat = colEsq.map((m, i) => `<tr>
+  const linhasMat = colEsq.map((m, i) => `<tr style="background:${i % 2 ? "#FBF6EF" : "transparent"};">
       <td class="corpo-medium" style="padding:1mm 1.6mm; border-bottom:.3mm solid var(--linha); font-size:3mm;">${m}</td>
-      <td style="padding:1mm; border-bottom:.3mm solid var(--linha);">${campo("display:block; width:100%; height:4.4mm;")}</td>
-      <td style="padding:1mm; border-bottom:.3mm solid var(--linha);">${campo("display:block; width:100%; height:4.4mm;")}</td>
+      <td style="padding:1mm; border-bottom:.3mm solid var(--linha);">${campo("display:block; width:100%; height:4.4mm; background:transparent;")}</td>
+      <td style="padding:1mm; border-bottom:.3mm solid var(--linha);">${campo("display:block; width:100%; height:4.4mm; background:transparent;")}</td>
       <td class="corpo-medium" style="padding:1mm 1.6mm; border-bottom:.3mm solid var(--linha); font-size:3mm;">${colDir[i]}</td>
-      <td style="padding:1mm; border-bottom:.3mm solid var(--linha);">${campo("display:block; width:100%; height:4.4mm;")}</td>
-      <td style="padding:1mm; border-bottom:.3mm solid var(--linha);">${campo("display:block; width:100%; height:4.4mm;")}</td>
+      <td style="padding:1mm; border-bottom:.3mm solid var(--linha);">${campo("display:block; width:100%; height:4.4mm; background:transparent;")}</td>
+      <td style="padding:1mm; border-bottom:.3mm solid var(--linha);">${campo("display:block; width:100%; height:4.4mm; background:transparent;")}</td>
     </tr>`).join("");
+  const quadroEstrategia = (cor, bg, titulo) => `<div style="flex:1; background:${bg}; border-radius:2.8mm; padding:2.6mm 3mm; display:flex; flex-direction:column;"><p class="corpo-medium" style="color:${cor}; margin-bottom:1.4mm; font-size:3.3mm; flex:none;">${titulo}</p><div style="flex:1; min-height:0; display:flex; flex-direction:column; justify-content:space-between;">${[0, 1, 2, 3].map(() => campo("display:block; width:100%; height:5mm; background:transparent;")).join("")}</div></div>`;
   paginas.push(pag("impar", `
-  ${ornamento("ramo_esquerdo.png", "top:-1mm; left:-1mm; width:20mm;")}
   <div style="display:flex; flex-direction:column; height:100%;">
-    <div class="titulo-secao" style="color:var(--rosa); margin-bottom:2mm; flex:none;">Metas de matrículas<br>e rematrículas</div>
+    <div class="titulo-secao" style="color:var(--laranja); margin-bottom:2mm; flex:none;">Metas de matrículas<br>e rematrículas</div>
     <p class="corpo" style="max-width:178mm; margin-bottom:2.4mm; flex:none;">O crescimento da escola precisa ser planejado. Captar novos alunos é importante, mas manter as famílias que já confiam no nosso trabalho também é fundamental.</p>
-    <div class="legenda" style="color:var(--vinho); margin-bottom:1.4mm; flex:none;">Meus indicadores</div>
-    <div style="display:grid; grid-template-columns:repeat(3,1fr); gap:2.5mm; margin-bottom:3mm; flex:none;">
-      ${quadroIndicador("Alunos no início do ano", "var(--rosa)")}
-      ${quadroIndicador("Capacidade total da escola", "var(--vinho)")}
-      ${quadroIndicador("Meta de alunos ao final do ano", "var(--laranja)")}
-      ${quadroIndicador("Meta de novas matrículas", "var(--verde)")}
-      ${quadroIndicador("Meta de rematrículas", "var(--rosa)")}
-      ${quadroIndicador("Meta de retenção (%)", "var(--vinho)")}
+    <div class="legenda" style="color:var(--verde); margin-bottom:1.4mm; flex:none;">Meus indicadores</div>
+    <div style="display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:2.5mm; margin-bottom:3mm; flex:none;">
+      ${quadroIndicador("Alunos no início do ano", "var(--rosa)", "#FDE3DE")}
+      ${quadroIndicador("Capacidade total da escola", "var(--verde)", "#E2EDEB")}
+      ${quadroIndicador("Meta de alunos ao final do ano", "var(--laranja)", "#FDEDDF")}
+      ${quadroIndicador("Meta de novas matrículas", "var(--vinho)", "#F8E3EF")}
+      ${quadroIndicador("Meta de rematrículas", "var(--coral)", "var(--bege)")}
+      ${quadroIndicador("Meta de retenção (%)", "var(--vinho)", "#F4E6EE")}
     </div>
     <div class="legenda" style="color:var(--vinho); margin-bottom:1mm; flex:none;">Metas mensais de captação</div>
     <table style="width:100%; border-collapse:collapse; margin-bottom:2.6mm; flex:none;">
-      <thead><tr style="background:var(--rosa);">
+      <thead><tr style="background:var(--laranja);">
         <td class="legenda" style="color:#fff; padding:1mm 1.6mm;">Mês</td><td class="legenda" style="color:#fff; padding:1mm; text-align:center;">Meta</td><td class="legenda" style="color:#fff; padding:1mm; text-align:center;">Realizado</td>
         <td class="legenda" style="color:#fff; padding:1mm 1.6mm;">Mês</td><td class="legenda" style="color:#fff; padding:1mm; text-align:center;">Meta</td><td class="legenda" style="color:#fff; padding:1mm; text-align:center;">Realizado</td>
       </tr></thead>
       <tbody>${linhasMat}</tbody>
     </table>
-    <div style="display:flex; gap:8mm; flex:1; min-height:0;">
-      <div style="flex:1; display:flex; flex-direction:column;"><p class="corpo-medium" style="margin-bottom:1mm;">Minhas principais estratégias de captação</p>${campoArea("flex:1; width:100%;")}</div>
-      <div style="flex:1; display:flex; flex-direction:column;"><p class="corpo-medium" style="margin-bottom:1mm;">Minhas principais estratégias de retenção</p>${campoArea("flex:1; width:100%;")}</div>
+    <div style="display:flex; gap:6mm; flex:1; min-height:0;">
+      ${quadroEstrategia("var(--verde)", "#E2EDEB", "Minhas principais estratégias de captação")}
+      ${quadroEstrategia("var(--rosa)", "#F8E3EF", "Minhas principais estratégias de retenção")}
     </div>
     <p class="epigrafe" style="margin-top:2mm; flex:none;">Uma escola que deseja crescer precisa trabalhar suas matrículas durante todo o ano.</p>
   </div>
@@ -783,7 +790,6 @@ paginas.push(pag("par", `
 
 // 25 — CALENDÁRIO ESCOLAR (cole o seu)
 paginas.push(pag("impar", `
-  ${ornamento("canto_superior_direito.png", "top:-2mm; right:-2mm; width:30mm;")}
   <div style="display:flex; flex-direction:column; height:100%;">
     <div class="titulo-secao" style="color:var(--laranja); margin-bottom:2.5mm; flex:none;">Calendário escolar</div>
     <p class="corpo" style="max-width:170mm; margin-bottom:3mm; flex:none;">Cada escola tem o seu próprio calendário letivo. Cole aqui o calendário oficial da sua instituição ou registre abaixo as datas que não podem passar despercebidas.</p>
@@ -801,8 +807,6 @@ paginas.push(pag("impar", `
 paginas.push(pag("par", `
   ${ornamento("canto_superior_esquerdo.png", "top:-8mm; left:-8mm; width:96mm; z-index:1;")}
   ${ornamento("canto_inferior_direito.png", "bottom:-9mm; right:-9mm; width:104mm; z-index:1;")}
-  ${ornamento("ramo_direito.png", "top:16mm; right:20mm; width:24mm; z-index:1; opacity:.9;")}
-  ${ornamento("paisley_pequeno_2.png", "bottom:20mm; left:16mm; width:17mm; z-index:1; opacity:.85;")}
   <div style="position:relative; z-index:2; display:flex; flex-direction:column; align-items:center; justify-content:center; height:100%; text-align:center;">
     <div style="font-family:'Montserrat',sans-serif; font-weight:800; font-size:29mm; line-height:.85; letter-spacing:-1.5mm; text-transform:lowercase; color:var(--verde);">janeiro.</div>
     <div style="font-family:'Montserrat',sans-serif; font-weight:800; font-size:5.6mm; letter-spacing:.2mm; text-transform:uppercase; color:var(--laranja); margin:5mm 0 4mm;">Tempo de preparar.</div>
@@ -812,25 +816,23 @@ paginas.push(pag("par", `
 
 // 12b/12c — NA SALA DA DIRETORA (conversa de janeiro) + FERRAMENTA ESTRATÉGICA
 paginas.push(pag("impar", `
-  ${ornamento("ramo_direito.png", "top:-2mm; right:-2mm; width:30mm;")}
-  ${ornamento("paisley_pequeno_1.png", "bottom:-1mm; left:-1mm; width:19mm;")}
   <div style="display:flex; flex-direction:column; height:100%;">
     <div class="eyebrow" style="color:var(--laranja); flex:none;">Na Sala da Diretora · Janeiro</div>
-    <div style="font-family:'Montserrat',sans-serif; font-weight:800; font-size:9mm; letter-spacing:-.3mm; line-height:1; margin-bottom:4.5mm; flex:none;"><span style="color:var(--tinta);">Antes de</span> <span style="color:var(--verde);">começar</span></div>
+    <div style="font-family:'Montserrat',sans-serif; font-weight:800; font-size:9mm; letter-spacing:-.3mm; line-height:1; margin-bottom:4.5mm; flex:none;"><span style="color:var(--tinta);">Antes de</span> <span style="color:var(--rosa);">começar</span></div>
     <div style="display:flex; gap:6mm; flex:none; margin-bottom:3.5mm;">
       <div style="flex:1.35;">
         <p class="corpo" style="font-size:4mm; margin-bottom:3mm;">Diretora, um bom ano letivo começa antes da chegada dos alunos.</p>
         <p class="corpo" style="font-size:4mm; margin-bottom:3mm;">Janeiro é o momento de preparar a escola, organizar processos, alinhar a equipe e revisar tudo aquilo que precisa funcionar quando as aulas começarem.</p>
-        <p class="corpo-medium" style="font-size:4mm; color:var(--vinho);">Não espere os problemas aparecerem para decidir como resolvê-los. Antecipe situações, distribua responsabilidades e estabeleça prioridades.</p>
+        <p class="corpo-medium" style="font-size:4mm; color:var(--coral);">Não espere os problemas aparecerem para decidir como resolvê-los. Antecipe situações, distribua responsabilidades e estabeleça prioridades.</p>
       </div>
-      <div style="flex:1; background:#E2EDEB; border-radius:3mm; padding:4mm 3.6mm; display:flex; align-items:center;">
-        <p class="corpo-medium" style="color:var(--verde); font-size:4.3mm; text-align:center;">Uma escola organizada não é aquela que nunca enfrenta imprevistos, mas aquela que possui estrutura para lidar com eles.</p>
+      <div style="flex:1; background:#FDE3DE; border-radius:3mm; padding:4mm 3.6mm; display:flex; align-items:center;">
+        <p class="corpo-medium" style="color:var(--laranja); font-size:4.3mm; text-align:center;">Uma escola organizada não é aquela que nunca enfrenta imprevistos, mas aquela que possui estrutura para lidar com eles.</p>
       </div>
     </div>
     <p class="corpo-medium" style="font-size:4.1mm; color:var(--rosa); margin-bottom:3.5mm; flex:none;">Neste mês, concentre sua energia em construir uma base sólida para o ano que está começando.</p>
     <div style="display:flex; gap:7mm; flex:1; min-height:0; margin-bottom:3mm;">
-      <div style="flex:1; display:flex; flex-direction:column;"><p class="corpo-medium" style="font-size:3.8mm; margin-bottom:1.2mm;">O que preciso antecipar neste mês?</p>${campo("display:block; width:100%; margin-bottom:1.4mm;")}${campo("display:block; width:100%;")}</div>
-      <div style="flex:1; display:flex; flex-direction:column;"><p class="corpo-medium" style="font-size:3.8mm; margin-bottom:1.2mm;">O que não precisa depender exclusivamente de mim?</p>${campo("display:block; width:100%; margin-bottom:1.4mm;")}${campo("display:block; width:100%;")}</div>
+      <div style="flex:1; display:flex; flex-direction:column;"><p class="corpo-medium" style="font-size:3.8mm; min-height:11.5mm; margin-bottom:1.2mm;">O que preciso antecipar neste mês?</p>${campo("display:block; width:100%; margin-bottom:1.4mm;")}${campo("display:block; width:100%;")}</div>
+      <div style="flex:1; display:flex; flex-direction:column;"><p class="corpo-medium" style="font-size:3.8mm; min-height:11.5mm; margin-bottom:1.2mm;">O que não precisa depender exclusivamente de mim?</p>${campo("display:block; width:100%; margin-bottom:1.4mm;")}${campo("display:block; width:100%;")}</div>
     </div>
     <p style="background:#FDEDDF; color:var(--laranja); border-radius:3mm; padding:4.5mm 5mm; font-family:'Montserrat',sans-serif; font-weight:800; font-size:5.4mm; text-align:center; flex:none;">E lembre-se: você não precisa fazer tudo sozinha.</p>
   </div>
@@ -862,7 +864,6 @@ paginas.push(pag("par", `
 
 // 13 — CALENDÁRIO MENSAL
 paginas.push(pag("impar", `
-  ${ornamento("ramo_horizontal_1.png", "top:1mm; right:-2mm; width:30mm;")}
   <div style="display:flex; flex-direction:column; height:100%;">
     <div class="h1" style="color:var(--laranja); text-transform:uppercase; margin-bottom:3mm; flex:none;">Calendário de janeiro</div>
     <div style="flex:1; min-height:0;">${calendarioMes(ANO, 0)}</div>
@@ -883,11 +884,11 @@ paginas.push(pag("impar", `
     <p class="corpo" style="margin-bottom:2.2mm; font-size:3.3mm; flex:none;">Acompanhamento financeiro e de matrículas de janeiro.</p>
     <div style="display:flex; gap:5mm; flex:none; margin-bottom:2.4mm;">
       ${indicadorCalc("Resultado do mês", "jf-resultado", "var(--verde)")}
-      ${indicadorCalc("Saldo final", "jf-saldo-final", "var(--vinho)")}
+      ${indicadorCalc("Saldo final", "jf-saldo-final", "var(--laranja)")}
     </div>
     <div style="display:flex; gap:6mm; flex:none; margin-bottom:2.6mm;">
-      <div style="flex:1; background:#E2EDEB; border-radius:3mm; padding:2.4mm 3.5mm;">
-        <div class="legenda" style="color:var(--verde); margin-bottom:1.5mm;">Acompanhamento financeiro</div>
+      <div style="flex:1; background:var(--bege); border-radius:3mm; padding:2.4mm 3.5mm;">
+        <div class="legenda" style="color:var(--coral); margin-bottom:1.5mm;">Acompanhamento financeiro</div>
         ${linhaFin("Saldo inicial", "jf-saldo-inicial")}
         ${linhaFin("Receita prevista", "jf-receita-prevista")}
         ${linhaFin("Receita realizada", "jf-receita-realizada")}
@@ -910,7 +911,7 @@ paginas.push(pag("impar", `
     ${reguaEvolucao("Ocupação das vagas", "var(--verde)", "regua-ocupacao-jan")}
     ${reguaEvolucao("Alcance da meta de faturamento", "var(--laranja)", "regua-faturamento-jan")}
     <div style="display:flex; gap:6mm; flex:1; min-height:0; margin-top:1.5mm;">
-      ${quadroReflexao("Minha principal ação financeira neste mês:", "var(--verde)", "#E2EDEB")}
+      ${quadroReflexao("Minha principal ação financeira neste mês:", "var(--laranja)", "#FDE3DE")}
       ${quadroReflexao("O que preciso acompanhar com mais atenção?", "var(--rosa)", "#F8E3EF")}
     </div>
   </div>
@@ -977,7 +978,6 @@ paginas.push(semanalAltA(new Date(2027, 0, 25), "O que você fez nesta semana po
 
 // 25 — PREPARAÇÃO DE FEVEREIRO
 paginas.push(pag("par", `
-  ${ornamento("ramo_horizontal_2.png", "bottom:-2mm; right:-2mm; width:38mm;")}
   <div style="display:flex; flex-direction:column; height:100%;">
     <div class="eyebrow" style="font-size:3.6mm; flex:none;">O próximo mês começa agora</div>
     <div class="titulo-secao" style="color:var(--laranja); font-size:9mm; margin-bottom:5mm; flex:none;">Preparação de fevereiro</div>

@@ -10,11 +10,11 @@ Chromium/Playwright.
 html-projeto/
   src/build.js          gera planner.html e index.html a partir dos templates + calendário 2027
   src/export-pdf.js     abre planner.html no Chromium (Playwright) e exporta o PDF
-  styles/tokens.css     paleta, tipografia (Montserrat), fontes (@font-face local)
+  styles/tokens.css     paleta, tipografia (Montserrat — única família usada em todo o projeto)
   styles/print.css      @page, margens espelhadas, sangria, regras de impressão
   styles/app.css        casco do site navegável (sidebar, barra de ferramentas) — nunca imprime
   styles/app.js         navegação, zoom, campos digitáveis com autosalvamento, exportar/importar, imprimir
-  fonts/                 Montserrat, Cormorant Garamond (woff2, licença OFL)
+  fonts/                 Montserrat (woff2, licença OFL)
   assets/capa-aprovada.png         a imagem de capa exatamente como aprovada
   assets/ornamentos/     pack oficial de 11 ornamentos paisley, PNG com canal alfa (ver abaixo)
   planner.html           gerado — só as páginas, para impressão/Playwright (não editar à mão)
@@ -372,12 +372,78 @@ quadros ganharam altura explícita menor para caber com folga.
 - **Marcas de corte**: o artboard já inclui a sangria de 3mm, mas não desenha
   marcas de corte/registro — normalmente a própria gráfica aplica isso na
   imposição. Posso adicionar marcas simples se for pedido.
-- Textos marcados "RASCUNHO" no HTML ainda não são os textos definitivos
-  (carta de boas-vindas e "Antes de planejar, olhe para você").
-- Faltam 2 páginas da Parte 1 sem texto definitivo ainda: "Quem sou e quem
-  desejo ser" e "Minha palavra para 2027".
+
+## Refinamento da identidade visual (13 pontos, antes de avançar para fevereiro)
+
+Rodada de ajustes só de identidade visual — conteúdo, estrutura, funcionalidades
+e quantidade de páginas (42 páginas físicas / 38 itens) preservados integralmente.
+
+- **Tipografia corrigida em todo o projeto**: a classe `.epigrafe` (usada em
+  toda frase de reflexão de fechamento, em todas as páginas) ainda carregava
+  `font-family:'Cormorant Garamond',serif` desde as primeiras rodadas — uma
+  violação silenciosa da regra de usar exclusivamente Montserrat. Corrigida
+  num único ponto (a própria classe, em `tokens.css`), o que já resolve o
+  problema em toda página que a usa. A fonte Cormorant Garamond foi removida
+  do projeto (`@font-face`, pasta `fonts/`, referências no README).
+- **Ornamentos "florzinha" e paisley soltos removidos de todas as páginas
+  internas** (`ramo_esquerdo/direito`, `ramo_horizontal_1/2`,
+  `paisley_pequeno_1/2`) — mantidos apenas: os 4 grandes giros de canto
+  (`canto_*`) na Capa de Janeiro, e os ornamentos de canto da página "Meus
+  sonhos e inspirações" (página especial/criativa, por pedido original).
+  Páginas internas agora ganham personalidade por cor, tipografia e quadros,
+  sem depender de ornamento solto.
+- **Capa de janeiro**: preservada a composição aprovada (fundo bege, nome do
+  mês centralizado, os dois grandes arranjos de paisley nos cantos, tema e
+  frase centralizados); removidos apenas o ramo pequeno do canto superior
+  direito e o paisley solto do canto inferior esquerdo.
+- **Rebalanceamento de cor em todo o planner**: título e subtítulos deixaram
+  de seguir sempre o par verde/vinho — agora alternam entre laranja, coral,
+  rosa, verde-petróleo e vinho (este último usado com parcimônia), e os
+  fundos suaves de quadro passaram a variar mais entre páginas (foi
+  introduzido um tom suave de coral, `#FDE3DE`/`#FDE3DE`, ao lado dos tons já
+  existentes de vinho, laranja, verde e rosa).
+- **"Antes de começar" (janeiro)**: quadro de destaque mudou de verde para
+  coral/laranja; as duas perguntas de reflexão do rodapé agora têm altura de
+  rótulo igualada (`min-height`) para que as linhas de resposta comecem
+  exatamente na mesma altura nas duas colunas.
+- **"Meus números, minhas decisões" (janeiro)**: Saldo final mudou de vinho
+  para laranja; "Acompanhamento financeiro" mudou de verde para bege; os dois
+  quadros de reflexão do rodapé mudaram para a combinação coral/rosa. Resultado
+  do mês, régua de ocupação (verde) e régua de faturamento (laranja) preservados.
+- **"Planejamento financeiro anual"**: os 6 objetivos financeiros viraram
+  quadros indicadores coloridos (laranja, verde, vinho, rosa, coral, bege);
+  tabela anual com cabeçalho e linha de total em laranja, linhas zebradas,
+  coluna "Resultado" destacada em verde-claro, linhas mais altas para
+  facilitar o preenchimento à mão; a prioridade financeira do ano ganhou um
+  quadro próprio com 2 linhas, ao lado de um novo quadro de reflexão
+  complementar.
+- **"Metas de matrículas e rematrículas"**: os 6 indicadores agora têm fundos
+  variados (coral, verde, laranja, vinho, coral/bege, vinho), cabeçalho da
+  tabela em laranja com linhas zebradas, e as duas estratégias (captação/
+  retenção) viraram quadros coloridos com 4 linhas de escrita cada.
+- **"Minha visão de futuro para 2027"**: as 5 perguntas viraram quadros
+  coloridos individuais (laranja/verde/rosa/vinho/coral+bege) em vez de uma
+  lista simples; "Minha visão de sucesso" mudou de vinho para um tom suave de
+  coral, reduzindo a predominância de vinho/roxo na página.
+- **"Meu compromisso comigo mesma"**: "Uma promessa que faço a mim mesma"
+  virou um quadro próprio com fundo bege e 3 linhas de escrita; o bloco final
+  (frase de fechamento, texto de transição, Data/Assinatura) passou a se
+  distribuir com espaçamento uniforme dentro da área restante da página, com
+  uma linha divisória antes de Data/Assinatura — corrigindo o problema de a
+  frase final ficar colada nas linhas da promessa.
+- **"Minha palavra para 2027"**: ornamentos removidos; o campo central "Minha
+  palavra é" agora é o elemento protagonista da página, dentro de um quadro
+  bege com tipografia grande; as 3 perguntas de reflexão ganharam títulos em
+  cores diferentes (verde, vinho, coral).
+- **"Quem sou e quem desejo ser"**: reformulação completa — dois quadros de
+  altura igual (bege / verde-claro), numeração colorida nas três qualidades,
+  mais linhas nas demais respostas, títulos coloridos variados na coluna da
+  direita, e a frase final ganhou um quadro de destaque em rosa-claro.
+- Demais páginas (Parte 1, Parte 2 e as páginas semanais/fechamento de
+  janeiro) foram revisadas e já usam boa variedade de cor e preenchimento de
+  espaço — nenhum ajuste adicional foi necessário nelas.
 
 ## Fontes
 
-Montserrat e Cormorant Garamond — Google Fonts, licença SIL Open Font License
+Montserrat — Google Fonts, licença SIL Open Font License
 (uso comercial liberado, incorporação em PDF permitida).
