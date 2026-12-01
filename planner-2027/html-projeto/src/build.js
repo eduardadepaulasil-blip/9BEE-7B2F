@@ -2210,11 +2210,15 @@ const siteHtml = `<!doctype html>
     </div>
     <div id="indice"></div>
     <div id="sidebar-foot">
-      <button id="btn-export" type="button">Exportar preenchimento (.json)</button>
-      <label id="btn-import">Importar preenchimento (.json)<input type="file" id="input-import" accept="application/json"></label>
-      <button id="btn-print" type="button">Exportar / imprimir PDF</button>
+      <div id="tools-menu">
+        <button id="btn-export" type="button">Exportar preenchimento (.json)</button>
+        <label id="btn-import">Importar preenchimento (.json)<input type="file" id="input-import" accept="application/json"></label>
+        <button id="btn-print" type="button">Exportar / imprimir PDF</button>
+      </div>
+      <button id="btn-tools" type="button">⚙ Ferramentas</button>
     </div>
   </nav>
+  <div id="scrim"></div>
   <div id="toolbar">
     <button id="btn-prev" type="button" title="Página anterior">‹</button>
     <span id="toolbar-label"></span>

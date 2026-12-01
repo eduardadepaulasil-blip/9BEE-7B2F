@@ -622,6 +622,59 @@ Verificado via Playwright: índice/sidebar alinhado (175/175), a
 contracapa é a última página, e as duas páginas finais se pareiam
 corretamente como uma dupla no modo de visualização em spread.
 
+## Reformulação da interface de navegação do site (`styles/app.css` + `styles/app.js`)
+
+A pedido da Eduarda, o "casco" do site navegável (sidebar, barra de ferramentas,
+palco) foi redesenhado do zero. **Nenhum conteúdo ou diagramação de página foi
+alterado** — isso é só a interface em volta das páginas, que nunca aparece
+nem no PDF de impressão nem no modo de impressão do navegador.
+
+- **Paleta e tipografia**: fundo da sidebar trocado de escuro (#211C18) para
+  bege claro (`#F5EBDD`, igual ao `--bege` do planner); toda a interface usa
+  Montserrat (herdado de `#app`); detalhes em coral, rosa, laranja e
+  verde-petróleo (as mesmas variáveis `--coral`/`--rosa`/`--laranja`/`--verde`
+  do planner, não cores novas).
+- **Sidebar mais estreita**: de 260px para 208px no desktop (300px numa
+  gaveta sobreposta em telas menores, para caber os nomes dos meses
+  confortavelmente).
+- **12 meses em seções expansíveis**: a lista de ~175 páginas agora é um
+  acordeão — Parte 1, Parte 2 e cada um dos 12 meses são uma seção que
+  abre/fecha (só uma aberta por vez), em vez de uma lista corrida. Cada mês
+  ganha uma cor de destaque (um ponto colorido + título), ciclando entre as
+  4 cores da paleta. A seção que contém a página atual se abre sozinha ao
+  navegar (por clique, pela seta ou pelo teclado) — e fecha a anterior.
+- **Página atual destacada com fundo colorido suave**: usa o tom suave da
+  cor do mês (ex.: verde-petróleo → `#E2EDEB`), os mesmos tons já usados
+  dentro das próprias páginas do planner — não mais uma barra escura.
+- **Pequeno menu de ferramentas**: os três botões grandes e empilhados
+  (exportar, importar, imprimir) viraram um único botão "⚙ Ferramentas"
+  que abre um popover compacto com as mesmas três ações, menores e
+  discretas. Fecha sozinho ao clicar fora, pressionar Esc, ou logo após
+  qualquer uma das três ações.
+- **Sidebar continua totalmente recolhível** (botão de recolher no topo,
+  botão flutuante "☰" para reabrir) — comportamento preservado, só
+  repintado com a paleta nova.
+- **Área de visualização priorizada e responsivo**: em telas estreitas
+  (tablets e celulares, abaixo de 860px), a sidebar deixa de "empurrar" o
+  palco e passa a ser uma gaveta sobreposta (com um véu escuro atrás,
+  fechando ao tocar nele), para que a área de leitura nunca perca espaço
+  por causa do menu. A sidebar já começa recolhida nesses tamanhos de
+  tela. Em celulares bem estreitos (abaixo de 520px), a barra de
+  ferramentas também aceita rolagem horizontal, para que nenhum controle
+  de zoom fique inacessível.
+- **Modo "Dupla" revisado**: a função que decide quais páginas mostrar
+  lado a lado agora também é usada pela suíte de testes para garantir,
+  em todas as 175 posições do índice, que nunca aparecem mais de duas
+  páginas físicas por vez — sempre uma abertura real e adjacente do
+  planner (a mesma correção já aplicada e descrita na seção acima).
+
+Verificado via Playwright: todas as 175 posições do índice testadas em
+modo Dupla (zero problemas), chrome da interface 100% oculto em modo de
+impressão, cálculos automáticos de janeiro e do painel genérico intactos,
+comportamento responsivo conferido em desktop (1440px), tablet (820px) e
+celular (390px) — incluindo a gaveta da sidebar, o véu de fundo e a
+rolagem da barra de ferramentas.
+
 ## Fontes
 
 Montserrat — Google Fonts, licença SIL Open Font License

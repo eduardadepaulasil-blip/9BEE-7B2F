@@ -11,31 +11,92 @@
   var zoom = 0.42;
   var fit = true; // true = recalcula o zoom a cada render/resize para caber na tela
 
-  // ---------- barra lateral ----------
+  // ---------- barra lateral: meses (e Parte 1/Parte 2) como seções expansíveis ----------
+  var MESES = ["Janeiro", "Fevereiro", "Março", "Abril", "Maio", "Junho", "Julho", "Agosto", "Setembro", "Outubro", "Novembro", "Dezembro"];
+  var ACCENTS = [
+    { cor: "var(--verde)", soft: "#E2EDEB" },
+    { cor: "var(--rosa)", soft: "#F8E3EF" },
+    { cor: "var(--coral)", soft: "#FDE3DE" },
+    { cor: "var(--laranja)", soft: "#FDEDDF" }
+  ];
   var indiceEl = document.getElementById("indice");
-  var itemEls = [];
+  var itemEls = []; // 1 elemento (botão ou span) por índice de indiceData, para destaque/scroll
+  var groupEls = []; // { el, items: [indices] } — para auto-expandir o grupo da página atual
   (function buildIndice() {
-    var lastParte = undefined;
+    // 1) particiona indiceData em grupos: a capa sozinha, cada "Parte N" (fora dos meses),
+    // e cada mês (um grupo novo sempre que o título bate exatamente com um nome de mês).
+    var groups = [];
+    var cur = null;
     indiceData.forEach(function (entry, i) {
-      if (entry.parte !== lastParte) {
-        var h = document.createElement("div");
-        h.className = "indice-parte";
-        h.textContent = entry.parte || "Abertura";
-        indiceEl.appendChild(h);
-        lastParte = entry.parte;
+      if (entry.parte === null) { groups.push({ kind: "cover", items: [i] }); cur = null; return; }
+      if (MESES.indexOf(entry.titulo) !== -1) { cur = { kind: "mes", label: entry.titulo, items: [i] }; groups.push(cur); return; }
+      if (cur && cur.kind === "mes") { cur.items.push(i); return; }
+      if (!cur || cur.kind !== "parte" || cur.label !== entry.parte) { cur = { kind: "parte", label: entry.parte, items: [] }; groups.push(cur); }
+      cur.items.push(i);
+    });
+    // 2) renderiza cada grupo
+    var accentIdx = 0;
+    groups.forEach(function (g) {
+      if (g.kind === "cover") {
+        var i = g.items[0];
+        var b = document.createElement("button");
+        b.type = "button"; b.className = "indice-single"; b.textContent = indiceData[i].titulo; b.title = indiceData[i].titulo;
+        b.addEventListener("click", function () { go(i); });
+        indiceEl.appendChild(b);
+        itemEls[i] = b;
+        return;
       }
-      var b = document.createElement("button");
-      b.type = "button";
-      b.className = "indice-item";
-      b.textContent = entry.titulo;
-      b.addEventListener("click", function () { go(i); });
-      indiceEl.appendChild(b);
-      itemEls.push(b);
+      var accent = ACCENTS[accentIdx % ACCENTS.length]; accentIdx++;
+      var wrap = document.createElement("div");
+      wrap.className = "indice-group";
+      wrap.style.setProperty("--grp-accent", accent.cor);
+      var head = document.createElement("button");
+      head.type = "button"; head.className = "indice-group-head";
+      head.innerHTML = '<span class="dot"></span><span class="label"></span><span class="chevron">›</span>';
+      head.querySelector(".label").textContent = g.label;
+      head.title = g.label;
+      var itemsBox = document.createElement("div");
+      itemsBox.className = "indice-group-items";
+      g.items.forEach(function (i) {
+        var b = document.createElement("button");
+        b.type = "button"; b.className = "indice-item"; b.textContent = indiceData[i].titulo; b.title = indiceData[i].titulo;
+        b.style.setProperty("--accent-soft", accent.soft);
+        b.addEventListener("click", function () { go(i); });
+        itemsBox.appendChild(b);
+        itemEls[i] = b;
+      });
+      head.addEventListener("click", function () { toggleGroup(wrap); });
+      wrap.appendChild(head); wrap.appendChild(itemsBox);
+      indiceEl.appendChild(wrap);
+      groupEls.push({ el: wrap, items: g.items });
     });
   })();
 
-  document.getElementById("btn-collapse").addEventListener("click", function () { appEl.classList.add("collapsed"); setTimeout(computeFitIfNeeded, 200); });
-  document.getElementById("btn-expand").addEventListener("click", function () { appEl.classList.remove("collapsed"); setTimeout(computeFitIfNeeded, 200); });
+  function toggleGroup(wrap, forceOpen) {
+    var willOpen = forceOpen === true || (forceOpen !== false && !wrap.classList.contains("is-open"));
+    groupEls.forEach(function (g) { g.el.classList.toggle("is-open", g.el === wrap && willOpen); });
+  }
+  function expandGroupFor(i) {
+    var g = groupEls.filter(function (g) { return g.items.indexOf(i) !== -1; })[0];
+    if (g) toggleGroup(g.el, true);
+  }
+
+  // ---------- recolher/expandir sidebar (menu lateral) ----------
+  function collapseSidebar() { appEl.classList.add("collapsed"); closeTools(); setTimeout(computeFitIfNeeded, 200); }
+  function expandSidebar() { appEl.classList.remove("collapsed"); setTimeout(computeFitIfNeeded, 200); }
+  document.getElementById("btn-collapse").addEventListener("click", collapseSidebar);
+  document.getElementById("btn-expand").addEventListener("click", expandSidebar);
+  document.getElementById("scrim").addEventListener("click", collapseSidebar);
+  if (window.innerWidth < 860) appEl.classList.add("collapsed"); // em telas pequenas, prioriza a área de visualização
+
+  // ---------- pequeno menu de ferramentas (exportar / importar / imprimir) ----------
+  var toolsBtn = document.getElementById("btn-tools");
+  var toolsMenu = document.getElementById("tools-menu");
+  function closeTools() { toolsMenu.classList.remove("is-open"); toolsBtn.classList.remove("is-active"); }
+  function toggleTools() { var open = toolsMenu.classList.toggle("is-open"); toolsBtn.classList.toggle("is-active", open); }
+  toolsBtn.addEventListener("click", function (e) { e.stopPropagation(); toggleTools(); });
+  document.addEventListener("click", function (e) { if (!toolsMenu.contains(e.target) && e.target !== toolsBtn) closeTools(); });
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape") closeTools(); });
 
   // ---------- navegação ----------
   function isPar(node) { return node.classList && node.classList.contains("par"); }
@@ -89,7 +150,8 @@
     var toShow = paginasVisiveis();
     toShow.forEach(function (i) { if (nodes[i]) nodes[i].style.display = ""; });
 
-    itemEls.forEach(function (el, i) { el.classList.toggle("is-current", i === current); });
+    itemEls.forEach(function (el, i) { if (el) el.classList.toggle("is-current", i === current); });
+    expandGroupFor(current);
     var entry = indiceData[current];
     document.getElementById("toolbar-label").textContent = (current + 1) + " / " + indiceData.length + " — " + entry.titulo;
     document.getElementById("btn-single").classList.toggle("is-active", mode === "single");
@@ -159,6 +221,7 @@
     a.href = url; a.download = "planner-2027-preenchimento.json";
     document.body.appendChild(a); a.click(); document.body.removeChild(a);
     URL.revokeObjectURL(url);
+    closeTools();
   });
   document.getElementById("input-import").addEventListener("change", function (e) {
     var file = e.target.files && e.target.files[0];
@@ -170,6 +233,7 @@
         Object.keys(data).forEach(function (k) { localStorage.setItem(PREFIX + k, data[k]); });
         restoreFields();
         window.alert("Preenchimento importado.");
+        closeTools();
       } catch (err) {
         window.alert("Não consegui ler esse arquivo. Confirme que é um .json exportado daqui.");
       }
@@ -180,6 +244,7 @@
 
   // ---------- exportar / imprimir PDF ----------
   document.getElementById("btn-print").addEventListener("click", function () {
+    closeTools();
     if (typeof window.print === "function") window.print();
   });
 
