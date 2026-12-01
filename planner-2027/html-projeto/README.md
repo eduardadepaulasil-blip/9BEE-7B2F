@@ -571,6 +571,25 @@ genéricos (fevereiro a dezembro) calculam de forma independente entre
 si e em relação ao painel de janeiro, a navegação da barra lateral bate
 exatamente com o número de páginas (174/174), e não há erros de console.
 
+## Correção: modo "Dupla" exibindo 3 páginas espremidas em vez de 2
+
+Reportado pela Eduarda: no site navegável, em modo "Dupla" (duas páginas lado
+a lado), a página "Meus números, minhas decisões — [mês]" aparecia cortada,
+espremida contra a semana seguinte. Causa raiz, em `app.js`: a lógica que
+decide o que mostrar junto numa página par (`isPar(n) && nodes[current + 1]`)
+não verificava se o próximo item já era, ele mesmo, uma dupla página pronta
+(uma semana cheia, nó `.dupla`, que internamente já é 2 páginas lado a lado).
+Isso acontecia logo após o painel financeiro de todo mês de fevereiro a
+dezembro (janeiro não tinha o problema, porque sua primeira semana é parcial
+e cabe numa página só) — o painel (1 página) era somado a uma dupla que já
+vale 2, resultando em 3 páginas espremidas no espaço de 2. Corrigido
+acrescentando `!isDupla(...)` nas duas direções de pareamento (próxima e
+anterior), para que um nó `.dupla` nunca seja somado a outra página — ele já
+é, sozinho, uma dupla. Verificado via Playwright: a página do painel agora
+aparece sozinha (do tamanho correto) quando o próximo item é uma semana
+cheia, e os pareamentos normais (ex.: ferramenta estratégica + calendário)
+continuam funcionando como antes.
+
 ## Fontes
 
 Montserrat — Google Fonts, licença SIL Open Font License

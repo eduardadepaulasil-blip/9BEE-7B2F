@@ -46,8 +46,11 @@
     var toShow = [current];
     if (mode === "spread" && !isDupla(nodes[current])) {
       var n = nodes[current];
-      if (isPar(n) && nodes[current + 1]) toShow = [current, current + 1];
-      else if (isImpar(n) && nodes[current - 1] !== undefined && nodes[current - 1]) toShow = [current - 1, current];
+      // só junta duas páginas únicas num par — um nó ".dupla" já é, sozinho,
+      // uma dupla página pronta (ex.: a primeira semana cheia de um mês logo
+      // após o painel financeiro), então nunca deve ser somado a outra página.
+      if (isPar(n) && nodes[current + 1] && !isDupla(nodes[current + 1])) toShow = [current, current + 1];
+      else if (isImpar(n) && nodes[current - 1] !== undefined && nodes[current - 1] && !isDupla(nodes[current - 1])) toShow = [current - 1, current];
     }
     return toShow;
   }
