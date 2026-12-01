@@ -524,6 +524,53 @@ de fevereiro a julho calculam de forma independente entre si (nenhuma
 contaminação cruzada entre meses), a navegação da barra lateral bate
 exatamente com o número de páginas (112/112), e não há erros de console.
 
+## Agosto a dezembro — o planner de 2027 está completo
+
+Os cinco últimos meses foram construídos com o mesmo molde, cada um com o
+tema do momento real do calendário escolar de uma escola de educação
+infantil:
+
+- **Agosto — retomada pós-recesso e Dia dos Pais**: 5 semanas cheias
+  (02–08, 09–15, 16–22, 23–29, 30/08–05/09, esta última cruzando para
+  setembro). O Dia dos Pais (08/08) cai na primeira semana.
+- **Setembro — identidade, primavera e Semana da Pátria**: 4 semanas
+  cheias (06–12, 13–19, 20–26, 27/09–03/10). A Independência (07/09) cai
+  na primeira semana.
+- **Outubro — Dia das Crianças e Dia do Professor**: 4 semanas cheias
+  (04–10, 11–17, 18–24, 25–31) — nenhuma cruza para novembro, encaixe
+  perfeito no calendário de 2027. Nossa Senhora Aparecida/Dia das
+  Crianças (12/10) e Dia do Professor (15/10) caem na segunda semana.
+- **Novembro — Consciência Negra e planejamento do encerramento**: 5
+  semanas cheias (01–07, 08–14, 15–21, 22–28, 29/11–05/12, esta última
+  cruzando para dezembro). Finados (02/11), Proclamação da República
+  (15/11) e Consciência Negra (20/11) aparecem destacados.
+- **Dezembro — festa de encerramento, Natal e fechamento do ano**: 3
+  semanas cheias (06–12, 13–19, 20–26) + **1 semana parcial final** de
+  27 a 31/12 (5 dias) — dezembro de 2027 termina numa sexta-feira, então
+  não há mais 7 dias inteiros antes da virada do ano. Essa última semana
+  foi construída com uma nova função genérica, `semanaParcialDupla()`
+  (análoga ao `semanalAltA()`, mas aceita um array de datas de qualquer
+  tamanho): 4 dias na página esquerda, o 5º dia + a barra "Esta semana"
+  na direita — o mesmo recorte de colunas já usado em toda semana cheia.
+  O Natal (25/12) aparece destacado no calendário.
+
+**A última página do planner não é mais um checklist de "preparação do
+próximo mês"** (não haveria próximo mês dentro deste planner) — no lugar,
+uma carta de encerramento, "Obrigada por chegar até aqui", que faz eco à
+carta de boas-vindas do início do planner: agradece a jornada, propõe
+duas últimas reflexões (o que mais orgulha no ano, quem a diretora se
+tornou como líder) e se despede no mesmo tom pessoal da carta de abertura.
+"Fechamento de dezembro" também foi ajustado para dizer "Prioridades para
+2028" em vez de nomear um mês.
+
+**O Planner da Diretora 2027 está, com isso, completo: os 12 meses de
+Parte 3, mais Parte 1 e Parte 2 — 226 páginas físicas (174 itens no
+índice/site), exatamente no limite máximo que havia sido definido lá no
+início do projeto.** Testado via Playwright: os 11 painéis mensais
+genéricos (fevereiro a dezembro) calculam de forma independente entre
+si e em relação ao painel de janeiro, a navegação da barra lateral bate
+exatamente com o número de páginas (174/174), e não há erros de console.
+
 ## Fontes
 
 Montserrat — Google Fonts, licença SIL Open Font License

@@ -339,6 +339,19 @@ function semanaParcial(datas, provocacao) {
     + barraLateralSemana(provocacao)
     + `</div>`);
 }
+// semana parcial em dupla página: para a última semana do ano (27 a 31/12, 5 dias),
+// que não cabe numa página só mas também não tem os 7 dias de uma semana cheia.
+// Mesmo recorte de colunas do semanalAltA (até 4 à esquerda, o restante + barra à direita).
+function semanaParcialDupla(datas, provocacao) {
+  const esquerdaDatas = datas.slice(0, Math.min(4, datas.length));
+  const direitaDatas = datas.slice(4);
+  const esquerda = `<section class="pagina par semanal"><div style="display:flex; height:100%;">${esquerdaDatas.map(d => colunaDia(d)).join("")}</div></section>`;
+  const direita = `<section class="pagina impar semanal"><div style="display:flex; height:100%;">`
+    + direitaDatas.map(d => colunaDia(d)).join("")
+    + barraLateralSemana(provocacao)
+    + `</div></section>`;
+  return `<div class="dupla">${esquerda}${direita}</div>`;
+}
 
 // ---------- ornamentos paisley: pack oficial, PNG com canal alfa real ----------
 // aplicados individualmente, pequenos, nascendo da borda — nunca como estampa
@@ -1581,6 +1594,382 @@ paginas.push(fechamentoMesB("agosto"));
 // PREPARAÇÃO DE AGOSTO
 paginas.push(preparacaoProximoMes("agosto"));
 
+// =====================================================================
+// AGOSTO — retomada pós-recesso e Dia dos Pais
+// =====================================================================
+
+paginas.push(capaMes("agosto", "Tempo de retomar.", "Retomar com leveza é mais eficiente do que recomeçar com pressa.", "var(--laranja)"));
+
+paginas.push(pag("impar", `
+  <div style="display:flex; flex-direction:column; height:100%;">
+    <div class="eyebrow" style="color:var(--laranja); flex:none;">Na Sala da Diretora · Agosto</div>
+    <div style="font-family:'Montserrat',sans-serif; font-weight:800; font-size:9mm; letter-spacing:-.3mm; line-height:1; margin-bottom:4.5mm; flex:none;"><span style="color:var(--tinta);">Retomar com</span> <span style="color:var(--coral);">leveza</span></div>
+    <div style="display:flex; gap:6mm; flex:none; margin-bottom:3.5mm;">
+      <div style="flex:1.35;">
+        <p class="corpo" style="font-size:4mm; margin-bottom:3mm;">Diretora, depois do recesso, agosto pede um reinício suave.</p>
+        <p class="corpo" style="font-size:4mm; margin-bottom:3mm;">As crianças (e a equipe) precisam de alguns dias para se readaptar à rotina — e isso é normal, mesmo depois de poucas semanas de pausa.</p>
+        <p class="corpo-medium" style="font-size:4mm; color:var(--verde);">Agosto também traz o Dia dos Pais, uma nova oportunidade de fortalecer os vínculos entre família e escola.</p>
+      </div>
+      <div style="flex:1; background:#FDEDDF; border-radius:3mm; padding:4mm 3.6mm; display:flex; align-items:center;">
+        <p class="corpo-medium" style="color:var(--laranja); font-size:4.3mm; text-align:center;">Retomar não precisa ser abrupto. Pode ser, aos poucos, com acolhimento.</p>
+      </div>
+    </div>
+    <p class="corpo-medium" style="font-size:4.1mm; color:var(--coral); margin-bottom:3.5mm; flex:none;">Neste mês, equilibre a retomada da rotina com a celebração dos pais.</p>
+    <div style="display:flex; gap:7mm; flex:1; min-height:0; margin-bottom:3mm;">
+      <div style="flex:1; display:flex; flex-direction:column;"><p class="corpo-medium" style="font-size:3.8mm; min-height:11.5mm; margin-bottom:1.2mm;">Como a equipe está retomando o ritmo depois do recesso?</p>${campo("display:block; width:100%; margin-bottom:1.4mm;")}${campo("display:block; width:100%;")}</div>
+      <div style="flex:1; display:flex; flex-direction:column;"><p class="corpo-medium" style="font-size:3.8mm; min-height:11.5mm; margin-bottom:1.2mm;">O que aprendi no recesso que quero aplicar agora?</p>${campo("display:block; width:100%; margin-bottom:1.4mm;")}${campo("display:block; width:100%;")}</div>
+    </div>
+    <p style="background:#E2EDEB; color:var(--verde); border-radius:3mm; padding:4.5mm 5mm; font-family:'Montserrat',sans-serif; font-weight:800; font-size:5.4mm; text-align:center; flex:none;">Cada reinício é também uma oportunidade de fazer diferente.</p>
+  </div>
+`));
+paginas.push(pag("par", `
+  <div style="display:flex; flex-direction:column; height:100%;">
+    <div class="titulo-secao" style="color:var(--laranja); margin-bottom:1.4mm; flex:none;">Checklist da retomada<br>e do Dia dos Pais</div>
+    <p class="corpo" style="margin-bottom:2mm; font-size:3.3mm; flex:none;">Utilize este checklist para organizar a retomada da rotina e a celebração do Dia dos Pais.</p>
+    <div style="display:grid; grid-template-columns:1fr 1fr; gap:0 6mm; flex:1; min-height:0;">
+      <div>
+        ${quadroChecklist("var(--vinho)", "#F4E6EE", "Retomada da rotina", ["Reacolher as crianças após o recesso.", "Retomar os combinados e rotinas com a equipe.", "Observar sinais de dificuldade na retomada.", "Revisar o planejamento do segundo semestre."])}
+        ${quadroChecklist("var(--verde)", "#E2EDEB", "Celebração do Dia dos Pais", ["Definir o formato da celebração.", "Planejar a atividade com as turmas.", "Preparar lembrancinhas ou cartões.", "Envolver os pais que não puderem comparecer."])}
+        ${quadroChecklist("var(--rosa)", "#F8E3EF", "Comunicação com as famílias", ["Enviar o convite e as orientações.", "Confirmar presença das famílias.", "Compartilhar as novidades do segundo semestre.", "Agradecer o envolvimento de todos."])}
+      </div>
+      <div style="display:flex; flex-direction:column;">
+        ${quadroChecklist("var(--laranja)", "#FDEDDF", "Gestão de equipe", ["Reorganizar escalas pós-recesso.", "Alinhar expectativas para o segundo semestre.", "Retomar formações ou capacitações planejadas.", "Reconhecer o esforço da equipe na retomada."])}
+        ${quadroChecklist("var(--vinho)", "#F4E6EE", "Estrutura e materiais", ["Conferir manutenções feitas durante o recesso.", "Revisar materiais e reposições necessárias.", "Organizar os ambientes para o retorno.", "Avaliar a necessidade de ajustes de espaço."])}
+        <div style="flex:1; min-height:0; display:flex; flex-direction:column;">
+          <p class="corpo-medium" style="margin-bottom:1mm;">O que ainda precisa de atenção?</p>
+          <div style="flex:1; min-height:0; display:flex; flex-direction:column; justify-content:space-between;">${[0, 1].map(() => campo("display:block; width:100%;")).join("")}</div>
+        </div>
+      </div>
+    </div>
+    <p class="epigrafe" style="margin-top:2mm; flex:none;">Retomar bem o ritmo é o primeiro passo de um segundo semestre sólido.</p>
+  </div>
+`));
+
+paginas.push(pag("impar", `
+  <div style="display:flex; flex-direction:column; height:100%;">
+    <div class="h1" style="color:var(--laranja); text-transform:uppercase; margin-bottom:3mm; flex:none;">Calendário de agosto</div>
+    <div style="flex:1; min-height:0;">${calendarioMes(ANO, 7)}</div>
+  </div>
+`));
+
+paginas.push(painelMensal("agosto", Object.assign({ corTitulo: "var(--laranja)" }, PAINEL_PADRAO)));
+
+// CINCO SEMANAS COMPLETAS DE AGOSTO (Dia dos Pais em 08/08; a última cruza para setembro)
+paginas.push(semanalAltA(new Date(2027, 7, 2), "Como está sendo a retomada da rotina depois do recesso?"));
+paginas.push(semanalAltA(new Date(2027, 7, 9), "O que a celebração do Dia dos Pais revelou sobre os vínculos da sua escola?"));
+paginas.push(semanalAltA(new Date(2027, 7, 16), "Você aplicou algo que aprendeu durante a pausa?"));
+paginas.push(semanalAltA(new Date(2027, 7, 23), "Como está o ritmo da equipe neste retorno?"));
+paginas.push(semanalAltA(new Date(2027, 7, 30), "O que ainda precisa de atenção antes de virarmos a página para setembro?"));
+
+paginas.push(fechamentoMesA("agosto"));
+paginas.push(fechamentoMesB("setembro"));
+
+paginas.push(preparacaoProximoMes("setembro"));
+
+// =====================================================================
+// SETEMBRO — identidade, primavera e Semana da Pátria
+// =====================================================================
+
+paginas.push(capaMes("setembro", "Tempo de florescer.", "Assim como a primavera, o crescimento de uma escola também pede tempo, luz e cuidado constante.", "var(--verde)"));
+
+paginas.push(pag("impar", `
+  <div style="display:flex; flex-direction:column; height:100%;">
+    <div class="eyebrow" style="color:var(--verde); flex:none;">Na Sala da Diretora · Setembro</div>
+    <div style="font-family:'Montserrat',sans-serif; font-weight:800; font-size:9mm; letter-spacing:-.3mm; line-height:1; margin-bottom:4.5mm; flex:none;"><span style="color:var(--tinta);">O que floresce</span> <span style="color:var(--verde);">com cuidado</span></div>
+    <div style="display:flex; gap:6mm; flex:none; margin-bottom:3.5mm;">
+      <div style="flex:1.35;">
+        <p class="corpo" style="font-size:4mm; margin-bottom:3mm;">Diretora, setembro chega com a primavera e com a Semana da Pátria.</p>
+        <p class="corpo" style="font-size:4mm; margin-bottom:3mm;">É um mês simbólico: tempo de celebrar a identidade brasileira com as crianças, e também de observar o que floresceu na sua escola ao longo do ano.</p>
+        <p class="corpo-medium" style="font-size:4mm; color:var(--laranja);">O que cresce com cuidado tende a florescer com força.</p>
+      </div>
+      <div style="flex:1; background:#E2EDEB; border-radius:3mm; padding:4mm 3.6mm; display:flex; align-items:center;">
+        <p class="corpo-medium" style="color:var(--verde); font-size:4.3mm; text-align:center;">Toda primavera começa com o que foi plantado em silêncio.</p>
+      </div>
+    </div>
+    <p class="corpo-medium" style="font-size:4.1mm; color:var(--coral); margin-bottom:3.5mm; flex:none;">Neste mês, celebre a identidade e observe o crescimento.</p>
+    <div style="display:flex; gap:7mm; flex:1; min-height:0; margin-bottom:3mm;">
+      <div style="flex:1; display:flex; flex-direction:column;"><p class="corpo-medium" style="font-size:3.8mm; min-height:11.5mm; margin-bottom:1.2mm;">O que já floresceu na sua escola desde janeiro?</p>${campo("display:block; width:100%; margin-bottom:1.4mm;")}${campo("display:block; width:100%;")}</div>
+      <div style="flex:1; display:flex; flex-direction:column;"><p class="corpo-medium" style="font-size:3.8mm; min-height:11.5mm; margin-bottom:1.2mm;">Como você quer trabalhar identidade e pertencimento com as crianças?</p>${campo("display:block; width:100%; margin-bottom:1.4mm;")}${campo("display:block; width:100%;")}</div>
+    </div>
+    <p style="background:#FDE3DE; color:var(--coral); border-radius:3mm; padding:4.5mm 5mm; font-family:'Montserrat',sans-serif; font-weight:800; font-size:5.4mm; text-align:center; flex:none;">Toda primavera começa com o que foi plantado em silêncio.</p>
+  </div>
+`));
+paginas.push(pag("par", `
+  <div style="display:flex; flex-direction:column; height:100%;">
+    <div class="titulo-secao" style="color:var(--verde); margin-bottom:1.4mm; flex:none;">Checklist da Semana<br>da Pátria</div>
+    <p class="corpo" style="margin-bottom:2mm; font-size:3.3mm; flex:none;">Utilize este checklist para celebrar a Semana da Pátria e observar o crescimento do bimestre.</p>
+    <div style="display:grid; grid-template-columns:1fr 1fr; gap:0 6mm; flex:1; min-height:0;">
+      <div>
+        ${quadroChecklist("var(--vinho)", "#F4E6EE", "Planejamento cívico-pedagógico", ["Definir as atividades sobre a Semana da Pátria.", "Planejar uma atividade lúdica sobre identidade brasileira.", "Envolver as turmas de forma adequada à idade.", "Preparar materiais e decoração temática."])}
+        ${quadroChecklist("var(--verde)", "#E2EDEB", "Observação do desenvolvimento", ["Avaliar o crescimento das turmas desde o início do ano.", "Atualizar registros pedagógicos do terceiro bimestre.", "Identificar pontos fortes a celebrar com as famílias.", "Planejar ajustes para o bimestre final."])}
+        ${quadroChecklist("var(--rosa)", "#F8E3EF", "Comunicação com as famílias", ["Compartilhar os avanços do terceiro bimestre.", "Enviar informações sobre as atividades cívicas.", "Agendar conversas individuais quando necessário.", "Reforçar os combinados para o fim do ano."])}
+      </div>
+      <div style="display:flex; flex-direction:column;">
+        ${quadroChecklist("var(--laranja)", "#FDEDDF", "Estrutura e ambientes", ["Renovar a decoração de primavera nos ambientes.", "Avaliar a necessidade de reposição de plantas ou jardim.", "Revisar a manutenção dos espaços externos.", "Planejar atividades ao ar livre."])}
+        ${quadroChecklist("var(--vinho)", "#F4E6EE", "Planejamento do bimestre final", ["Revisar as metas pedagógicas até dezembro.", "Planejar os eventos de encerramento do ano.", "Alinhar o calendário com a coordenação.", "Reservar tempo para o planejamento financeiro de fim de ano."])}
+        <div style="flex:1; min-height:0; display:flex; flex-direction:column;">
+          <p class="corpo-medium" style="margin-bottom:1mm;">O que ainda precisa de atenção?</p>
+          <div style="flex:1; min-height:0; display:flex; flex-direction:column; justify-content:space-between;">${[0, 1].map(() => campo("display:block; width:100%;")).join("")}</div>
+        </div>
+      </div>
+    </div>
+    <p class="epigrafe" style="margin-top:2mm; flex:none;">Celebrar a identidade também é celebrar a trajetória construída até aqui.</p>
+  </div>
+`));
+
+paginas.push(pag("impar", `
+  <div style="display:flex; flex-direction:column; height:100%;">
+    <div class="h1" style="color:var(--verde); text-transform:uppercase; margin-bottom:3mm; flex:none;">Calendário de setembro</div>
+    <div style="flex:1; min-height:0;">${calendarioMes(ANO, 8)}</div>
+  </div>
+`));
+
+paginas.push(painelMensal("setembro", Object.assign({ corTitulo: "var(--verde)" }, PAINEL_PADRAO)));
+
+// QUATRO SEMANAS COMPLETAS DE SETEMBRO (Independência em 07/09; a última cruza para outubro)
+paginas.push(semanalAltA(new Date(2027, 8, 6), "O que a identidade da sua escola representa para as famílias?"));
+paginas.push(semanalAltA(new Date(2027, 8, 13), "O que já floresceu neste ano que você não esperava?"));
+paginas.push(semanalAltA(new Date(2027, 8, 20), "Como está o equilíbrio entre rotina e leveza neste momento do ano?"));
+paginas.push(semanalAltA(new Date(2027, 8, 27), "O que você quer priorizar no bimestre final?"));
+
+paginas.push(fechamentoMesA("setembro"));
+paginas.push(fechamentoMesB("outubro"));
+
+paginas.push(preparacaoProximoMes("outubro"));
+
+// =====================================================================
+// OUTUBRO — Dia das Crianças e Dia do Professor
+// =====================================================================
+
+paginas.push(capaMes("outubro", "Tempo de brincar.", "Quem valoriza o brincar entende que ali também se aprende e se cresce.", "var(--rosa)"));
+
+paginas.push(pag("impar", `
+  <div style="display:flex; flex-direction:column; height:100%;">
+    <div class="eyebrow" style="color:var(--rosa); flex:none;">Na Sala da Diretora · Outubro</div>
+    <div style="font-family:'Montserrat',sans-serif; font-weight:800; font-size:9mm; letter-spacing:-.3mm; line-height:1; margin-bottom:4.5mm; flex:none;"><span style="color:var(--tinta);">O mês das</span> <span style="color:var(--rosa);">crianças</span></div>
+    <div style="display:flex; gap:6mm; flex:none; margin-bottom:3.5mm;">
+      <div style="flex:1.35;">
+        <p class="corpo" style="font-size:4mm; margin-bottom:3mm;">Diretora, outubro é, talvez, o mês mais aguardado do calendário infantil: o Dia das Crianças.</p>
+        <p class="corpo" style="font-size:4mm; margin-bottom:3mm;">Mas é também o mês do Dia do Professor — e nenhuma festa das crianças acontece sem uma equipe dedicada por trás dela.</p>
+        <p class="corpo-medium" style="font-size:4mm; color:var(--verde);">Uma escola que celebra o brincar também celebra a infância.</p>
+      </div>
+      <div style="flex:1; background:#F8E3EF; border-radius:3mm; padding:4mm 3.6mm; display:flex; align-items:center;">
+        <p class="corpo-medium" style="color:var(--rosa); font-size:4.3mm; text-align:center;">Brincar é a forma mais séria de uma criança aprender sobre o mundo.</p>
+      </div>
+    </div>
+    <p class="corpo-medium" style="font-size:4.1mm; color:var(--laranja); margin-bottom:3.5mm; flex:none;">Neste mês, celebre as crianças sem esquecer de celebrar quem cuida delas.</p>
+    <div style="display:flex; gap:7mm; flex:1; min-height:0; margin-bottom:3mm;">
+      <div style="flex:1; display:flex; flex-direction:column;"><p class="corpo-medium" style="font-size:3.8mm; min-height:11.5mm; margin-bottom:1.2mm;">O que você quer que as crianças sintam no Dia delas?</p>${campo("display:block; width:100%; margin-bottom:1.4mm;")}${campo("display:block; width:100%;")}</div>
+      <div style="flex:1; display:flex; flex-direction:column;"><p class="corpo-medium" style="font-size:3.8mm; min-height:11.5mm; margin-bottom:1.2mm;">Como você pode valorizar sua equipe no Dia do Professor?</p>${campo("display:block; width:100%; margin-bottom:1.4mm;")}${campo("display:block; width:100%;")}</div>
+    </div>
+    <p style="background:#FDEDDF; color:var(--laranja); border-radius:3mm; padding:4.5mm 5mm; font-family:'Montserrat',sans-serif; font-weight:800; font-size:5.4mm; text-align:center; flex:none;">Uma escola que celebra o brincar também celebra a infância.</p>
+  </div>
+`));
+paginas.push(pag("par", `
+  <div style="display:flex; flex-direction:column; height:100%;">
+    <div class="titulo-secao" style="color:var(--rosa); margin-bottom:1.4mm; flex:none;">Checklist do Dia das Crianças<br>e do Professor</div>
+    <p class="corpo" style="margin-bottom:2mm; font-size:3.3mm; flex:none;">Utilize este checklist para celebrar as crianças e valorizar quem cuida delas todos os dias.</p>
+    <div style="display:grid; grid-template-columns:1fr 1fr; gap:0 6mm; flex:1; min-height:0;">
+      <div>
+        ${quadroChecklist("var(--vinho)", "#F4E6EE", "Celebração do Dia das Crianças", ["Definir o tema e o formato da celebração.", "Planejar brincadeiras e atividades lúdicas.", "Providenciar lembrancinhas ou guloseimas.", "Organizar a decoração e ambientação do dia."])}
+        ${quadroChecklist("var(--verde)", "#E2EDEB", "Valorização da equipe (Dia do Professor)", ["Planejar um gesto de reconhecimento para a equipe.", "Organizar um momento de confraternização.", "Preparar mensagens ou lembrancinhas individuais.", "Reservar um tempo para agradecer pessoalmente."])}
+        ${quadroChecklist("var(--rosa)", "#F8E3EF", "Comunicação com as famílias", ["Enviar o convite e as orientações do evento.", "Organizar contribuições, se houver.", "Compartilhar fotos e registros do dia.", "Agradecer o envolvimento das famílias."])}
+      </div>
+      <div style="display:flex; flex-direction:column;">
+        ${quadroChecklist("var(--laranja)", "#FDEDDF", "Logística e estrutura", ["Organizar brinquedos e materiais necessários.", "Planejar o espaço para as brincadeiras.", "Definir escalas de apoio da equipe no dia.", "Preparar um plano B para imprevistos."])}
+        ${quadroChecklist("var(--vinho)", "#F4E6EE", "Segurança", ["Revisar a segurança dos brinquedos e espaços.", "Organizar o fluxo de entrada e saída, se houver famílias.", "Alinhar protocolos com a equipe.", "Conferir a sinalização dos ambientes."])}
+        <div style="flex:1; min-height:0; display:flex; flex-direction:column;">
+          <p class="corpo-medium" style="margin-bottom:1mm;">O que ainda precisa de atenção?</p>
+          <div style="flex:1; min-height:0; display:flex; flex-direction:column; justify-content:space-between;">${[0, 1].map(() => campo("display:block; width:100%;")).join("")}</div>
+        </div>
+      </div>
+    </div>
+    <p class="epigrafe" style="margin-top:2mm; flex:none;">Celebrar a infância é lembrar por que escolhemos esta profissão.</p>
+  </div>
+`));
+
+paginas.push(pag("impar", `
+  <div style="display:flex; flex-direction:column; height:100%;">
+    <div class="h1" style="color:var(--rosa); text-transform:uppercase; margin-bottom:3mm; flex:none;">Calendário de outubro</div>
+    <div style="flex:1; min-height:0;">${calendarioMes(ANO, 9)}</div>
+  </div>
+`));
+
+paginas.push(painelMensal("outubro", Object.assign({ corTitulo: "var(--rosa)" }, PAINEL_PADRAO)));
+
+// QUATRO SEMANAS COMPLETAS DE OUTUBRO (Nossa Senhora Aparecida/Dia das Crianças em 12/10; Dia do Professor em 15/10; nenhuma cruza para novembro)
+paginas.push(semanalAltA(new Date(2027, 9, 4), "O que a infância te ensina todos os dias, mesmo sendo você a adulta no comando?"));
+paginas.push(semanalAltA(new Date(2027, 9, 11), "Como foi celebrar as crianças — e ser celebrada como educadora?"));
+paginas.push(semanalAltA(new Date(2027, 9, 18), "O que você observou nas crianças depois da festa?"));
+paginas.push(semanalAltA(new Date(2027, 9, 25), "O que você quer consolidar neste bimestre final?"));
+
+paginas.push(fechamentoMesA("outubro"));
+paginas.push(fechamentoMesB("novembro"));
+
+paginas.push(preparacaoProximoMes("novembro"));
+
+// =====================================================================
+// NOVEMBRO — Consciência Negra e planejamento do encerramento do ano
+// =====================================================================
+
+paginas.push(capaMes("novembro", "Tempo de respeitar.", "Uma escola que ensina a respeitar as diferenças forma crianças que constroem um mundo mais justo.", "var(--vinho)"));
+
+paginas.push(pag("impar", `
+  <div style="display:flex; flex-direction:column; height:100%;">
+    <div class="eyebrow" style="color:var(--vinho); flex:none;">Na Sala da Diretora · Novembro</div>
+    <div style="font-family:'Montserrat',sans-serif; font-weight:800; font-size:9mm; letter-spacing:-.3mm; line-height:1; margin-bottom:4.5mm; flex:none;"><span style="color:var(--tinta);">Educar para o</span> <span style="color:var(--vinho);">respeito</span></div>
+    <div style="display:flex; gap:6mm; flex:none; margin-bottom:3.5mm;">
+      <div style="flex:1.35;">
+        <p class="corpo" style="font-size:4mm; margin-bottom:3mm;">Diretora, novembro traz o Dia da Consciência Negra, uma data que convida à reflexão sobre representatividade, diversidade e antirracismo na educação infantil.</p>
+        <p class="corpo" style="font-size:4mm; margin-bottom:3mm;">É também o mês em que começamos a planejar o encerramento do ano letivo — com tudo o que isso envolve, emocional e logisticamente.</p>
+        <p class="corpo-medium" style="font-size:4mm; color:var(--coral);">Respeitar as diferenças é um dos ensinamentos mais importantes que uma escola pode oferecer.</p>
+      </div>
+      <div style="flex:1; background:#F4E6EE; border-radius:3mm; padding:4mm 3.6mm; display:flex; align-items:center;">
+        <p class="corpo-medium" style="color:var(--vinho); font-size:4.3mm; text-align:center;">Ensinar sobre diversidade desde cedo é construir, agora, o mundo que queremos para amanhã.</p>
+      </div>
+    </div>
+    <p class="corpo-medium" style="font-size:4.1mm; color:var(--verde); margin-bottom:3.5mm; flex:none;">Neste mês, una a reflexão sobre diversidade aos preparativos do fim de ano.</p>
+    <div style="display:flex; gap:7mm; flex:1; min-height:0; margin-bottom:3mm;">
+      <div style="flex:1; display:flex; flex-direction:column;"><p class="corpo-medium" style="font-size:3.8mm; min-height:11.5mm; margin-bottom:1.2mm;">Como minha escola trabalha a diversidade no dia a dia?</p>${campo("display:block; width:100%; margin-bottom:1.4mm;")}${campo("display:block; width:100%;")}</div>
+      <div style="flex:1; display:flex; flex-direction:column;"><p class="corpo-medium" style="font-size:3.8mm; min-height:11.5mm; margin-bottom:1.2mm;">O que preciso planejar agora para o encerramento do ano letivo?</p>${campo("display:block; width:100%; margin-bottom:1.4mm;")}${campo("display:block; width:100%;")}</div>
+    </div>
+    <p style="background:#FDE3DE; color:var(--coral); border-radius:3mm; padding:4.5mm 5mm; font-family:'Montserrat',sans-serif; font-weight:800; font-size:5.4mm; text-align:center; flex:none;">Respeitar as diferenças é um dos ensinamentos mais importantes que uma escola pode oferecer.</p>
+  </div>
+`));
+paginas.push(pag("par", `
+  <div style="display:flex; flex-direction:column; height:100%;">
+    <div class="titulo-secao" style="color:var(--vinho); margin-bottom:1.4mm; flex:none;">Checklist da Consciência Negra<br>e do encerramento</div>
+    <p class="corpo" style="margin-bottom:2mm; font-size:3.3mm; flex:none;">Utilize este checklist para trabalhar a diversidade e começar a planejar o fim do ano.</p>
+    <div style="display:grid; grid-template-columns:1fr 1fr; gap:0 6mm; flex:1; min-height:0;">
+      <div>
+        ${quadroChecklist("var(--vinho)", "#F4E6EE", "Educação para a diversidade", ["Planejar atividades sobre a Consciência Negra adequadas à idade.", "Revisar a representatividade nos materiais e livros usados.", "Conversar com a equipe sobre práticas antirracistas.", "Envolver as famílias na reflexão, se apropriado."])}
+        ${quadroChecklist("var(--verde)", "#E2EDEB", "Planejamento do encerramento", ["Definir a data e o formato da festa de encerramento.", "Organizar a comissão responsável pelo evento.", "Planejar apresentações ou atividades das turmas.", "Definir o orçamento do evento."])}
+        ${quadroChecklist("var(--rosa)", "#F8E3EF", "Comunicação com as famílias", ["Enviar um aviso antecipado sobre o encerramento.", "Compartilhar as reflexões trabalhadas sobre diversidade.", "Organizar a logística de convites e confirmações.", "Preparar a comunicação de fim de ano."])}
+      </div>
+      <div style="display:flex; flex-direction:column;">
+        ${quadroChecklist("var(--laranja)", "#FDEDDF", "Avaliação pedagógica", ["Consolidar os registros do quarto bimestre.", "Avaliar o desenvolvimento anual de cada criança.", "Preparar os relatórios finais.", "Planejar as conversas de encerramento com as famílias."])}
+        ${quadroChecklist("var(--vinho)", "#F4E6EE", "Gestão de pessoas", ["Avaliar o desempenho da equipe no ano.", "Planejar o reconhecimento de fim de ano.", "Organizar escalas para o período de festas.", "Iniciar o planejamento de contratações para o próximo ano, se necessário."])}
+        <div style="flex:1; min-height:0; display:flex; flex-direction:column;">
+          <p class="corpo-medium" style="margin-bottom:1mm;">O que ainda precisa de atenção?</p>
+          <div style="flex:1; min-height:0; display:flex; flex-direction:column; justify-content:space-between;">${[0, 1].map(() => campo("display:block; width:100%;")).join("")}</div>
+        </div>
+      </div>
+    </div>
+    <p class="epigrafe" style="margin-top:2mm; flex:none;">Encerrar bem um ano começa com planejamento — e com respeito.</p>
+  </div>
+`));
+
+paginas.push(pag("impar", `
+  <div style="display:flex; flex-direction:column; height:100%;">
+    <div class="h1" style="color:var(--vinho); text-transform:uppercase; margin-bottom:3mm; flex:none;">Calendário de novembro</div>
+    <div style="flex:1; min-height:0;">${calendarioMes(ANO, 10)}</div>
+  </div>
+`));
+
+paginas.push(painelMensal("novembro", Object.assign({ corTitulo: "var(--vinho)" }, PAINEL_PADRAO)));
+
+// CINCO SEMANAS COMPLETAS DE NOVEMBRO (Finados em 02/11; Proclamação da República em 15/11; Consciência Negra em 20/11; a última cruza para dezembro)
+paginas.push(semanalAltA(new Date(2027, 10, 1), "Como sua escola trabalha o tema da diversidade no dia a dia?"));
+paginas.push(semanalAltA(new Date(2027, 10, 8), "O que você já planejou para o encerramento do ano?"));
+paginas.push(semanalAltA(new Date(2027, 10, 15), "O que esta semana te fez refletir sobre representatividade e respeito?"));
+paginas.push(semanalAltA(new Date(2027, 10, 22), "O que ainda falta para o encerramento do ano estar pronto?"));
+paginas.push(semanalAltA(new Date(2027, 10, 29), "Como você está se sentindo com a proximidade do fim do ano?"));
+
+paginas.push(fechamentoMesA("novembro"));
+paginas.push(fechamentoMesB("dezembro"));
+
+paginas.push(preparacaoProximoMes("dezembro"));
+
+// =====================================================================
+// DEZEMBRO — festa de encerramento, Natal e fechamento do ano
+// =====================================================================
+
+paginas.push(capaMes("dezembro", "Tempo de encerrar com gratidão.", "Fechar um ciclo com gratidão é o primeiro passo para abrir o próximo com leveza.", "var(--coral)"));
+
+paginas.push(pag("impar", `
+  <div style="display:flex; flex-direction:column; height:100%;">
+    <div class="eyebrow" style="color:var(--coral); flex:none;">Na Sala da Diretora · Dezembro</div>
+    <div style="font-family:'Montserrat',sans-serif; font-weight:800; font-size:9mm; letter-spacing:-.3mm; line-height:1; margin-bottom:4.5mm; flex:none;"><span style="color:var(--tinta);">Fechar com</span> <span style="color:var(--coral);">gratidão</span></div>
+    <div style="display:flex; gap:6mm; flex:none; margin-bottom:3.5mm;">
+      <div style="flex:1.35;">
+        <p class="corpo" style="font-size:4mm; margin-bottom:3mm;">Diretora, chegamos a dezembro — o mês da festa de encerramento, do Natal, e do fechamento de um ciclo inteiro de gestão.</p>
+        <p class="corpo" style="font-size:4mm; margin-bottom:3mm;">É tempo de celebrar tudo o que foi construído, agradecer a cada pessoa que caminhou com você, e também descansar.</p>
+        <p class="corpo-medium" style="font-size:4mm; color:var(--verde);">Um ano não se mede apenas pelo que foi alcançado, mas por tudo o que foi vivido no caminho.</p>
+      </div>
+      <div style="flex:1; background:#FDEDDF; border-radius:3mm; padding:4mm 3.6mm; display:flex; align-items:center;">
+        <p class="corpo-medium" style="color:var(--laranja); font-size:4.3mm; text-align:center;">Que a festa de encerramento seja também uma celebração de quem você se tornou como líder.</p>
+      </div>
+    </div>
+    <p class="corpo-medium" style="font-size:4.1mm; color:var(--rosa); margin-bottom:3.5mm; flex:none;">Neste mês, celebre com presença — e permita-se também descansar.</p>
+    <div style="display:flex; gap:7mm; flex:1; min-height:0; margin-bottom:3mm;">
+      <div style="flex:1; display:flex; flex-direction:column;"><p class="corpo-medium" style="font-size:3.8mm; min-height:11.5mm; margin-bottom:1.2mm;">O que você mais quer celebrar neste encerramento de ano?</p>${campo("display:block; width:100%; margin-bottom:1.4mm;")}${campo("display:block; width:100%;")}</div>
+      <div style="flex:1; display:flex; flex-direction:column;"><p class="corpo-medium" style="font-size:3.8mm; min-height:11.5mm; margin-bottom:1.2mm;">Como você quer se despedir de 2027 e abrir espaço para 2028?</p>${campo("display:block; width:100%; margin-bottom:1.4mm;")}${campo("display:block; width:100%;")}</div>
+    </div>
+    <p style="background:#E2EDEB; color:var(--verde); border-radius:3mm; padding:4.5mm 5mm; font-family:'Montserrat',sans-serif; font-weight:800; font-size:5.4mm; text-align:center; flex:none;">Que a festa de encerramento seja também uma celebração de quem você se tornou como líder.</p>
+  </div>
+`));
+paginas.push(pag("par", `
+  <div style="display:flex; flex-direction:column; height:100%;">
+    <div class="titulo-secao" style="color:var(--coral); margin-bottom:1.4mm; flex:none;">Checklist da festa de encerramento<br>e do Natal</div>
+    <p class="corpo" style="margin-bottom:2mm; font-size:3.3mm; flex:none;">Utilize este checklist para fechar o ano com organização, leveza e gratidão.</p>
+    <div style="display:grid; grid-template-columns:1fr 1fr; gap:0 6mm; flex:1; min-height:0;">
+      <div>
+        ${quadroChecklist("var(--vinho)", "#F4E6EE", "Planejamento do evento", ["Definir data, tema e formato da festa de encerramento.", "Organizar a comissão responsável.", "Planejar apresentações das turmas.", "Definir o orçamento e a logística geral."])}
+        ${quadroChecklist("var(--verde)", "#E2EDEB", "Comunicação com as famílias", ["Enviar o convite com antecedência.", "Confirmar presença e contribuições, se houver.", "Compartilhar os destaques do ano com as famílias.", "Agradecer formalmente o ano de parceria."])}
+        ${quadroChecklist("var(--rosa)", "#F8E3EF", "Fechamento pedagógico", ["Entregar os relatórios finais de desenvolvimento.", "Organizar os materiais e trabalhos das crianças.", "Planejar as conversas de despedida com as turmas que mudam de fase.", "Arquivar os registros pedagógicos do ano."])}
+      </div>
+      <div style="display:flex; flex-direction:column;">
+        ${quadroChecklist("var(--laranja)", "#FDEDDF", "Estrutura e logística", ["Organizar a decoração natalina e de encerramento.", "Planejar o lanche ou confraternização.", "Providenciar lembrancinhas de fim de ano.", "Definir escalas da equipe para o período."])}
+        ${quadroChecklist("var(--vinho)", "#F4E6EE", "Fechamento de gestão", ["Consolidar o balanço financeiro do ano.", "Avaliar o cumprimento das metas anuais.", "Reconhecer publicamente a equipe pelo ano.", "Planejar o seu próprio descanso de fim de ano."])}
+        <div style="flex:1; min-height:0; display:flex; flex-direction:column;">
+          <p class="corpo-medium" style="margin-bottom:1mm;">O que ainda precisa de atenção?</p>
+          <div style="flex:1; min-height:0; display:flex; flex-direction:column; justify-content:space-between;">${[0, 1].map(() => campo("display:block; width:100%;")).join("")}</div>
+        </div>
+      </div>
+    </div>
+    <p class="epigrafe" style="margin-top:2mm; flex:none;">Fechar bem um ciclo é um presente que você dá a si mesma.</p>
+  </div>
+`));
+
+paginas.push(pag("impar", `
+  <div style="display:flex; flex-direction:column; height:100%;">
+    <div class="h1" style="color:var(--coral); text-transform:uppercase; margin-bottom:3mm; flex:none;">Calendário de dezembro</div>
+    <div style="flex:1; min-height:0;">${calendarioMes(ANO, 11)}</div>
+  </div>
+`));
+
+paginas.push(painelMensal("dezembro", Object.assign({ corTitulo: "var(--coral)" }, PAINEL_PADRAO)));
+
+// TRÊS SEMANAS COMPLETAS + 1 SEMANA PARCIAL FINAL (27 a 31/12, 5 dias — não cabem mais 7 dias dentro do ano)
+paginas.push(semanalAltA(new Date(2027, 11, 6), "O que você mais quer celebrar neste fechamento de ano?"));
+paginas.push(semanalAltA(new Date(2027, 11, 13), "Como está a preparação da festa de encerramento?"));
+paginas.push(semanalAltA(new Date(2027, 11, 20), "O que o Natal representa para você neste ano específico?"));
+paginas.push(semanaParcialDupla(
+  [new Date(2027, 11, 27), new Date(2027, 11, 28), new Date(2027, 11, 29), new Date(2027, 11, 30), new Date(2027, 11, 31)],
+  "O que você quer deixar para trás, e o que quer levar para 2028?"
+));
+
+paginas.push(fechamentoMesA("dezembro"));
+paginas.push(fechamentoMesB("2028"));
+
+// ENCERRAMENTO DO ANO — substitui a "preparação do mês seguinte" (não há mês seguinte neste planner)
+paginas.push(pag("par", `
+  <div style="display:flex; flex-direction:column; height:100%;">
+    <div class="eyebrow" style="color:var(--coral); flex:none;">Um ciclo se encerra</div>
+    <div class="titulo-secao" style="color:var(--vinho); margin-bottom:3mm; flex:none;">Obrigada por chegar<br>até aqui</div>
+    <p class="corpo" style="max-width:175mm; margin-bottom:2.6mm; flex:none;">Querida diretora,</p>
+    <p class="corpo" style="max-width:175mm; margin-bottom:2.6mm; flex:none;">Se você chegou até esta página, significa que atravessou um ano inteiro de decisões, aprendizados, imprevistos e conquistas — muitas delas registradas aqui, nestas páginas que você preencheu com sua própria letra.</p>
+    <p class="corpo" style="max-width:175mm; margin-bottom:2.6mm; flex:none;">Você organizou sua escola, mas também organizou a si mesma. Cuidou das crianças, das famílias e da equipe, mas também — espero — cuidou de você.</p>
+    <p class="corpo-medium" style="max-width:175mm; color:var(--coral); margin-bottom:2.6mm; flex:none;">Nenhum ano de gestão é igual ao outro. Mas todos deixam algo que você carrega para o próximo.</p>
+    <div style="display:flex; gap:7mm; flex:1; min-height:0; margin-bottom:3mm;">
+      <div style="flex:1; background:var(--bege); border-radius:3mm; padding:3mm 3.6mm; display:flex; flex-direction:column;"><p class="corpo-medium" style="color:var(--verde); margin-bottom:1.2mm; font-size:3.6mm; flex:none;">O que mais me orgulha ao olhar para este ano:</p><div style="flex:1; min-height:0; display:flex; flex-direction:column; justify-content:space-between;">${[0, 1].map(() => campo("display:block; width:100%; background:transparent;")).join("")}</div></div>
+      <div style="flex:1; background:#F8E3EF; border-radius:3mm; padding:3mm 3.6mm; display:flex; flex-direction:column;"><p class="corpo-medium" style="color:var(--rosa); margin-bottom:1.2mm; font-size:3.6mm; flex:none;">Quem eu me tornei como líder, mês após mês:</p><div style="flex:1; min-height:0; display:flex; flex-direction:column; justify-content:space-between;">${[0, 1].map(() => campo("display:block; width:100%; background:transparent;")).join("")}</div></div>
+    </div>
+    <p class="epigrafe" style="margin-bottom:2.4mm; flex:none;">Que o próximo ciclo encontre você ainda mais inteira, mais segura e mais você mesma.</p>
+    <p class="corpo" style="margin-top:auto; flex:none;">Com carinho,<br>Eduarda<br><span style="opacity:.6;">Na Sala da Diretora</span></p>
+  </div>
+`));
+
 // ---------- índice lógico (para a barra lateral do site) ----------
 const INDICE = [
   { titulo: "Capa", parte: null, paginas: 1 },
@@ -1695,6 +2084,68 @@ const INDICE = [
   { titulo: "Fechamento de julho", parte: "Parte 3 — Meus 12 meses de 2027", paginas: 1 },
   { titulo: "Fechamento de julho (vida e prioridades)", parte: "Parte 3 — Meus 12 meses de 2027", paginas: 1 },
   { titulo: "Preparação de agosto", parte: "Parte 3 — Meus 12 meses de 2027", paginas: 1 },
+  { titulo: "Agosto", parte: "Parte 3 — Meus 12 meses de 2027", paginas: 1 },
+  { titulo: "Na Sala da Diretora · Agosto", parte: "Parte 3 — Meus 12 meses de 2027", paginas: 1 },
+  { titulo: "Checklist da retomada e do Dia dos Pais", parte: "Parte 3 — Meus 12 meses de 2027", paginas: 1 },
+  { titulo: "Calendário de agosto", parte: "Parte 3 — Meus 12 meses de 2027", paginas: 1 },
+  { titulo: "Meus números, minhas decisões — agosto", parte: "Parte 3 — Meus 12 meses de 2027", paginas: 1 },
+  { titulo: "Semana de 02 a 08 de agosto", parte: "Parte 3 — Meus 12 meses de 2027", paginas: 2 },
+  { titulo: "Semana de 09 a 15 de agosto", parte: "Parte 3 — Meus 12 meses de 2027", paginas: 2 },
+  { titulo: "Semana de 16 a 22 de agosto", parte: "Parte 3 — Meus 12 meses de 2027", paginas: 2 },
+  { titulo: "Semana de 23 a 29 de agosto", parte: "Parte 3 — Meus 12 meses de 2027", paginas: 2 },
+  { titulo: "Semana de 30 de agosto a 05 de setembro", parte: "Parte 3 — Meus 12 meses de 2027", paginas: 2 },
+  { titulo: "Fechamento de agosto", parte: "Parte 3 — Meus 12 meses de 2027", paginas: 1 },
+  { titulo: "Fechamento de agosto (vida e prioridades)", parte: "Parte 3 — Meus 12 meses de 2027", paginas: 1 },
+  { titulo: "Preparação de setembro", parte: "Parte 3 — Meus 12 meses de 2027", paginas: 1 },
+  { titulo: "Setembro", parte: "Parte 3 — Meus 12 meses de 2027", paginas: 1 },
+  { titulo: "Na Sala da Diretora · Setembro", parte: "Parte 3 — Meus 12 meses de 2027", paginas: 1 },
+  { titulo: "Checklist da Semana da Pátria", parte: "Parte 3 — Meus 12 meses de 2027", paginas: 1 },
+  { titulo: "Calendário de setembro", parte: "Parte 3 — Meus 12 meses de 2027", paginas: 1 },
+  { titulo: "Meus números, minhas decisões — setembro", parte: "Parte 3 — Meus 12 meses de 2027", paginas: 1 },
+  { titulo: "Semana de 06 a 12 de setembro", parte: "Parte 3 — Meus 12 meses de 2027", paginas: 2 },
+  { titulo: "Semana de 13 a 19 de setembro", parte: "Parte 3 — Meus 12 meses de 2027", paginas: 2 },
+  { titulo: "Semana de 20 a 26 de setembro", parte: "Parte 3 — Meus 12 meses de 2027", paginas: 2 },
+  { titulo: "Semana de 27 de setembro a 03 de outubro", parte: "Parte 3 — Meus 12 meses de 2027", paginas: 2 },
+  { titulo: "Fechamento de setembro", parte: "Parte 3 — Meus 12 meses de 2027", paginas: 1 },
+  { titulo: "Fechamento de setembro (vida e prioridades)", parte: "Parte 3 — Meus 12 meses de 2027", paginas: 1 },
+  { titulo: "Preparação de outubro", parte: "Parte 3 — Meus 12 meses de 2027", paginas: 1 },
+  { titulo: "Outubro", parte: "Parte 3 — Meus 12 meses de 2027", paginas: 1 },
+  { titulo: "Na Sala da Diretora · Outubro", parte: "Parte 3 — Meus 12 meses de 2027", paginas: 1 },
+  { titulo: "Checklist do Dia das Crianças e do Professor", parte: "Parte 3 — Meus 12 meses de 2027", paginas: 1 },
+  { titulo: "Calendário de outubro", parte: "Parte 3 — Meus 12 meses de 2027", paginas: 1 },
+  { titulo: "Meus números, minhas decisões — outubro", parte: "Parte 3 — Meus 12 meses de 2027", paginas: 1 },
+  { titulo: "Semana de 04 a 10 de outubro", parte: "Parte 3 — Meus 12 meses de 2027", paginas: 2 },
+  { titulo: "Semana de 11 a 17 de outubro", parte: "Parte 3 — Meus 12 meses de 2027", paginas: 2 },
+  { titulo: "Semana de 18 a 24 de outubro", parte: "Parte 3 — Meus 12 meses de 2027", paginas: 2 },
+  { titulo: "Semana de 25 a 31 de outubro", parte: "Parte 3 — Meus 12 meses de 2027", paginas: 2 },
+  { titulo: "Fechamento de outubro", parte: "Parte 3 — Meus 12 meses de 2027", paginas: 1 },
+  { titulo: "Fechamento de outubro (vida e prioridades)", parte: "Parte 3 — Meus 12 meses de 2027", paginas: 1 },
+  { titulo: "Preparação de novembro", parte: "Parte 3 — Meus 12 meses de 2027", paginas: 1 },
+  { titulo: "Novembro", parte: "Parte 3 — Meus 12 meses de 2027", paginas: 1 },
+  { titulo: "Na Sala da Diretora · Novembro", parte: "Parte 3 — Meus 12 meses de 2027", paginas: 1 },
+  { titulo: "Checklist da Consciência Negra e do encerramento", parte: "Parte 3 — Meus 12 meses de 2027", paginas: 1 },
+  { titulo: "Calendário de novembro", parte: "Parte 3 — Meus 12 meses de 2027", paginas: 1 },
+  { titulo: "Meus números, minhas decisões — novembro", parte: "Parte 3 — Meus 12 meses de 2027", paginas: 1 },
+  { titulo: "Semana de 01 a 07 de novembro", parte: "Parte 3 — Meus 12 meses de 2027", paginas: 2 },
+  { titulo: "Semana de 08 a 14 de novembro", parte: "Parte 3 — Meus 12 meses de 2027", paginas: 2 },
+  { titulo: "Semana de 15 a 21 de novembro", parte: "Parte 3 — Meus 12 meses de 2027", paginas: 2 },
+  { titulo: "Semana de 22 a 28 de novembro", parte: "Parte 3 — Meus 12 meses de 2027", paginas: 2 },
+  { titulo: "Semana de 29 de novembro a 05 de dezembro", parte: "Parte 3 — Meus 12 meses de 2027", paginas: 2 },
+  { titulo: "Fechamento de novembro", parte: "Parte 3 — Meus 12 meses de 2027", paginas: 1 },
+  { titulo: "Fechamento de novembro (vida e prioridades)", parte: "Parte 3 — Meus 12 meses de 2027", paginas: 1 },
+  { titulo: "Preparação de dezembro", parte: "Parte 3 — Meus 12 meses de 2027", paginas: 1 },
+  { titulo: "Dezembro", parte: "Parte 3 — Meus 12 meses de 2027", paginas: 1 },
+  { titulo: "Na Sala da Diretora · Dezembro", parte: "Parte 3 — Meus 12 meses de 2027", paginas: 1 },
+  { titulo: "Checklist da festa de encerramento e do Natal", parte: "Parte 3 — Meus 12 meses de 2027", paginas: 1 },
+  { titulo: "Calendário de dezembro", parte: "Parte 3 — Meus 12 meses de 2027", paginas: 1 },
+  { titulo: "Meus números, minhas decisões — dezembro", parte: "Parte 3 — Meus 12 meses de 2027", paginas: 1 },
+  { titulo: "Semana de 06 a 12 de dezembro", parte: "Parte 3 — Meus 12 meses de 2027", paginas: 2 },
+  { titulo: "Semana de 13 a 19 de dezembro", parte: "Parte 3 — Meus 12 meses de 2027", paginas: 2 },
+  { titulo: "Semana de 20 a 26 de dezembro", parte: "Parte 3 — Meus 12 meses de 2027", paginas: 2 },
+  { titulo: "Semana de 27 a 31 de dezembro", parte: "Parte 3 — Meus 12 meses de 2027", paginas: 2 },
+  { titulo: "Fechamento de dezembro", parte: "Parte 3 — Meus 12 meses de 2027", paginas: 1 },
+  { titulo: "Fechamento de dezembro (vida e prioridades)", parte: "Parte 3 — Meus 12 meses de 2027", paginas: 1 },
+  { titulo: "Obrigada por chegar até aqui", parte: "Parte 3 — Meus 12 meses de 2027", paginas: 1 },
 ];
 
 const corpo = paginas.join("\n");
