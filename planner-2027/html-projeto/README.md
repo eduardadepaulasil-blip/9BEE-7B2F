@@ -590,6 +590,38 @@ aparece sozinha (do tamanho correto) quando o próximo item é uma semana
 cheia, e os pareamentos normais (ex.: ferramenta estratégica + calendário)
 continuam funcionando como antes.
 
+## Encerramento do planner: carta para 2028 + contracapa (227 páginas)
+
+A pedido da Eduarda, a página de encerramento inventada na rodada anterior
+("Obrigada por chegar até aqui") foi substituída por duas páginas com
+conteúdo e direção visual específicos dela:
+
+- **Penúltima página — "À mulher que chega a 2028"**: uma carta para a
+  leitora escrever para si mesma, com o texto exato que ela pediu. Fundo
+  branco, título em Montserrat ExtraBold com cores alternando entre verde
+  (petróleo), rosa, coral e laranja, frase de abertura destacada num
+  quadro de fundo suave, e uma área de escrita livre (sem linhas pautadas,
+  delimitada por uma borda fina) ocupando a maior parte restante da
+  página — sem nenhum ornamento paisley.
+- **Última página — Contracapa**: dialoga diretamente com a capa
+  principal do planner — mesmo fundo bege, os mesmos 4 grandes paisleys
+  de canto em escala generosa, nenhuma moldura, nenhum título adicional,
+  nenhum número de página. A frase ("Que a escola que você constrói nunca
+  custe a vida que você deseja viver.") é dividida em 3 linhas com cores
+  alternadas (verde, vinho, coral) e o `@nasaladadiretora` aparece pequeno,
+  em Montserrat Italic, abaixo.
+
+**Nota sobre a contagem de páginas**: como a carta substitui 1 para 1 a
+página antiga, mas a contracapa é uma página nova, o total subiu de 226
+para **227 páginas físicas** (175 itens). A Eduarda foi consultada sobre
+esse detalhe antes da implementação e preferiu manter todo o conteúdo de
+dezembro intocado, aceitando as 227 páginas em vez de cortar algo para
+caber em 226.
+
+Verificado via Playwright: índice/sidebar alinhado (175/175), a
+contracapa é a última página, e as duas páginas finais se pareiam
+corretamente como uma dupla no modo de visualização em spread.
+
 ## Fontes
 
 Montserrat — Google Fonts, licença SIL Open Font License
