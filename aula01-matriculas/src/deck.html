@@ -1,0 +1,559 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Matrículas sem improviso · Aula 01</title>
+<style>
+/*__FONTS__*/
+@page { size: 1920px 1080px; margin: 0; }
+:root{
+  --preto:#111111; --grafite:#242424; --prata:#C4C6CA; --cinza:#777A80; --branco:#FFFFFF; --claro:#F4F4F5;
+  --linha:#D5D6D9; --linha-esc:#3a3b3f; --txt:#2a2b2e;
+  --f:'Montserrat','Helvetica Neue',Arial,sans-serif;
+  --mx:120px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:#000;height:100%;overflow:hidden}
+body{font-family:var(--f);-webkit-font-smoothing:antialiased;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+
+/* ---------- palco ---------- */
+#stage{position:fixed;inset:0;display:flex;align-items:center;justify-content:center}
+#deck{width:1920px;height:1080px;position:relative;transform-origin:center center;flex:none}
+.slide{position:absolute;inset:0;width:1920px;height:1080px;overflow:hidden;display:none;color:var(--preto);background:var(--claro)}
+.slide.on{display:block}
+.slide.dark{background:var(--preto);color:var(--branco)}
+
+/* ---------- tipografia ---------- */
+.eb{position:absolute;left:var(--mx);top:84px;font-weight:700;font-size:21px;letter-spacing:.34em;text-transform:uppercase;color:var(--cinza)}
+.dark .eb{color:var(--prata)}
+.t{font-weight:900;letter-spacing:-.045em;line-height:.92}
+.t .s{color:var(--cinza)}
+.dark .t .s,.on-dark .t .s{color:var(--prata)}
+.body{font-weight:500;font-size:36px;line-height:1.3}
+.cap{font-weight:700;font-size:21px;letter-spacing:.28em;text-transform:uppercase;color:var(--cinza)}
+.num{font-weight:900;letter-spacing:-.06em;line-height:.8;color:var(--prata)}
+
+/* ---------- rodapé ---------- */
+.ft{position:absolute;left:var(--mx);right:var(--mx);bottom:48px;display:flex;justify-content:space-between;align-items:baseline;font-weight:600;font-size:16px;letter-spacing:.3em;text-transform:uppercase;color:var(--cinza);pointer-events:none}
+.ft .pn{letter-spacing:.1em;font-weight:700}
+.ft .pn.cl{color:var(--prata)}
+.dark .ft{color:#6d7076}
+
+/* painéis */
+.panel{position:absolute;background:var(--preto);color:var(--branco)}
+.rule{border-top:2px solid var(--preto)}
+.dark .rule,.panel .rule{border-top-color:var(--branco)}
+
+/* ---------- controles ---------- */
+#ui{position:fixed;right:14px;top:14px;display:flex;align-items:center;gap:6px;font-family:var(--f);z-index:10;opacity:.25;transition:opacity .2s}
+#ui:hover,#ui:focus-within{opacity:1}
+#ui button{all:unset;cursor:pointer;width:40px;height:40px;display:grid;place-items:center;color:#fff;background:rgba(36,36,36,.9);font-size:18px;font-weight:700}
+#ui button:focus-visible{outline:2px solid #C4C6CA}
+#ui span{min-width:70px;text-align:center;color:#fff;background:rgba(36,36,36,.9);height:40px;line-height:40px;font-size:14px;font-weight:600;letter-spacing:.1em}
+
+@media print{
+  html,body{background:none;height:auto;overflow:visible}
+  #stage{position:static;display:block}
+  #deck{transform:none!important;width:auto;height:auto}
+  .slide{position:relative;display:block!important;page-break-after:always;break-after:page}
+  .slide:last-child{page-break-after:auto;break-after:auto}
+  #ui{display:none}
+}
+</style>
+</head>
+<body>
+<div id="stage"><div id="deck">
+
+<!-- 01 CAPA -->
+<section class="slide dark">
+  <img src="__FOTO__" alt="Eduarda de Paula e Ionara Oliveira" style="position:absolute;right:0;top:0;height:1080px;width:auto">
+  <div class="eb">Aula 01 · Gestão Escolar</div>
+  <div style="position:absolute;left:var(--mx);top:200px;font-weight:900;font-size:40px;letter-spacing:-.03em;color:var(--prata)">escola estruturada<sup style="font-size:18px;font-weight:600;letter-spacing:0;vertical-align:top;position:relative;top:4px">™</sup></div>
+  <h1 class="t" style="position:absolute;left:var(--mx);top:270px;font-size:150px;width:1000px">matrículas<br>sem improviso.</h1>
+  <p class="body" style="position:absolute;left:var(--mx);top:720px;width:720px;color:#e6e7e9">Do primeiro atendimento à formalização da matrícula.</p>
+  <div style="position:absolute;left:var(--mx);top:850px;width:700px;border-top:1px solid #4a4c50;padding-top:28px">
+    <div style="font-weight:800;font-size:34px;letter-spacing:-.01em">Eduarda de Paula</div>
+    <div style="margin-top:6px;font-weight:600;font-size:26px;color:var(--prata)">@nasaladadiretora</div>
+  </div>
+</section>
+
+<!-- 02 PROVOCAÇÃO -->
+<section class="slide dark">
+  <div class="eb">Para começar</div>
+  <h2 class="t" style="position:absolute;left:var(--mx);top:300px;width:1600px;font-size:150px">em qual etapa a sua escola está <span class="s">perdendo matrículas?</span></h2>
+  <div class="ft"><span>Escola Estruturada™ · Jurídico + Gestão Escolar</span><span class="pn">02</span></div>
+</section>
+
+<!-- 03 JORNADA -->
+<section class="slide">
+  <div class="eb">Atendimento</div>
+  <h2 class="t" style="position:absolute;left:var(--mx);top:170px;width:1300px;font-size:100px">a matrícula é consequência de um processo.</h2>
+  <div class="panel" style="left:1340px;right:0;top:520px;bottom:0"></div>
+  <div style="position:absolute;left:var(--mx);right:0;top:640px;display:grid;grid-template-columns:repeat(7,1fr)">
+    <div class="step"><span>01</span><b>Visibilidade</b></div>
+    <div class="step"><span>02</span><b>Procura</b></div>
+    <div class="step"><span>03</span><b>Atendimento virtual</b></div>
+    <div class="step"><span>04</span><b>Visita presencial</b></div>
+    <div class="step"><span>05</span><b>Negociação</b></div>
+    <div class="step hi"><span>06</span><b>Matrícula</b></div>
+    <div class="step hi"><span>07</span><b>Fidelização</b></div>
+  </div>
+  <style>
+    .step{padding:28px 28px 0 0;border-top:2px solid var(--preto);position:relative}
+    .step span{display:block;font-weight:900;font-size:60px;letter-spacing:-.05em;line-height:1;color:var(--prata)}
+    .step b{display:block;margin-top:22px;font-weight:800;font-size:31px;letter-spacing:-.02em;line-height:1.12}
+    .step::after{content:"";position:absolute;top:-9px;right:0;width:16px;height:16px;border-top:2px solid var(--preto);border-right:2px solid var(--preto);transform:rotate(45deg);background:transparent}
+    .step:nth-child(5)::after{display:none}
+    .step.hi{border-top-color:var(--branco);color:var(--branco);padding-left:20px}
+    .step.hi span{color:var(--branco)}
+    .step.hi b{font-size:34px}
+    .step.hi:first-of-type{}
+    .step.hi::after{border-color:var(--branco)}
+    .step:last-child::after{display:none}
+  </style>
+  <div class="ft"><span>Escola Estruturada™ · Jurídico + Gestão Escolar</span><span class="pn cl">03</span></div>
+</section>
+
+<!-- 04 DIAGNÓSTICO -->
+<section class="slide">
+  <div class="eb">Diagnóstico · Hipóteses</div>
+  <h2 class="t" style="position:absolute;left:var(--mx);top:160px;font-size:110px">onde está o problema?</h2>
+  <div style="position:absolute;left:var(--mx);right:var(--mx);top:390px;display:grid;grid-template-columns:1fr 1fr;gap:56px 90px">
+    <div class="hip"><span class="cap">Hipótese 01</span><b>Não existe procura?</b><p>Investigue sua visibilidade.</p></div>
+    <div class="hip"><span class="cap">Hipótese 02</span><b>Chamam no WhatsApp, mas não visitam?</b><p>Avalie o atendimento virtual.</p></div>
+    <div class="hip"><span class="cap">Hipótese 03</span><b>Visitam, mas não matriculam?</b><p>Avalie a estrutura, o atendimento, a proposta e a percepção de valor.</p></div>
+    <div class="hip"><span class="cap">Hipótese 04</span><b>Matriculam, mas não permanecem?</b><p>Avalie a experiência e a entrega.</p></div>
+  </div>
+  <style>
+    .hip{border-top:2px solid var(--preto);padding-top:22px}
+    .hip .cap{font-size:18px}
+    .hip b{display:block;margin-top:14px;font-weight:900;font-size:36px;letter-spacing:-.01em;line-height:1.1;text-transform:uppercase}
+    .hip p{margin-top:14px;font-weight:500;font-size:32px;line-height:1.3;color:var(--txt)}
+  </style>
+  <div class="ft"><span>Escola Estruturada™ · Jurídico + Gestão Escolar</span><span class="pn">04</span></div>
+</section>
+
+<!-- 05 ATENDIMENTO VIRTUAL -->
+<section class="slide">
+  <div class="eb">Atendimento virtual</div>
+  <h2 class="t" style="position:absolute;left:var(--mx);top:160px;width:1500px;font-size:100px">atender não é simplesmente responder.</h2>
+  <div class="panel" style="left:960px;right:0;top:420px;bottom:0"></div>
+  <div style="position:absolute;left:var(--mx);top:500px;width:720px">
+    <div class="cap">Atendimento passivo</div>
+    <p style="margin-top:30px;font-weight:600;font-size:44px;line-height:1.25;color:var(--cinza)">“Olá! Segue nossa tabela de valores.”</p>
+  </div>
+  <div style="position:absolute;left:1040px;top:500px;width:760px;color:#fff">
+    <div class="cap" style="color:var(--prata)">Atendimento estratégico</div>
+    <p style="margin-top:30px;font-weight:600;font-size:40px;line-height:1.28">“Olá! Qual é a idade da criança? Me conta um pouquinho sobre o que vocês estão buscando em uma escola.”</p>
+    <p style="margin-top:44px;padding-top:26px;border-top:1px solid #4a4c50;font-weight:800;font-size:32px;line-height:1.25;color:var(--prata)">O atendimento precisa conduzir a família ao próximo passo.</p>
+  </div>
+  <div class="ft"><span>Escola Estruturada™ · Jurídico + Gestão Escolar</span><span class="pn cl">05</span></div>
+</section>
+
+<!-- 06 VISITA -->
+<section class="slide">
+  <div class="eb">Atendimento presencial</div>
+  <h2 class="t" style="position:absolute;left:var(--mx);top:170px;width:720px;font-size:100px">a visita não é um passeio pela escola.</h2>
+  <p class="body" style="position:absolute;left:var(--mx);top:690px;width:640px;color:var(--txt)">É uma oportunidade de construir confiança e demonstrar valor.</p>
+  <ol class="lista" style="position:absolute;left:940px;right:var(--mx);top:190px">
+    <li><span>01</span>Conheça as necessidades da família.</li>
+    <li><span>02</span>Apresente seus diferenciais.</li>
+    <li><span>03</span>Demonstre intencionalidade pedagógica.</li>
+    <li><span>04</span>Conduza a negociação.</li>
+    <li><span>05</span>Faça o acompanhamento.</li>
+  </ol>
+  <style>
+    .lista{list-style:none}
+    .lista li{display:grid;grid-template-columns:110px 1fr;align-items:baseline;padding:30px 0 32px;border-top:2px solid var(--preto);font-weight:700;font-size:40px;letter-spacing:-.02em;line-height:1.15}
+    .lista li span{font-weight:900;font-size:40px;letter-spacing:-.04em;color:var(--prata)}
+  </style>
+  <div class="ft"><span>Escola Estruturada™ · Jurídico + Gestão Escolar</span><span class="pn">06</span></div>
+</section>
+
+<!-- 07 KIT -->
+<section class="slide">
+  <div class="eb">Ferramentas de gestão</div>
+  <h2 class="t" style="position:absolute;left:var(--mx);top:170px;width:820px;font-size:84px">o atendimento da sua escola tem um padrão ou <span class="s">depende de quem atende?</span></h2>
+  <p style="position:absolute;left:var(--mx);top:760px;width:720px;font-weight:800;font-size:36px;line-height:1.25;letter-spacing:-.01em">Documentos organizam processos. <span style="color:var(--cinza)">Treinamento garante a execução.</span></p>
+  <div class="panel" style="left:1040px;right:0;top:0;bottom:0"></div>
+  <div class="cap" style="position:absolute;left:1120px;top:84px;color:var(--prata)">Kit de Matrículas</div>
+  <ol class="lista dk" style="position:absolute;left:1120px;right:var(--mx);top:190px">
+    <li><span>01</span>Script de atendimento virtual</li>
+    <li><span>02</span>Roteiro de visita presencial</li>
+    <li><span>03</span>Ficha de atendimento</li>
+    <li><span>04</span>Controle de interessados</li>
+    <li><span>05</span>Mensagens de acompanhamento</li>
+  </ol>
+  <style>.lista.dk li{border-top-color:#4a4c50;color:#fff;font-size:38px}.lista.dk li span{color:var(--cinza)}</style>
+  <div class="ft"><span>Escola Estruturada™ · Jurídico + Gestão Escolar</span><span class="pn cl">07</span></div>
+</section>
+
+<!-- 08 FIDELIZAÇÃO -->
+<section class="slide dark">
+  <div class="eb">Fidelização</div>
+  <h2 class="t" style="position:absolute;left:var(--mx);top:270px;width:1640px;font-size:130px">a família assinou o contrato. <span class="s">o seu trabalho de fidelização está apenas começando.</span></h2>
+  <div class="ft"><span>Escola Estruturada™ · Jurídico + Gestão Escolar</span><span class="pn">08</span></div>
+</section>
+
+<!-- 09 PÓS-MATRÍCULA -->
+<section class="slide">
+  <div class="eb">Pós-matrícula</div>
+  <h2 class="t" style="position:absolute;left:var(--mx);top:170px;font-size:110px">o que acontece depois do SIM?</h2>
+  <div style="position:absolute;left:var(--mx);right:var(--mx);top:430px;display:grid;grid-template-columns:repeat(3,1fr);gap:70px">
+    <div class="col3"><div class="num" style="font-size:200px">01</div><b>Manual da Família</b><p>Alinhamento de expectativas.</p></div>
+    <div class="col3"><div class="num" style="font-size:200px">02</div><b>Guia de Perguntas Frequentes</b><p>Antecipação de dúvidas.</p></div>
+    <div class="col3"><div class="num" style="font-size:200px">03</div><b>Boas-vindas</b><p>Acolhimento e orientação.</p></div>
+  </div>
+  <style>
+    .col3{border-top:2px solid var(--preto);padding-top:36px}
+    .col3 b{display:block;margin-top:40px;font-weight:900;font-size:34px;line-height:1.1;text-transform:uppercase;letter-spacing:-.005em}
+    .col3 p{margin-top:16px;font-weight:500;font-size:34px;line-height:1.3;color:var(--txt)}
+  </style>
+  <div class="ft"><span>Escola Estruturada™ · Jurídico + Gestão Escolar</span><span class="pn">09</span></div>
+</section>
+
+<!-- 10 COMUNICAÇÃO PREVENTIVA -->
+<section class="slide">
+  <div class="eb">Comunicação preventiva</div>
+  <h2 class="t" style="position:absolute;left:var(--mx);top:160px;width:1500px;font-size:104px">não espere o problema acontecer para <span class="s">começar a orientar.</span></h2>
+  <div style="position:absolute;left:var(--mx);right:var(--mx);top:520px;display:grid;grid-template-columns:repeat(4,1fr);gap:34px 40px">
+    <div class="tag">Horários</div><div class="tag">Adaptação</div><div class="tag">Alimentação</div><div class="tag">Medicamentos</div>
+    <div class="tag">Férias</div><div class="tag">Comunicação</div><div class="tag">Rotina escolar</div>
+  </div>
+  <style>.tag{border-top:2px solid var(--preto);padding-top:18px;font-weight:800;font-size:40px;letter-spacing:-.02em}</style>
+  <div class="panel" style="left:0;right:0;top:850px;bottom:0"></div>
+  <p style="position:absolute;left:var(--mx);top:900px;font-weight:800;font-size:38px;letter-spacing:-.015em;color:#fff">Orientações claras reduzem <span style="color:var(--prata)">dúvidas, retrabalho e conflitos.</span></p>
+  <div class="ft" style="bottom:28px"><span></span><span class="pn cl">10</span></div>
+</section>
+
+<!-- 11 NEGOCIAÇÃO -->
+<section class="slide dark">
+  <div class="eb">Negociação e descontos</div>
+  <h2 class="t" style="position:absolute;left:var(--mx);top:290px;width:1680px;font-size:116px">você sabe quanto pode dar de desconto ou negocia de acordo com o seu <span class="s">medo de perder o aluno?</span></h2>
+  <div class="ft"><span>Escola Estruturada™ · Jurídico + Gestão Escolar</span><span class="pn">11</span></div>
+</section>
+
+<!-- 12 PRECIFICAÇÃO -->
+<section class="slide">
+  <div class="eb">Precificação</div>
+  <h2 class="t" style="position:absolute;left:var(--mx);top:160px;width:1450px;font-size:100px">seu preço não pode nascer da tabela do concorrente.</h2>
+  <div style="position:absolute;left:var(--mx);right:var(--mx);top:470px;display:grid;grid-template-columns:repeat(5,1fr);gap:40px">
+    <div class="pc"><div class="num" style="font-size:96px">01</div><b>Custos fixos e variáveis</b></div>
+    <div class="pc"><div class="num" style="font-size:96px">02</div><b>Impostos e inadimplência prevista</b></div>
+    <div class="pc"><div class="num" style="font-size:96px">03</div><b>Investimentos necessários</b></div>
+    <div class="pc"><div class="num" style="font-size:96px">04</div><b>Ocupação realista</b></div>
+    <div class="pc"><div class="num" style="font-size:96px">05</div><b>Margem de lucro</b></div>
+  </div>
+  <style>.pc{border-top:2px solid var(--preto);padding-top:28px}.pc b{display:block;margin-top:30px;font-weight:800;font-size:33px;letter-spacing:-.02em;line-height:1.15}</style>
+  <p style="position:absolute;left:var(--mx);top:850px;width:1300px;font-weight:600;font-size:36px;line-height:1.3">Antes de definir o desconto, conheça o seu <b style="font-weight:900">preço mínimo sustentável.</b></p>
+  <div class="ft"><span>Escola Estruturada™ · Jurídico + Gestão Escolar</span><span class="pn">12</span></div>
+</section>
+
+<!-- 13 IMPACTO FINANCEIRO -->
+<section class="slide">
+  <div class="eb">Impacto financeiro</div>
+  <h2 class="t" style="position:absolute;left:var(--mx);top:160px;width:720px;font-size:96px">quanto custa um desconto de 10%?</h2>
+  <div style="position:absolute;left:var(--mx);top:520px;width:720px">
+    <div class="kv"><span>Mensalidade original</span><b>R$ 1.500</b></div>
+    <div class="kv"><span>Mensalidade negociada</span><b>R$ 1.350</b></div>
+    <div class="kv"><span>Desconto mensal por aluno</span><b>R$ 150</b></div>
+    <div class="kv"><span>Alunos beneficiados</span><b>20</b></div>
+  </div>
+  <style>.kv{display:flex;justify-content:space-between;align-items:baseline;gap:20px;padding:20px 0;border-top:1px solid var(--linha)}.kv:last-child{border-bottom:1px solid var(--linha)}.kv span{font-weight:500;font-size:30px;color:var(--txt)}.kv b{font-weight:900;font-size:40px;letter-spacing:-.02em;font-variant-numeric:tabular-nums}</style>
+  <div class="panel" style="left:960px;right:0;top:0;bottom:0"></div>
+  <div class="cap" style="position:absolute;left:1040px;top:84px;color:var(--prata)">Resultado</div>
+  <div style="position:absolute;left:1040px;top:340px;color:#fff;font-weight:900;letter-spacing:-.06em;line-height:.85"><span style="font-size:72px;color:var(--prata);letter-spacing:-.03em;vertical-align:top;position:relative;top:18px;margin-right:14px">R$</span><span style="font-size:196px">36.000</span></div>
+  <p style="position:absolute;left:1040px;top:610px;width:760px;font-weight:700;font-size:42px;letter-spacing:-.015em;line-height:1.2;color:#fff">Redução da receita em 12 meses.</p>
+  <p style="position:absolute;left:1040px;top:720px;font-weight:600;font-size:22px;letter-spacing:.06em;color:var(--cinza)">R$ 150 × 20 alunos × 12 parcelas</p>
+  <p style="position:absolute;left:1040px;bottom:110px;font-weight:600;font-size:20px;letter-spacing:.2em;text-transform:uppercase;color:#6d7076">Simulação considerando 12 parcelas</p>
+  <div class="ft"><span>Escola Estruturada™ · Jurídico + Gestão Escolar</span><span class="pn cl">13</span></div>
+</section>
+
+<!-- 14 POLÍTICA COMERCIAL -->
+<section class="slide">
+  <div class="eb">Política comercial</div>
+  <h2 class="t" style="position:absolute;left:var(--mx);top:160px;width:1500px;font-size:100px">toda escola precisa ter regras para negociar.</h2>
+  <table class="tb" style="position:absolute;left:var(--mx);top:430px;width:1060px">
+    <thead><tr><th>Condição comercial</th><th>Exemplo</th></tr></thead>
+    <tbody>
+      <tr><td>Valor de tabela</td><td>R$ 1.500</td></tr>
+      <tr><td>Desconto para irmãos</td><td>5%</td></tr>
+      <tr><td>Campanha promocional</td><td>8%</td></tr>
+      <tr class="hl"><td>Limite de negociação</td><td>10%</td></tr>
+      <tr class="hl"><td>Valor mínimo negociável</td><td>R$ 1.350</td></tr>
+    </tbody>
+  </table>
+  <style>
+    .tb{border-collapse:collapse;font-variant-numeric:tabular-nums}
+    .tb th{font-weight:700;font-size:20px;letter-spacing:.28em;text-transform:uppercase;color:var(--cinza);text-align:left;padding:0 28px 18px 0;border-bottom:2px solid var(--preto)}
+    .tb th:last-child,.tb td:last-child{text-align:right;padding-right:28px}
+    .tb td{font-weight:500;font-size:34px;padding:20px 28px 20px 0;border-bottom:1px solid var(--linha)}
+    .tb td:last-child{font-weight:800}
+    .tb tr.hl td{background:var(--preto);color:#fff;font-weight:800;border-bottom-color:#3a3b3f}
+    .tb tr.hl td:first-child{padding-left:28px}
+    .tb tr.hl td:last-child{font-weight:900;font-size:38px}
+  </style>
+  <p style="position:absolute;left:1300px;right:var(--mx);top:440px;font-weight:700;font-size:36px;line-height:1.3;letter-spacing:-.01em">Defina critérios, limites, responsáveis pela aprovação e regras de cumulatividade.</p>
+  <p style="position:absolute;left:var(--mx);top:930px;font-weight:500;font-size:22px;color:var(--cinza)">Percentuais ilustrativos. Cada escola deve calcular sua própria margem.</p>
+  <div class="ft"><span>Escola Estruturada™ · Jurídico + Gestão Escolar</span><span class="pn">14</span></div>
+</section>
+
+<!-- 15 NEGOCIAÇÃO SEM CRITÉRIOS -->
+<section class="slide dark">
+  <div class="eb">Negociação sem critérios</div>
+  <h2 class="t" style="position:absolute;left:var(--mx);top:170px;width:780px;font-size:88px">quando cada família tem uma negociação diferente, <span class="s">quem perde é a escola.</span></h2>
+  <ol class="lista dk2" style="position:absolute;left:1000px;right:var(--mx);top:180px">
+    <li><span>01</span>Perda de previsibilidade financeira.</li>
+    <li><span>02</span>Comparações entre famílias.</li>
+    <li><span>03</span>Desvalorização do preço de tabela.</li>
+    <li><span>04</span>Dificuldade nos reajustes.</li>
+    <li><span>05</span>Equipe sem autonomia.</li>
+  </ol>
+  <style>.lista.dk2 li{border-top-color:#3f4145;color:#fff;font-size:36px;padding:26px 0 28px}.lista.dk2 li span{color:var(--cinza);font-size:36px}</style>
+  <p style="position:absolute;left:var(--mx);top:820px;width:760px;font-weight:700;font-size:32px;line-height:1.3;color:var(--prata)">Negociações diferentes podem existir. <span style="color:#fff">O que não pode faltar são critérios.</span></p>
+  <div class="ft"><span>Escola Estruturada™ · Jurídico + Gestão Escolar</span><span class="pn">15</span></div>
+</section>
+
+<!-- 16 NEGOCIAÇÃO NA PRÁTICA -->
+<section class="slide">
+  <div class="eb">Negociação na prática</div>
+  <h2 class="t" style="position:absolute;left:var(--mx);top:160px;width:1560px;font-size:96px">antes de oferecer desconto, descubra a verdadeira objeção.</h2>
+  <div class="panel" style="left:900px;right:0;top:450px;bottom:0"></div>
+  <div style="position:absolute;left:var(--mx);top:520px;width:680px">
+    <div class="cap">Família</div>
+    <p style="margin-top:28px;font-weight:600;font-size:40px;line-height:1.25;color:var(--txt)">“Está muito caro. Vocês conseguem melhorar esse valor?”</p>
+  </div>
+  <div style="position:absolute;left:980px;right:var(--mx);top:520px;color:#fff">
+    <div class="cap" style="color:var(--prata)">Escola</div>
+    <p style="margin-top:28px;font-weight:600;font-size:40px;line-height:1.25">“Além da questão financeira, existe algum outro ponto que esteja impedindo vocês de tomar essa decisão?”</p>
+    <p style="margin-top:44px;font-weight:900;font-size:52px;letter-spacing:-.035em;line-height:1;color:var(--prata)">negocie valor antes de negociar preço.</p>
+  </div>
+  <div class="ft"><span>Escola Estruturada™ · Jurídico + Gestão Escolar</span><span class="pn cl">16</span></div>
+</section>
+
+<!-- 17 VAGAS -->
+<section class="slide dark">
+  <div class="eb">Metas e ocupação</div>
+  <h2 class="t" style="position:absolute;left:var(--mx);top:280px;width:1680px;font-size:126px">como você estabelece uma meta de matrículas se nem sabe <span class="s">quantas vagas possui?</span></h2>
+  <div class="ft"><span>Escola Estruturada™ · Jurídico + Gestão Escolar</span><span class="pn">17</span></div>
+</section>
+
+<!-- 18 MAPA DE VAGAS -->
+<section class="slide">
+  <div class="eb">Mapa de vagas</div>
+  <h2 class="t" style="position:absolute;left:var(--mx);top:150px;width:1200px;font-size:92px">conheça a capacidade da sua escola.</h2>
+  <table class="tb mv" style="position:absolute;left:var(--mx);top:360px;width:1120px">
+    <thead><tr><th>Turma</th><th>Capacidade</th><th>Confirmados</th><th>Vagas livres</th></tr></thead>
+    <tbody>
+      <tr><td>Berçário</td><td>12</td><td>8</td><td>4</td></tr>
+      <tr><td>Infantil 1</td><td>15</td><td>12</td><td>3</td></tr>
+      <tr><td>Infantil 2</td><td>18</td><td>10</td><td>8</td></tr>
+      <tr><td>Infantil 3</td><td>20</td><td>14</td><td>6</td></tr>
+      <tr><td>Infantil 4</td><td>20</td><td>15</td><td>5</td></tr>
+      <tr><td>Infantil 5</td><td>20</td><td>16</td><td>4</td></tr>
+      <tr class="hl"><td>Total</td><td>105</td><td>75</td><td>30</td></tr>
+    </tbody>
+  </table>
+  <style>
+    .mv td,.mv th{text-align:right}
+    .mv td:first-child,.mv th:first-child{text-align:left}
+    .mv td{font-size:30px;padding:13px 28px 13px 0}
+    .mv td:not(:first-child){font-weight:600}
+    .mv td:last-child{font-weight:800}
+    .mv th{font-size:18px;padding-right:28px}
+    .mv tr.hl td{font-size:32px}
+  </style>
+  <div class="panel" style="left:1380px;right:0;top:0;bottom:0"></div>
+  <div style="position:absolute;left:1450px;right:80px;top:300px;color:#fff">
+    <div style="font-weight:900;font-size:140px;letter-spacing:-.06em;line-height:.85">71,4%</div>
+    <div class="cap" style="margin-top:22px;color:var(--prata)">de ocupação</div>
+    <div style="margin-top:90px;font-weight:900;font-size:140px;letter-spacing:-.06em;line-height:.85">30</div>
+    <div class="cap" style="margin-top:22px;color:var(--prata)">vagas disponíveis</div>
+  </div>
+  <p style="position:absolute;left:var(--mx);top:940px;font-weight:500;font-size:24px;color:var(--cinza)">Organize também por turno e modalidade de atendimento.</p>
+  <div class="ft"><span></span><span class="pn cl">18</span></div>
+</section>
+
+<!-- 19 DIRECIONAMENTO -->
+<section class="slide">
+  <div class="eb">Direcionamento estratégico</div>
+  <h2 class="t" style="position:absolute;left:var(--mx);top:160px;width:1500px;font-size:92px">nem todas as turmas precisam do mesmo esforço comercial.</h2>
+  <div class="bars" style="position:absolute;left:var(--mx);top:440px;width:1080px">
+    <div class="br"><span>Berçário</span><div class="bw"><i style="width:39.00%"></i><em>4 vagas</em></div></div>
+    <div class="br"><span>Infantil 1</span><div class="bw"><i style="width:29.25%"></i><em>3 vagas</em></div></div>
+    <div class="br hi"><span>Infantil 2</span><div class="bw"><i style="width:78.00%"></i><em>8 vagas</em></div></div>
+    <div class="br"><span>Infantil 3</span><div class="bw"><i style="width:58.50%"></i><em>6 vagas</em></div></div>
+    <div class="br"><span>Infantil 4</span><div class="bw"><i style="width:48.75%"></i><em>5 vagas</em></div></div>
+    <div class="br"><span>Infantil 5</span><div class="bw"><i style="width:39.00%"></i><em>4 vagas</em></div></div>
+  </div>
+  <style>
+    .br{display:grid;grid-template-columns:200px 1fr;align-items:center;height:76px}
+    .br span{font-weight:700;font-size:28px}
+    .bw{display:flex;align-items:center;gap:22px}
+    .br i{display:block;height:46px;background:var(--prata)}
+    .br em{font-style:normal;font-weight:700;font-size:26px;color:var(--cinza);white-space:nowrap}
+    .br.hi span{font-weight:900}
+    .br.hi i{background:var(--preto)}
+    .br.hi em{color:var(--preto);font-weight:900}
+  </style>
+  <div style="position:absolute;left:1340px;right:var(--mx);top:470px;border-top:2px solid var(--preto);padding-top:30px">
+    <p style="font-weight:900;font-size:64px;letter-spacing:-.04em;line-height:.98">onde você deve concentrar sua divulgação?</p>
+  </div>
+  <div class="ft"><span>Escola Estruturada™ · Jurídico + Gestão Escolar</span><span class="pn">19</span></div>
+</section>
+
+<!-- 20 METAS -->
+<section class="slide">
+  <div class="eb">Metas comerciais · Exemplo ilustrativo</div>
+  <h2 class="t" style="position:absolute;left:var(--mx);top:160px;font-size:100px">transforme sua meta em ações.</h2>
+  <div style="position:absolute;left:var(--mx);right:var(--mx);top:380px;display:grid;grid-template-columns:1fr 200px 1fr 200px 1fr;align-items:end">
+    <div class="met"><div class="mn">150</div><div class="cap">Contatos</div></div>
+    <div class="cv"><b>40%</b><span>contatos em visitas</span></div>
+    <div class="met"><div class="mn">60</div><div class="cap">Visitas</div></div>
+    <div class="cv"><b>50%</b><span>visitas em matrículas</span></div>
+    <div class="met fim"><div class="mn">30</div><div class="cap">Matrículas</div></div>
+  </div>
+  <style>
+    .met{border-top:2px solid var(--preto);padding-top:26px}
+    .met .mn{font-weight:900;font-size:220px;letter-spacing:-.04em;line-height:.8}
+    .met .cap{margin-top:26px;color:var(--preto);font-weight:800}
+    .met.fim{background:var(--preto);color:#fff;padding:26px 30px 30px;border-top-color:var(--preto)}
+    .met.fim .cap{color:var(--prata)}
+    .cv{align-self:center;text-align:center;padding:0 16px;position:relative;top:-30px}
+    .cv b{display:block;font-weight:900;font-size:40px;letter-spacing:-.03em}
+    .cv span{display:block;margin-top:6px;font-weight:600;font-size:17px;letter-spacing:.06em;color:var(--cinza);line-height:1.3}
+    .cv::before{content:"";display:block;height:2px;background:var(--prata);margin:0 0 16px}
+  </style>
+  <p style="position:absolute;left:var(--mx);top:860px;width:1400px;font-weight:700;font-size:38px;letter-spacing:-.015em">O que precisa acontecer <span style="font-weight:900">semanalmente</span> para alcançar sua meta?</p>
+  <div class="ft"><span>Escola Estruturada™ · Jurídico + Gestão Escolar</span><span class="pn">20</span></div>
+</section>
+
+<!-- 21 FORMALIZAÇÃO -->
+<section class="slide dark">
+  <div class="eb">Contratos e formalização</div>
+  <h2 class="t" style="position:absolute;left:var(--mx);top:280px;width:1680px;font-size:116px">a família disse que vai matricular. <span class="s">isso não significa que você pode parar de acompanhar a matrícula.</span></h2>
+  <div class="ft"><span>Escola Estruturada™ · Jurídico + Gestão Escolar</span><span class="pn">21</span></div>
+</section>
+
+<!-- 22 FLUXO ADMINISTRATIVO -->
+<section class="slide">
+  <div class="eb">Fluxo administrativo</div>
+  <h2 class="t" style="position:absolute;left:var(--mx);top:160px;font-size:100px">padronize a formalização da matrícula.</h2>
+  <div style="position:absolute;left:var(--mx);right:var(--mx);top:420px;display:grid;grid-template-columns:repeat(4,1fr);gap:56px 40px">
+    <div class="fx"><span>01</span><b>Conferência da vaga</b></div>
+    <div class="fx"><span>02</span><b>Registro da negociação</b></div>
+    <div class="fx"><span>03</span><b>Cadastro e documentação</b></div>
+    <div class="fx"><span>04</span><b>Contrato e acompanhamento da assinatura</b></div>
+    <div class="fx"><span>05</span><b>Conferência financeira</b></div>
+    <div class="fx"><span>06</span><b>Atualização do controle de vagas</b></div>
+    <div class="fx fim"><span>07</span><b>Acolhimento da família</b></div>
+  </div>
+  <style>
+    .fx{border-top:2px solid var(--preto);padding-top:22px;min-height:230px}
+    .fx span{display:block;font-weight:900;font-size:76px;letter-spacing:-.06em;line-height:.85;color:var(--prata)}
+    .fx b{display:block;margin-top:22px;font-weight:800;font-size:34px;letter-spacing:-.02em;line-height:1.15}
+    .fx.fim{background:var(--preto);color:#fff;padding:22px 26px 26px}
+    .fx.fim span{color:var(--prata)}
+  </style>
+  <div class="ft"><span>Escola Estruturada™ · Jurídico + Gestão Escolar</span><span class="pn">22</span></div>
+</section>
+
+<!-- 23 INTEGRAÇÃO -->
+<section class="slide">
+  <div class="panel" style="left:0;top:0;bottom:0;width:640px"></div>
+  <div class="eb" style="color:var(--prata)">Integração dos setores</div>
+  <div style="position:absolute;left:var(--mx);top:300px;width:440px;color:#fff">
+    <div class="cap" style="color:var(--prata)">Exemplo de negociação</div>
+    <div style="margin-top:34px;font-weight:900;font-size:76px;letter-spacing:-.05em;line-height:.9">R$ 1.350</div>
+    <div style="margin-top:8px;font-weight:600;font-size:24px;color:var(--prata)">mensalidade</div>
+    <div style="margin-top:40px;padding-top:26px;border-top:1px solid #4a4c50;font-weight:700;font-size:34px;line-height:1.35">7h às 17h<br>Alimentação inclusa</div>
+  </div>
+  <h2 class="t" style="position:absolute;left:740px;top:150px;width:1060px;font-size:84px">a informação precisa circular dentro da escola.</h2>
+  <div style="position:absolute;left:640px;width:100px;top:521px;border-top:2px solid var(--preto)"></div>
+  <div style="position:absolute;left:740px;right:var(--mx);top:520px;display:grid;grid-template-columns:repeat(4,1fr);gap:0">
+    <div class="sx"><span class="cap">Secretaria</span><b>Cadastro correto.</b></div>
+    <div class="sx"><span class="cap">Financeiro</span><b>Cobrança correta.</b></div>
+    <div class="sx"><span class="cap">Contrato</span><b>Condições registradas.</b></div>
+    <div class="sx"><span class="cap">Pedagógico</span><b>Atendimento correto.</b></div>
+  </div>
+  <style>
+    .sx{border-top:2px solid var(--preto);padding:26px 26px 0 0;position:relative}
+    .sx::before{content:"";position:absolute;left:0;top:-9px;width:16px;height:16px;background:var(--preto)}
+    .sx .cap{display:block;margin-top:12px;color:var(--preto);font-weight:800;font-size:19px}
+    .sx b{display:block;margin-top:16px;font-weight:800;font-size:32px;letter-spacing:-.02em;line-height:1.15}
+  </style>
+  <p style="position:absolute;left:740px;right:var(--mx);top:800px;font-weight:700;font-size:36px;letter-spacing:-.015em;line-height:1.28">O que foi vendido precisa ser <b style="font-weight:900">contratado, cobrado e entregue</b> corretamente.</p>
+  <div class="ft" style="left:740px"><span>Escola Estruturada™ · Jurídico + Gestão Escolar</span><span class="pn">23</span></div>
+</section>
+
+<!-- 24 AUTODIAGNÓSTICO -->
+<section class="slide">
+  <div class="eb">Hora de aplicar</div>
+  <h2 class="t" style="position:absolute;left:var(--mx);top:160px;width:1500px;font-size:96px">o que você precisa estruturar na sua escola?</h2>
+  <ul class="ck" style="position:absolute;left:var(--mx);right:var(--mx);top:420px;display:grid;grid-template-columns:1fr 1fr;gap:0 90px;grid-auto-flow:column;grid-template-rows:repeat(4,auto)">
+    <li>Padronização do atendimento.</li>
+    <li>Acompanhamento dos interessados.</li>
+    <li>Manual da família e guia de perguntas frequentes.</li>
+    <li>Política de negociação.</li>
+    <li>Margem de desconto.</li>
+    <li>Mapa de vagas.</li>
+    <li>Meta de matrículas.</li>
+    <li>Controle de formalização.</li>
+  </ul>
+  <style>
+    .ck{list-style:none}
+    .ck li{display:grid;grid-template-columns:62px 1fr;align-items:center;min-height:96px;border-top:1px solid var(--linha);font-weight:700;font-size:33px;letter-spacing:-.015em;line-height:1.15}
+    .ck li::before{content:"";width:32px;height:32px;border:3px solid var(--preto)}
+  </style>
+  <div class="panel" style="left:0;right:0;top:850px;bottom:0"></div>
+  <p style="position:absolute;left:var(--mx);top:900px;font-weight:800;font-size:38px;letter-spacing:-.015em;color:#fff">Escolha <span style="color:var(--prata)">três prioridades</span> para implementar nesta semana.</p>
+  <div class="ft" style="bottom:28px"><span></span><span class="pn cl">24</span></div>
+</section>
+
+<!-- 25 ENCERRAMENTO -->
+<section class="slide dark">
+  <h2 class="t" style="position:absolute;left:var(--mx);top:150px;width:1680px;font-size:108px">a excelência de uma escola também está naquilo que acontece <span class="s">antes de o aluno entrar na sala de aula.</span></h2>
+  <p style="position:absolute;left:var(--mx);top:700px;font-weight:700;font-size:40px;letter-spacing:-.015em;color:#fff">Menos improviso. <span style="color:var(--prata)">Mais critérios, processos e gestão.</span></p>
+  <div style="position:absolute;left:var(--mx);right:var(--mx);top:850px;border-top:1px solid #4a4c50;padding-top:34px;display:flex;justify-content:space-between;align-items:baseline">
+    <div style="font-weight:900;font-size:44px;letter-spacing:-.04em">escola estruturada<sup style="font-size:18px;font-weight:600;letter-spacing:0;vertical-align:top;position:relative;top:6px">™</sup></div>
+    <div style="text-align:right"><span style="font-weight:800;font-size:30px">Eduarda de Paula</span><span style="margin-left:24px;font-weight:600;font-size:26px;color:var(--prata)">@nasaladadiretora</span></div>
+  </div>
+</section>
+
+</div></div>
+
+<div id="ui" aria-label="Navegação">
+  <button id="prev" title="Anterior (←)" aria-label="Slide anterior">‹</button>
+  <span id="count">1 / 25</span>
+  <button id="next" title="Próximo (→)" aria-label="Próximo slide">›</button>
+  <button id="fs" title="Tela cheia (F)" aria-label="Tela cheia">⤢</button>
+</div>
+
+<script>
+(function(){
+  const deck=document.getElementById('deck'), slides=[...document.querySelectorAll('.slide')];
+  const count=document.getElementById('count');
+  let cur=0;
+  function fit(){const s=Math.min(innerWidth/1920,innerHeight/1080);deck.style.transform='scale('+s+')';}
+  function show(n){cur=Math.max(0,Math.min(slides.length-1,n));slides.forEach((s,i)=>s.classList.toggle('on',i===cur));count.textContent=(cur+1)+' / '+slides.length;try{history.replaceState(null,'','#'+(cur+1))}catch(e){}}
+  addEventListener('resize',fit);
+  addEventListener('keydown',e=>{
+    if(['ArrowRight','PageDown',' ','Enter'].includes(e.key)){e.preventDefault();show(cur+1);}
+    else if(['ArrowLeft','PageUp','Backspace'].includes(e.key)){e.preventDefault();show(cur-1);}
+    else if(e.key==='Home')show(0); else if(e.key==='End')show(slides.length-1);
+    else if(e.key==='f'||e.key==='F')toggleFs();
+  });
+  function toggleFs(){try{document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen().catch(()=>{});}catch(e){}}
+  document.getElementById('prev').onclick=()=>show(cur-1);
+  document.getElementById('next').onclick=()=>show(cur+1);
+  document.getElementById('fs').onclick=toggleFs;
+  document.getElementById('stage').addEventListener('click',e=>{ if(e.clientX>innerWidth*0.5) show(cur+1); else show(cur-1); });
+  const h=parseInt((location.hash||'').slice(1),10);
+  fit(); show(isNaN(h)?0:h-1);
+  window.addEventListener('beforeprint',()=>slides.forEach(s=>s.classList.add('on')));
+  window.addEventListener('afterprint',()=>show(cur));
+})();
+</script>
+</body>
+</html>
