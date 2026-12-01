@@ -745,22 +745,22 @@ paginas.push(pag("impar", `
 (function () {
   function campoFin(tipo, placeholder) {
     fieldSeq++;
-    return `<input type="text" class="campo campo-input fin-input" data-field="f${fieldSeq}" data-fin="${tipo}" style="display:block; width:100%; height:4.6mm; text-align:center; font-size:2.9mm;" placeholder="${placeholder || "R$ 0,00"}">`;
+    return `<input type="text" class="campo campo-input fin-input" data-field="f${fieldSeq}" data-fin="${tipo}" style="display:block; width:100%; height:3.8mm; text-align:center; font-size:2.8mm;" placeholder="${placeholder || "R$ 0,00"}">`;
   }
   const linhasFin = MESES.map((m, i) => `<tr class="fin-row" style="background:${i % 2 ? "#FBF6EF" : "transparent"};">
-      <td class="corpo-medium" style="padding:.6mm 1.6mm; border-bottom:.3mm solid var(--linha); font-size:2.9mm;">${m}</td>
-      <td style="padding:.6mm 1mm; border-bottom:.3mm solid var(--linha);">${campoFin("prevista")}</td>
-      <td style="padding:.6mm 1mm; border-bottom:.3mm solid var(--linha);">${campoFin("realizada")}</td>
-      <td style="padding:.6mm 1mm; border-bottom:.3mm solid var(--linha);">${campoFin("despesa")}</td>
-      <td style="padding:.6mm 1mm; border-bottom:.3mm solid var(--linha); background:#E2EDEB; text-align:center; font-size:2.9mm; font-weight:700; color:var(--verde);" class="fin-resultado">R$ 0,00</td>
+      <td class="corpo-medium" style="padding:.4mm 1.6mm; border-bottom:.3mm solid var(--linha); font-size:2.8mm;">${m}</td>
+      <td style="padding:.4mm 1mm; border-bottom:.3mm solid var(--linha);">${campoFin("prevista")}</td>
+      <td style="padding:.4mm 1mm; border-bottom:.3mm solid var(--linha);">${campoFin("realizada")}</td>
+      <td style="padding:.4mm 1mm; border-bottom:.3mm solid var(--linha);">${campoFin("despesa")}</td>
+      <td style="padding:.4mm 1mm; border-bottom:.3mm solid var(--linha); background:#E2EDEB; text-align:center; font-size:2.8mm; font-weight:700; color:var(--verde);" class="fin-resultado"></td>
     </tr>`).join("");
   const quadroPrioridade = (cor, bg, titulo, nLinhas) => `<div style="flex:1; background:${bg}; border-radius:2.8mm; padding:2.4mm 3mm; display:flex; flex-direction:column;"><p class="corpo-medium" style="color:${cor}; margin-bottom:1.2mm; font-size:3.3mm; flex:none;">${titulo}</p><div style="display:flex; flex-direction:column; gap:1mm;">${[...Array(nLinhas)].map(() => campo("display:block; width:100%; height:5mm; background:transparent;")).join("")}</div></div>`;
   paginas.push(pag("par", `
   <div style="display:flex; flex-direction:column; height:100%;">
     <div class="titulo-secao" style="color:var(--laranja); margin-bottom:1.6mm; flex:none;">Planejamento<br>financeiro anual</div>
-    <p class="corpo" style="max-width:178mm; margin-bottom:2mm; flex:none;">Uma escola financeiramente saudável consegue investir, crescer e oferecer melhores condições de trabalho e atendimento. Planejar as finanças é uma responsabilidade estratégica da direção.</p>
-    <div class="legenda" style="color:var(--laranja); margin-bottom:1.2mm; flex:none;">Meus objetivos financeiros</div>
-    <div style="display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:2mm; margin-bottom:2.4mm; flex:none;">
+    <p class="corpo" style="max-width:178mm; margin-bottom:1.4mm; flex:none;">Uma escola financeiramente saudável consegue investir, crescer e oferecer melhores condições de trabalho e atendimento. Planejar as finanças é uma responsabilidade estratégica da direção.</p>
+    <div class="legenda" style="color:var(--laranja); margin-bottom:1mm; flex:none;">Meus objetivos financeiros</div>
+    <div style="display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:1.6mm; margin-bottom:1.8mm; flex:none;">
       ${quadroIndicador("Meta de faturamento mensal", "var(--laranja)", "#FDEDDF", "R$")}
       ${quadroIndicador("Meta de faturamento anual", "var(--verde)", "#E2EDEB", "R$")}
       ${quadroIndicador("Limite de despesas mensais", "var(--vinho)", "#F4E6EE", "R$")}
@@ -768,28 +768,28 @@ paginas.push(pag("impar", `
       ${quadroIndicador("Meta de inadimplência", "var(--coral)", "#FDE3DE", "%")}
       ${quadroIndicador("Margem de resultado desejada", "var(--verde)", "var(--bege)", "%")}
     </div>
-    <div class="legenda" style="color:var(--verde); margin-bottom:.8mm; flex:none;">Acompanhamento financeiro anual</div>
+    <div class="legenda" style="color:var(--verde); margin-bottom:.6mm; flex:none;">Acompanhamento financeiro anual</div>
     <div style="flex:none;">
       <table style="width:100%; border-collapse:collapse;">
         <thead><tr style="background:var(--verde);">
-          <td class="legenda" style="color:#fff; padding:1mm 1.6mm;">Mês</td>
-          <td class="legenda" style="color:#fff; padding:1mm; text-align:center;">Receita prevista</td>
-          <td class="legenda" style="color:#fff; padding:1mm; text-align:center;">Receita realizada</td>
-          <td class="legenda" style="color:#fff; padding:1mm; text-align:center;">Despesas</td>
-          <td class="legenda" style="color:#fff; padding:1mm; text-align:center;">Resultado</td>
+          <td class="legenda" style="color:#fff; padding:.8mm 1.6mm;">Mês</td>
+          <td class="legenda" style="color:#fff; padding:.8mm; text-align:center;">Receita prevista</td>
+          <td class="legenda" style="color:#fff; padding:.8mm; text-align:center;">Receita realizada</td>
+          <td class="legenda" style="color:#fff; padding:.8mm; text-align:center;">Despesas</td>
+          <td class="legenda" style="color:#fff; padding:.8mm; text-align:center;">Resultado</td>
         </tr></thead>
         <tbody>${linhasFin}
         <tr class="fin-total-row" style="background:var(--laranja);">
-          <td class="corpo-medium" style="color:#fff; padding:1mm 1.6mm; font-size:2.9mm; font-weight:800;">TOTAL</td>
-          <td class="fin-total" data-fin="prevista" style="color:#fff; padding:1mm; text-align:center; font-size:2.8mm; font-weight:700;">R$ 0,00</td>
-          <td class="fin-total" data-fin="realizada" style="color:#fff; padding:1mm; text-align:center; font-size:2.8mm; font-weight:700;">R$ 0,00</td>
-          <td class="fin-total" data-fin="despesa" style="color:#fff; padding:1mm; text-align:center; font-size:2.8mm; font-weight:700;">R$ 0,00</td>
-          <td class="fin-resultado-total" style="color:#fff; padding:1mm; text-align:center; font-size:2.8mm; font-weight:800;">R$ 0,00</td>
+          <td class="corpo-medium" style="color:#fff; padding:.8mm 1.6mm; font-size:2.9mm; font-weight:800;">TOTAL</td>
+          <td class="fin-total" data-fin="prevista" style="color:#fff; padding:.8mm; text-align:center; font-size:2.8mm; font-weight:700;"></td>
+          <td class="fin-total" data-fin="realizada" style="color:#fff; padding:.8mm; text-align:center; font-size:2.8mm; font-weight:700;"></td>
+          <td class="fin-total" data-fin="despesa" style="color:#fff; padding:.8mm; text-align:center; font-size:2.8mm; font-weight:700;"></td>
+          <td class="fin-resultado-total" style="color:#fff; padding:.8mm; text-align:center; font-size:2.8mm; font-weight:800;"></td>
         </tr>
         </tbody>
       </table>
     </div>
-    <div style="display:flex; gap:6mm; margin-top:2.6mm; flex:none;">
+    <div style="display:flex; gap:6mm; margin-top:1.6mm; flex:none;">
       ${quadroPrioridade("var(--coral)", "#FDE3DE", "Minha principal prioridade financeira em 2027:", 2)}
       ${quadroPrioridade("var(--rosa)", "#F8E3EF", "O que preciso deixar de fazer para alcançá-la:", 2)}
     </div>
