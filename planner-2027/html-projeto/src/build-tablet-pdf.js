@@ -44,6 +44,12 @@ async function getIndiceRects() {
   const browser = await chromium.launch();
   const page = await browser.newPage();
   await page.goto("file://" + INDICE_HTML, { waitUntil: "load" });
+  // crítico: o projeto tem uma regra "@media print{ .pagina{ display:block !important } }"
+  // (styles/print.css) que só vale na hora de gerar PDF de verdade (page.pdf() sempre
+  // renderiza em mídia "print"). Sem emular isso aqui, medimos a posição dos links
+  // no layout de TELA (.pagina em display:flex) em vez do layout real do PDF —
+  // e os retângulos clicáveis saem desalinhados do texto.
+  await page.emulateMedia({ media: "print" });
   await page.evaluate(() => document.fonts.ready);
   const rects = await page.evaluate(() => {
     const out = {};
