@@ -1,0 +1,253 @@
+@font-face {
+  font-family: "Montserrat";
+  src: url("/fonts/Montserrat-Variable.woff2") format("woff2");
+  font-weight: 300 800;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  --branco: #ffffff;
+  --vinho: #731c50;
+  --rosa: #d33683;
+  --coral: #f26b78;
+  --laranja: #ed8749;
+  --verde: #246b64;
+  --bege: #f5ebdd;
+  --tinta: #2e2420;
+  --linha: #d8c6ae;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background: var(--bege);
+  color: var(--tinta);
+  font-family: "Montserrat", sans-serif;
+  font-weight: 400;
+  line-height: 1.5;
+}
+
+a {
+  color: var(--vinho);
+}
+
+h1,
+h2,
+h3 {
+  font-weight: 800;
+  color: var(--verde);
+  letter-spacing: -0.01em;
+  margin: 0 0 0.4em;
+}
+
+.container {
+  max-width: 1040px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+.card {
+  background: var(--branco);
+  border: 1px solid var(--linha);
+  border-radius: 16px;
+  padding: 28px;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border: none;
+  border-radius: 999px;
+  padding: 12px 24px;
+  font-family: "Montserrat", sans-serif;
+  font-weight: 700;
+  font-size: 0.95rem;
+  cursor: pointer;
+  text-decoration: none;
+  transition: transform 0.1s ease, opacity 0.15s ease;
+}
+.btn:active {
+  transform: scale(0.98);
+}
+.btn-primary {
+  background: var(--verde);
+  color: var(--branco);
+}
+.btn-primary:hover {
+  opacity: 0.92;
+}
+.btn-secondary {
+  background: transparent;
+  color: var(--vinho);
+  border: 1.5px solid var(--vinho);
+}
+.btn-danger {
+  background: var(--coral);
+  color: var(--branco);
+}
+.btn-rosa {
+  background: var(--rosa);
+  color: var(--branco);
+}
+.btn-rosa:hover {
+  opacity: 0.92;
+}
+.btn-laranja {
+  background: var(--laranja);
+  color: var(--branco);
+}
+.btn-laranja:hover {
+  opacity: 0.92;
+}
+.btn-verde-contorno {
+  background: transparent;
+  color: var(--verde);
+  border: 1.5px solid var(--verde);
+}
+.btn-rosa-contorno {
+  background: transparent;
+  color: var(--rosa);
+  border: 1.5px solid var(--rosa);
+}
+
+/* ---- paisleys decorativos (cantos das telas de autenticação) ---- */
+.paisley-canto {
+  position: fixed;
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.9;
+}
+.paisley-canto-superior-esquerdo {
+  top: -40px;
+  left: -40px;
+  width: 220px;
+}
+.paisley-canto-inferior-direito {
+  bottom: -40px;
+  right: -40px;
+  width: 240px;
+}
+@media (max-width: 640px) {
+  .paisley-canto-superior-esquerdo {
+    width: 130px;
+    top: -24px;
+    left: -24px;
+  }
+  .paisley-canto-inferior-direito {
+    width: 140px;
+    bottom: -24px;
+    right: -24px;
+  }
+}
+
+.campo {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 18px;
+}
+.campo label {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--tinta);
+  opacity: 0.75;
+}
+.campo input,
+.campo select {
+  font-family: "Montserrat", sans-serif;
+  font-size: 1rem;
+  padding: 11px 14px;
+  border: 1.5px solid var(--linha);
+  border-radius: 10px;
+  background: var(--branco);
+  color: var(--tinta);
+  outline: none;
+}
+.campo input:focus,
+.campo select:focus {
+  border-color: var(--vinho);
+}
+
+.alerta {
+  border-radius: 10px;
+  padding: 12px 16px;
+  font-size: 0.9rem;
+  margin-bottom: 16px;
+}
+.alerta-erro {
+  background: color-mix(in srgb, var(--coral) 14%, var(--branco));
+  color: var(--vinho);
+  border: 1px solid color-mix(in srgb, var(--coral) 40%, var(--branco));
+}
+.alerta-sucesso {
+  background: color-mix(in srgb, var(--verde) 12%, var(--branco));
+  color: var(--verde);
+  border: 1px solid color-mix(in srgb, var(--verde) 35%, var(--branco));
+}
+
+.selo {
+  display: inline-block;
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+.selo-ativo {
+  background: color-mix(in srgb, var(--verde) 16%, var(--branco));
+  color: var(--verde);
+}
+.selo-bloqueado {
+  background: color-mix(in srgb, var(--coral) 18%, var(--branco));
+  color: var(--vinho);
+}
+.selo-cancelado {
+  background: color-mix(in srgb, var(--tinta) 10%, var(--branco));
+  color: var(--tinta);
+  opacity: 0.7;
+}
+
+table.tabela {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.92rem;
+}
+table.tabela th {
+  text-align: left;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: var(--tinta);
+  opacity: 0.6;
+  padding: 10px 12px;
+  border-bottom: 1.5px solid var(--linha);
+}
+table.tabela td {
+  padding: 12px;
+  border-bottom: 1px solid var(--linha);
+}
+
+/* ---- topbar ---- */
+.topbar-email {
+  font-size: 0.85rem;
+  color: var(--tinta);
+  opacity: 0.7;
+  white-space: nowrap;
+}
+@media (max-width: 560px) {
+  .topbar-email {
+    display: none;
+  }
+}
