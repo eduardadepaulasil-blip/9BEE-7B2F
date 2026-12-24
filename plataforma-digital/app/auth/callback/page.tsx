@@ -2,6 +2,7 @@
 
 import { useEffect, useState, Suspense } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
+import Link from "next/link";
 import { createClient } from "@/lib/supabase/client";
 
 /**
@@ -38,7 +39,7 @@ function CallbackInner() {
           refresh_token: refreshToken,
         });
         if (error) {
-          setErro("Este link não é mais válido. Peça um novo em “Esqueci minha senha”.");
+          setErro("Este link não é mais válido.");
           return;
         }
         router.replace(next);
@@ -50,14 +51,14 @@ function CallbackInner() {
       if (code) {
         const { error } = await supabase.auth.exchangeCodeForSession(code);
         if (error) {
-          setErro("Este link não é mais válido. Peça um novo em “Esqueci minha senha”.");
+          setErro("Este link não é mais válido.");
           return;
         }
         router.replace(next);
         return;
       }
 
-      setErro("Link incompleto ou já utilizado. Peça um novo em “Esqueci minha senha”.");
+      setErro("Link incompleto ou já utilizado.");
     }
     processar();
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -76,6 +77,16 @@ function CallbackInner() {
       >
         <div className="card" style={{ width: "100%", maxWidth: 400, textAlign: "center" }}>
           <p>{erro}</p>
+          <p style={{ marginTop: 16 }}>
+            <Link href="/recuperar-senha" className="btn btn-rosa" style={{ display: "inline-flex" }}>
+              Criar nova senha
+            </Link>
+          </p>
+          <p style={{ marginTop: 12 }}>
+            <Link href="/login" style={{ fontSize: "0.9rem" }}>
+              Voltar ao login
+            </Link>
+          </p>
         </div>
       </main>
     );
