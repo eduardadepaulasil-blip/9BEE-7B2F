@@ -23,7 +23,31 @@ document.addEventListener("DOMContentLoaded", () => {
   initRecursos();
   initFaq();
   initLightbox();
+  initAvisoDeAltura();
 });
+
+// ---------- Avisa a página que está embutindo (ex.: Wix) da altura real ----------
+// Isso evita precisar de uma altura fixa no código do iframe — cada tela/
+// dispositivo recebe a altura exata do conteúdo, sem cortar nem sobrar espaço.
+function initAvisoDeAltura() {
+  if (window.parent === window) return; // não está dentro de um iframe
+
+  function enviarAltura() {
+    const altura = document.documentElement.scrollHeight;
+    window.parent.postMessage({ tipo: "planner-vendas-altura", altura }, "*");
+  }
+
+  enviarAltura();
+  window.addEventListener("load", enviarAltura);
+  window.addEventListener("resize", enviarAltura);
+
+  // reenvia sempre que algo que muda a altura é clicado (blocos, faq, recursos)
+  document.addEventListener("click", () => setTimeout(enviarAltura, 400));
+
+  if ("ResizeObserver" in window) {
+    new ResizeObserver(enviarAltura).observe(document.body);
+  }
+}
 
 // ---------- Hero carrossel ----------
 function initHeroCarrossel() {
