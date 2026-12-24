@@ -16,7 +16,7 @@ export default function RecuperarSenhaPage() {
     setErro(null);
     setCarregando(true);
     const { error } = await supabase.auth.resetPasswordForEmail(email, {
-      redirectTo: `${window.location.origin}/auth/callback?next=/redefinir-senha`,
+      redirectTo: `${window.location.origin}/auth/callback`,
     });
     setCarregando(false);
     if (error) {
