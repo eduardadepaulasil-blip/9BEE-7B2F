@@ -5,55 +5,66 @@ import { createServiceRoleClient } from "@/lib/supabase/server";
  * Webhook da Hubla — recebe o aviso de venda aprovada/cancelada e libera ou
  * revoga o acesso automaticamente.
  *
- * MODO DIAGNÓSTICO TEMPORÁRIO: toda chamada recebida é registrada em
- * hubla_eventos (incluindo o header x-hubla-token recebido, para conferência),
- * mesmo quando o token não bate — isso é só para descobrirmos o formato real
- * que a Hubla manda. Depois de confirmar, a validação de token volta a barrar
- * a chamada antes de qualquer registro.
+ * Formato real confirmado com um evento de teste (24/12): o corpo vem como
+ * { type: "invoice.payment_succeeded" | "subscription.activated" | ...,
+ *   event: { user: { email }, invoice?: {...}, subscription?: {...} },
+ *   version }
+ * — ou seja, o tipo do evento é `body.type` (não `body.event`, que é um
+ * objeto com os detalhes) e o e-mail da compradora é `body.event.user.email`.
+ *
+ * A Hubla não enviou o header x-hubla-idempotency no teste, então a
+ * deduplicação usa o id do invoice/subscription dentro do próprio payload.
  *
  * Segurança: a Hubla assina cada chamada com o header x-hubla-token, que deve
- * bater com o token configurado aqui na variável de ambiente
- * HUBLA_WEBHOOK_TOKEN. A Hubla pode reenviar o mesmo evento mais de uma vez
- * (e fora de ordem): por isso checamos x-hubla-idempotency antes de processar
- * qualquer coisa.
+ * bater com HUBLA_WEBHOOK_TOKEN (valor real confirmado no teste).
+ *
+ * Os tipos de cancelamento/estorno abaixo ainda não foram confirmados com um
+ * evento real — ajustar assim que a Eduarda testar um cancelamento.
  */
 
-const EVENTOS_LIBERA_ACESSO = ["sale.approved", "NewSale", "invoice.paid"];
-const EVENTOS_REVOGA_ACESSO = ["sale.cancelled", "sale.refunded", "subscription.cancelled"];
+const EVENTOS_LIBERA_ACESSO = ["invoice.payment_succeeded", "subscription.activated"];
+const EVENTOS_REVOGA_ACESSO = [
+  "invoice.payment_refunded",
+  "invoice.chargeback",
+  "subscription.cancelled",
+  "subscription.canceled",
+  "subscription.inactivated",
+];
 
 export async function POST(request: NextRequest) {
   const tokenRecebido = request.headers.get("x-hubla-token");
-  const idempotencyKey =
-    request.headers.get("x-hubla-idempotency") || `sem-chave-${Date.now()}-${Math.random()}`;
+  if (!tokenRecebido || tokenRecebido !== process.env.HUBLA_WEBHOOK_TOKEN) {
+    return NextResponse.json({ error: "token inválido" }, { status: 401 });
+  }
+
   const body = await request.json().catch(() => null);
+  if (!body) return NextResponse.json({ error: "payload inválido" }, { status: 400 });
+
+  const tipoEvento: string | undefined = body.type;
+  const email: string | undefined = body.event?.user?.email;
+  const idReferencia: string | undefined =
+    body.event?.invoice?.id || body.event?.subscription?.id;
+
+  const chaveIdempotencia =
+    request.headers.get("x-hubla-idempotency") ||
+    (idReferencia ? `${tipoEvento}-${idReferencia}` : `sem-chave-${Date.now()}-${Math.random()}`);
 
   const admin = createServiceRoleClient();
 
   const { data: jaProcessado } = await admin
     .from("hubla_eventos")
     .select("idempotency_key")
-    .eq("idempotency_key", idempotencyKey)
+    .eq("idempotency_key", chaveIdempotencia)
     .maybeSingle();
-
   if (jaProcessado) {
     return NextResponse.json({ ok: true, duplicado: true });
   }
 
   await admin.from("hubla_eventos").insert({
-    idempotency_key: idempotencyKey,
-    tipo: `[diagnostico token=${tokenRecebido ?? "ausente"}] ${body?.event || body?.type || ""}`,
-    payload: body ?? { aviso: "corpo vazio ou não era JSON válido" },
+    idempotency_key: chaveIdempotencia,
+    tipo: tipoEvento || null,
+    payload: body,
   });
-
-  if (!tokenRecebido || tokenRecebido !== process.env.HUBLA_WEBHOOK_TOKEN) {
-    return NextResponse.json({ error: "token inválido" }, { status: 401 });
-  }
-
-  if (!body) return NextResponse.json({ error: "payload inválido" }, { status: 400 });
-
-  const tipoEvento: string | undefined = body.event || body.type;
-  const email: string | undefined =
-    body.email || body.buyer?.email || body.customer?.email || body.data?.buyer?.email;
 
   if (!tipoEvento || !email) {
     return NextResponse.json({ ok: true, aviso: "evento sem tipo ou e-mail reconhecido" });
