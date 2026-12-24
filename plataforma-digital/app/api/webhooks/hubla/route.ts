@@ -18,13 +18,14 @@ import { createServiceRoleClient } from "@/lib/supabase/server";
  * Segurança: a Hubla assina cada chamada com o header x-hubla-token, que deve
  * bater com HUBLA_WEBHOOK_TOKEN (valor real confirmado no teste).
  *
- * Os tipos de cancelamento/estorno abaixo ainda não foram confirmados com um
- * evento real — ajustar assim que a Eduarda testar um cancelamento.
+ * invoice.refunded confirmado com um estorno real (24/12). Os demais tipos
+ * de cancelamento (chargeback, subscription.cancelled/inactivated) ainda são
+ * palpite — ajustar se algum deles aparecer num evento real.
  */
 
 const EVENTOS_LIBERA_ACESSO = ["invoice.payment_succeeded", "subscription.activated"];
 const EVENTOS_REVOGA_ACESSO = [
-  "invoice.payment_refunded",
+  "invoice.refunded",
   "invoice.chargeback",
   "subscription.cancelled",
   "subscription.canceled",
