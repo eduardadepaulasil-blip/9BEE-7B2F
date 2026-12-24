@@ -238,3 +238,16 @@ table.tabela td {
   padding: 12px;
   border-bottom: 1px solid var(--linha);
 }
+
+/* ---- topbar ---- */
+.topbar-email {
+  font-size: 0.85rem;
+  color: var(--tinta);
+  opacity: 0.7;
+  white-space: nowrap;
+}
+@media (max-width: 560px) {
+  .topbar-email {
+    display: none;
+  }
+}

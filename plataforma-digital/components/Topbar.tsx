@@ -13,32 +13,55 @@ export default function Topbar({
       style={{
         background: "var(--branco)",
         borderBottom: "1px solid var(--linha)",
-        padding: "14px 24px",
+        padding: "10px 24px",
         display: "flex",
         alignItems: "center",
         justifyContent: "space-between",
+        gap: 12,
+        flexWrap: "nowrap",
       }}
     >
       <Link
         href={area === "admin" ? "/admin" : "/app"}
         style={{
-          fontFamily: "Montserrat, sans-serif",
-          fontWeight: 800,
-          fontSize: "1.1rem",
-          color: "var(--verde)",
+          display: "flex",
+          flexDirection: "column",
+          lineHeight: 1.15,
           textDecoration: "none",
+          whiteSpace: "nowrap",
+          minWidth: 0,
         }}
       >
-        Na Sala da Diretora{area === "admin" ? " · admin" : ""}
+        <span
+          style={{
+            fontFamily: "Montserrat, sans-serif",
+            fontWeight: 800,
+            fontSize: "1rem",
+            color: "var(--verde)",
+          }}
+        >
+          Na Sala da Diretora{area === "admin" ? " · admin" : ""}
+        </span>
+        <span
+          style={{
+            fontFamily: "Montserrat, sans-serif",
+            fontWeight: 500,
+            fontStyle: "italic",
+            fontSize: "0.7rem",
+            color: "var(--vinho)",
+            opacity: 0.8,
+          }}
+        >
+          por @nasaladadiretora
+        </span>
       </Link>
-      <div style={{ display: "flex", alignItems: "center", gap: 16 }}>
-        {email && (
-          <span style={{ fontSize: "0.85rem", color: "var(--tinta)", opacity: 0.7 }}>
-            {email}
-          </span>
-        )}
+      <div style={{ display: "flex", alignItems: "center", gap: 14, flexShrink: 0 }}>
+        {email && <span className="topbar-email">{email}</span>}
         {area === "cliente" && (
-          <Link href="/app/conta" style={{ fontSize: "0.85rem", fontWeight: 700 }}>
+          <Link
+            href="/app/conta"
+            style={{ fontSize: "0.85rem", fontWeight: 700, whiteSpace: "nowrap" }}
+          >
             Minha conta
           </Link>
         )}
