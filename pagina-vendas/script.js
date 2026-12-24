@@ -1,6 +1,6 @@
 // ========== CONFIGURAÇÃO (edite aqui) ==========
 const CONFIG = {
-  checkoutUrl: "https://pay.hub.la/SUBSTITUA-PELO-LINK-DO-CHECKOUT",
+  checkoutUrl: "https://pay.hubla.com.br/Fyhcktpr9ZH6qK1DZdxP",
   precoDe: "147",
   preco: "97",
 };
