@@ -4,6 +4,7 @@ import { useState, Suspense } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import Link from "next/link";
 import { createClient } from "@/lib/supabase/client";
+import PaisleyCantos from "@/components/PaisleyCantos";
 
 function LoginForm() {
   const router = useRouter();
@@ -39,7 +40,8 @@ function LoginForm() {
         padding: 24,
       }}
     >
-      <div className="card" style={{ width: "100%", maxWidth: 400 }}>
+      <PaisleyCantos />
+      <div className="card" style={{ width: "100%", maxWidth: 400, position: "relative", zIndex: 1 }}>
         <h1 style={{ fontSize: "1.4rem" }}>Entrar</h1>
         <p style={{ marginTop: 0, marginBottom: 24, opacity: 0.75, fontSize: "0.92rem" }}>
           Acesse sua área na Na Sala da Diretora.

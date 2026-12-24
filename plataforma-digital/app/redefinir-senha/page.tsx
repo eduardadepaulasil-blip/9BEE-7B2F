@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { createClient } from "@/lib/supabase/client";
+import PaisleyCantos from "@/components/PaisleyCantos";
 
 export default function RedefinirSenhaPage() {
   const router = useRouter();
@@ -46,7 +47,8 @@ export default function RedefinirSenhaPage() {
         padding: 24,
       }}
     >
-      <div className="card" style={{ width: "100%", maxWidth: 400 }}>
+      <PaisleyCantos />
+      <div className="card" style={{ width: "100%", maxWidth: 400, position: "relative", zIndex: 1 }}>
         <h1 style={{ fontSize: "1.4rem" }}>Criar nova senha</h1>
         {erro && <div className="alerta alerta-erro">{erro}</div>}
         <form onSubmit={salvar}>
@@ -74,7 +76,7 @@ export default function RedefinirSenhaPage() {
               autoComplete="new-password"
             />
           </div>
-          <button className="btn btn-primary" style={{ width: "100%" }} disabled={carregando}>
+          <button className="btn btn-laranja" style={{ width: "100%" }} disabled={carregando}>
             {carregando ? "Salvando…" : "Salvar nova senha"}
           </button>
         </form>

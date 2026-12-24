@@ -96,6 +96,60 @@ h3 {
   background: var(--coral);
   color: var(--branco);
 }
+.btn-rosa {
+  background: var(--rosa);
+  color: var(--branco);
+}
+.btn-rosa:hover {
+  opacity: 0.92;
+}
+.btn-laranja {
+  background: var(--laranja);
+  color: var(--branco);
+}
+.btn-laranja:hover {
+  opacity: 0.92;
+}
+.btn-verde-contorno {
+  background: transparent;
+  color: var(--verde);
+  border: 1.5px solid var(--verde);
+}
+.btn-rosa-contorno {
+  background: transparent;
+  color: var(--rosa);
+  border: 1.5px solid var(--rosa);
+}
+
+/* ---- paisleys decorativos (cantos das telas de autenticação) ---- */
+.paisley-canto {
+  position: fixed;
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.9;
+}
+.paisley-canto-superior-esquerdo {
+  top: -40px;
+  left: -40px;
+  width: 220px;
+}
+.paisley-canto-inferior-direito {
+  bottom: -40px;
+  right: -40px;
+  width: 240px;
+}
+@media (max-width: 640px) {
+  .paisley-canto-superior-esquerdo {
+    width: 130px;
+    top: -24px;
+    left: -24px;
+  }
+  .paisley-canto-inferior-direito {
+    width: 140px;
+    bottom: -24px;
+    right: -24px;
+  }
+}
 
 .campo {
   display: flex;

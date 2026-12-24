@@ -93,7 +93,7 @@ export default function ClientesTable({ clientes }: { clientes: Cliente[] }) {
                 <div style={{ display: "flex", gap: 6, flexWrap: "wrap" }}>
                   {c.status !== "ativo" && (
                     <button
-                      className="btn btn-secondary"
+                      className="btn btn-primary"
                       style={{ padding: "4px 12px", fontSize: "0.78rem" }}
                       onClick={() => mudarStatus(c.id, "ativo")}
                     >
@@ -102,7 +102,7 @@ export default function ClientesTable({ clientes }: { clientes: Cliente[] }) {
                   )}
                   {c.status !== "bloqueado" && (
                     <button
-                      className="btn btn-secondary"
+                      className="btn btn-laranja"
                       style={{ padding: "4px 12px", fontSize: "0.78rem" }}
                       onClick={() => mudarStatus(c.id, "bloqueado")}
                     >
@@ -119,7 +119,7 @@ export default function ClientesTable({ clientes }: { clientes: Cliente[] }) {
                     </button>
                   )}
                   <button
-                    className="btn btn-secondary"
+                    className="btn btn-rosa"
                     style={{ padding: "4px 12px", fontSize: "0.78rem" }}
                     onClick={() => mudarEdicoes(c.id, c.edicoes_liberadas)}
                   >

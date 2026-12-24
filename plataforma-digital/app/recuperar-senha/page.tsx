@@ -3,6 +3,7 @@
 import { useState } from "react";
 import Link from "next/link";
 import { createClient } from "@/lib/supabase/client";
+import PaisleyCantos from "@/components/PaisleyCantos";
 
 export default function RecuperarSenhaPage() {
   const supabase = createClient();
@@ -36,7 +37,8 @@ export default function RecuperarSenhaPage() {
         padding: 24,
       }}
     >
-      <div className="card" style={{ width: "100%", maxWidth: 400 }}>
+      <PaisleyCantos />
+      <div className="card" style={{ width: "100%", maxWidth: 400, position: "relative", zIndex: 1 }}>
         <h1 style={{ fontSize: "1.4rem" }}>Recuperar senha</h1>
         {enviado ? (
           <div className="alerta alerta-sucesso">
@@ -62,7 +64,7 @@ export default function RecuperarSenhaPage() {
                   autoComplete="email"
                 />
               </div>
-              <button className="btn btn-primary" style={{ width: "100%" }} disabled={carregando}>
+              <button className="btn btn-rosa" style={{ width: "100%" }} disabled={carregando}>
                 {carregando ? "Enviando…" : "Enviar link"}
               </button>
             </form>

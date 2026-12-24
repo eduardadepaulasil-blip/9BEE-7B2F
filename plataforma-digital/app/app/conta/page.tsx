@@ -54,7 +54,7 @@ export default function ContaPage() {
           Baixe uma cópia de tudo o que você preencheu no planner, em um arquivo
           .json.
         </p>
-        <button className="btn btn-secondary" onClick={exportarDados}>
+        <button className="btn btn-verde-contorno" onClick={exportarDados}>
           Baixar meus dados
         </button>
       </div>

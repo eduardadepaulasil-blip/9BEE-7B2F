@@ -1,5 +1,7 @@
 import Link from "next/link";
 
+const ACCENTS = ["var(--verde)", "var(--rosa)", "var(--coral)", "var(--laranja)"];
+
 const itens = [
   {
     href: "/planner/index.html",
@@ -49,13 +51,17 @@ export default function AreaClienteHome() {
           gap: 16,
         }}
       >
-        {itens.map((item) => (
+        {itens.map((item, i) => (
           <Link
             key={item.href}
             href={item.href}
             target={item.externo ? "_blank" : undefined}
             className="card"
-            style={{ textDecoration: "none", display: "block" }}
+            style={{
+              textDecoration: "none",
+              display: "block",
+              borderTop: `4px solid ${ACCENTS[i % ACCENTS.length]}`,
+            }}
           >
             <h2 style={{ fontSize: "1.05rem", marginBottom: 6 }}>{item.titulo}</h2>
             <p style={{ margin: 0, fontSize: "0.88rem", opacity: 0.75, color: "var(--tinta)" }}>

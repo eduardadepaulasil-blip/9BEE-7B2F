@@ -40,8 +40,8 @@ digital — Planner da Diretora").
    `.netlify.app` — me diga o subdomínio escolhido que eu configuro.
 3. **Configurar o webhook de verdade no painel da Hubla** (seção 3) e
    testar com uma venda real ou de teste.
-4. **Me passar o conteúdo real** de Tutorial, Manual de instruções e
-   Suporte (ainda estão com texto reservado).
+4. ~~Me passar o conteúdo real de Tutorial, Manual de instruções e
+   Suporte~~ — feito.
 
 ## 1. Rodar localmente
 
@@ -137,8 +137,6 @@ digita**:
 ## Limitações já conhecidas (ver a proposta original para a lista completa)
 
 - O webhook da Hubla precisa de um evento real para validação final (seção 3).
-- O conteúdo de "Tutorial", "Manual de instruções" e "Suporte" está com
-  texto reservado — falta o conteúdo real.
 - Não há hoje uma tela para promover outra pessoa a admin (de propósito,
   por segurança) — isso se faz direto no Supabase (seção 4).
 - O Supabase free tier tem um limite baixo de e-mails de autenticação por
