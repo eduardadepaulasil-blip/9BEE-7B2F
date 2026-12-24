@@ -1,0 +1,51 @@
+/* Estrutura de página/impressão do Planner da Diretora 2027 */
+
+@page{ size: var(--artboard-w) var(--artboard-h); margin: 0; }
+
+body{ font-family:'Montserrat',sans-serif; }
+
+/* .pagina = uma folha física (artboard com sangria). A área de corte real (210x180mm)
+   fica centralizada, com 3mm de sangria disponível em cada borda para elementos
+   decorativos que encostam na margem; conteúdo de texto nunca usa essa faixa. */
+.pagina{
+  width: var(--artboard-w);
+  height: var(--artboard-h);
+  background: var(--branco);
+  position: relative;
+  z-index: 0; /* cria contexto de empilhamento próprio, para o z-index negativo do .orn valer só aqui dentro */
+  overflow: hidden;
+  padding: calc(var(--sangria) + var(--mx));
+}
+.pagina.par{ padding-left: calc(var(--sangria) + var(--mx)); padding-right: calc(var(--sangria) + var(--me)); }
+.pagina.impar{ padding-left: calc(var(--sangria) + var(--me)); padding-right: calc(var(--sangria) + var(--mx)); }
+
+/* planejamento semanal: só a margem de encadernação precisa ser generosa —
+   topo/base ficam no mínimo (sangria + 3mm) para maximizar a altura de escrita. */
+.pagina.semanal{ padding-top: calc(var(--sangria) + 3mm); padding-bottom: calc(var(--sangria) + 3mm); }
+
+/* marca de corte discreta, só visível na prova (classe opcional, off por padrão) */
+.pagina::before{
+  content:""; position:absolute; inset: var(--sangria); border: 0; pointer-events:none;
+}
+.mostrar-marcas-de-corte .pagina::before{ outline: .25mm dashed rgba(0,0,0,.25); }
+
+/* ornamento paisley individual (pack com canal alfa real) — sempre numa camada
+   decorativa abaixo do conteúdo, nunca sobre título/texto/campo. z-index negativo
+   já garante que fique atrás de todo o conteúdo normal, sem precisar tocar nele. */
+.orn{ position:absolute; z-index:-1; pointer-events:none; display:block; height:auto; }
+
+/* cada .pagina é uma folha própria do PDF */
+.pagina{ break-after: page; break-inside: avoid; }
+.pagina:last-child{ break-after: auto; }
+
+/* .dupla agrupa duas .pagina (par+impar) só para efeito visual de página dupla
+   na tela; na impressão, cada .pagina continua sendo a sua própria folha. */
+@media screen{
+  .dupla{ display:flex; width: calc(var(--artboard-w) * 2); box-shadow: 0 2mm 6mm rgba(0,0,0,.22); }
+  .pagina{ box-shadow: 0 1mm 4mm rgba(0,0,0,.14); flex: none; }
+  .dupla .pagina{ box-shadow:none; }
+}
+@media print{
+  .dupla{ display:contents; }
+  .pagina{ display:block !important; }
+}
