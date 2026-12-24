@@ -606,4 +606,16 @@ footer {
 @media (max-width: 540px) {
   .produto-imgs, .bloco-fotos { grid-template-columns: 1fr 1fr; }
   .oferta-card { padding: 30px 22px; }
+  .btn {
+    white-space: normal;
+    text-align: center;
+    line-height: 1.35;
+    max-width: 100%;
+  }
+  .btn-wrap .btn,
+  .hero-actions .btn,
+  .oferta-card .btn,
+  .encerramento .btn {
+    width: 100%;
+  }
 }
