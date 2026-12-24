@@ -31,7 +31,7 @@ export async function POST(request: NextRequest) {
 
   const admin = createServiceRoleClient();
   const { data: convidada, error } = await admin.auth.admin.inviteUserByEmail(email, {
-    redirectTo: `${request.nextUrl.origin}/redefinir-senha`,
+    redirectTo: `${request.nextUrl.origin}/auth/callback?next=/redefinir-senha`,
   });
 
   if (error) return NextResponse.json({ error: error.message }, { status: 400 });
