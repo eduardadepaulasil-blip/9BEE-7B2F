@@ -5,21 +5,17 @@ import { createServiceRoleClient } from "@/lib/supabase/server";
  * Webhook da Hubla — recebe o aviso de venda aprovada/cancelada e libera ou
  * revoga o acesso automaticamente.
  *
- * IMPORTANTE (documentado na proposta e aqui de propósito): não foi possível
- * testar este endpoint contra um payload real da Hubla neste momento — a
- * Eduarda ainda vai configurar o webhook de verdade no painel da Hubla e
- * disparar um evento de teste. Os nomes de campo abaixo (tipo de evento,
- * e-mail da compradora) seguem o que a documentação pública da Hubla descreve
- * em termos gerais (eventos de venda: nova venda, venda pendente, venda
- * cancelada) — ao configurar o webhook de verdade, confira o payload real
- * recebido (fica salvo em hubla_eventos.payload) e ajuste os nomes de campo
- * aqui se precisar.
+ * MODO DIAGNÓSTICO TEMPORÁRIO: toda chamada recebida é registrada em
+ * hubla_eventos (incluindo o header x-hubla-token recebido, para conferência),
+ * mesmo quando o token não bate — isso é só para descobrirmos o formato real
+ * que a Hubla manda. Depois de confirmar, a validação de token volta a barrar
+ * a chamada antes de qualquer registro.
  *
  * Segurança: a Hubla assina cada chamada com o header x-hubla-token, que deve
- * bater com o token configurado no painel dela — guardado aqui na variável de
- * ambiente HUBLA_WEBHOOK_TOKEN. A Hubla pode reenviar o mesmo evento mais de
- * uma vez (e fora de ordem): por isso checamos x-hubla-idempotency antes de
- * processar qualquer coisa.
+ * bater com o token configurado aqui na variável de ambiente
+ * HUBLA_WEBHOOK_TOKEN. A Hubla pode reenviar o mesmo evento mais de uma vez
+ * (e fora de ordem): por isso checamos x-hubla-idempotency antes de processar
+ * qualquer coisa.
  */
 
 const EVENTOS_LIBERA_ACESSO = ["sale.approved", "NewSale", "invoice.paid"];
@@ -27,38 +23,39 @@ const EVENTOS_REVOGA_ACESSO = ["sale.cancelled", "sale.refunded", "subscription.
 
 export async function POST(request: NextRequest) {
   const tokenRecebido = request.headers.get("x-hubla-token");
+  const idempotencyKey =
+    request.headers.get("x-hubla-idempotency") || `sem-chave-${Date.now()}-${Math.random()}`;
+  const body = await request.json().catch(() => null);
+
+  const admin = createServiceRoleClient();
+
+  const { data: jaProcessado } = await admin
+    .from("hubla_eventos")
+    .select("idempotency_key")
+    .eq("idempotency_key", idempotencyKey)
+    .maybeSingle();
+
+  if (jaProcessado) {
+    return NextResponse.json({ ok: true, duplicado: true });
+  }
+
+  await admin.from("hubla_eventos").insert({
+    idempotency_key: idempotencyKey,
+    tipo: `[diagnostico token=${tokenRecebido ?? "ausente"}] ${body?.event || body?.type || ""}`,
+    payload: body ?? { aviso: "corpo vazio ou não era JSON válido" },
+  });
+
   if (!tokenRecebido || tokenRecebido !== process.env.HUBLA_WEBHOOK_TOKEN) {
     return NextResponse.json({ error: "token inválido" }, { status: 401 });
   }
 
-  const idempotencyKey = request.headers.get("x-hubla-idempotency");
-  const body = await request.json().catch(() => null);
   if (!body) return NextResponse.json({ error: "payload inválido" }, { status: 400 });
-
-  const admin = createServiceRoleClient();
-
-  if (idempotencyKey) {
-    const { data: jaProcessado } = await admin
-      .from("hubla_eventos")
-      .select("idempotency_key")
-      .eq("idempotency_key", idempotencyKey)
-      .maybeSingle();
-    if (jaProcessado) {
-      return NextResponse.json({ ok: true, duplicado: true });
-    }
-    await admin.from("hubla_eventos").insert({
-      idempotency_key: idempotencyKey,
-      tipo: body.event || body.type || null,
-      payload: body,
-    });
-  }
 
   const tipoEvento: string | undefined = body.event || body.type;
   const email: string | undefined =
     body.email || body.buyer?.email || body.customer?.email || body.data?.buyer?.email;
 
   if (!tipoEvento || !email) {
-    // registrado em hubla_eventos mesmo assim, para dar pra inspecionar depois
     return NextResponse.json({ ok: true, aviso: "evento sem tipo ou e-mail reconhecido" });
   }
 
