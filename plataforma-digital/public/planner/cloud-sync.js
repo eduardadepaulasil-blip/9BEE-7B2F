@@ -60,5 +60,9 @@
     .catch(function () {
       // sem conexão com a nuvem agora: segue com o que já estiver salvo localmente
     })
+    .then(function () {
+      // avisa outros scripts (ex.: adesivos) que o localStorage já reflete a nuvem
+      window.dispatchEvent(new Event("planner2027:pronto"));
+    })
     .then(loadAppJs);
 })();

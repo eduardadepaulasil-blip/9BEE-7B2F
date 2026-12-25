@@ -1,0 +1,152 @@
+/* ---------- botão flutuante ---------- */
+#adesivos-botao {
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  z-index: 500;
+  background: #D33683;
+  color: #fff;
+  border: none;
+  border-radius: 999px;
+  padding: 13px 22px;
+  font-family: "Montserrat", sans-serif;
+  font-weight: 700;
+  font-size: 0.9rem;
+  box-shadow: 0 10px 28px rgba(115, 28, 80, 0.35);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+#adesivos-botao:hover { background: #731C50; }
+
+/* ---------- painel ---------- */
+#adesivos-painel {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: min(340px, 90vw);
+  background: #F5EBDD;
+  border-left: 1px solid #D8C6AE;
+  z-index: 501;
+  display: flex;
+  flex-direction: column;
+  transform: translateX(100%);
+  transition: transform 0.25s ease;
+  font-family: "Montserrat", sans-serif;
+  box-shadow: -10px 0 30px rgba(0,0,0,0.15);
+}
+#adesivos-painel.aberto { transform: translateX(0); }
+
+#adesivos-cabecalho {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 18px;
+  border-bottom: 1px solid #D8C6AE;
+  flex: none;
+}
+#adesivos-cabecalho h2 {
+  margin: 0;
+  font-size: 1rem;
+  color: #731C50;
+  font-weight: 800;
+}
+#adesivos-fechar {
+  background: none;
+  border: none;
+  font-size: 1.3rem;
+  cursor: pointer;
+  color: #2E2420;
+  line-height: 1;
+}
+
+#adesivos-abas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 10px 14px;
+  border-bottom: 1px solid #D8C6AE;
+  flex: none;
+}
+.adesivos-aba {
+  border: 1.5px solid #D8C6AE;
+  background: #fff;
+  border-radius: 999px;
+  padding: 5px 12px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: #2E2420;
+  cursor: pointer;
+}
+.adesivos-aba.ativa {
+  background: #246B64;
+  border-color: #246B64;
+  color: #fff;
+}
+
+#adesivos-grade {
+  flex: 1;
+  overflow-y: auto;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  padding: 14px;
+  align-content: start;
+}
+.adesivo-item {
+  background: #fff;
+  border: 1px solid #D8C6AE;
+  border-radius: 10px;
+  padding: 6px;
+  cursor: grab;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  aspect-ratio: 1;
+}
+.adesivo-item img { max-width: 100%; max-height: 100%; pointer-events: none; }
+.adesivo-item:hover { border-color: #D33683; }
+
+/* ---------- adesivo colocado na página ---------- */
+.adesivo-colocado {
+  position: absolute;
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.adesivo-colocado img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  pointer-events: none;
+}
+.adesivo-colocado.selecionado {
+  outline: 2px dashed #D33683;
+  outline-offset: 4px;
+}
+.adesivo-alca {
+  position: absolute;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: #D33683;
+  color: #fff;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  cursor: pointer;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.3);
+}
+.adesivo-colocado.selecionado .adesivo-alca { display: flex; }
+.adesivo-alca.redimensionar { right: -11px; bottom: -11px; cursor: nwse-resize; background: #246B64; }
+.adesivo-alca.girar { left: 50%; top: -34px; transform: translateX(-50%); cursor: grab; background: #ED8749; }
+.adesivo-alca.duplicar { left: -11px; top: -11px; background: #ED8749; }
+.adesivo-alca.excluir { right: -11px; top: -11px; background: #731C50; }
+
+@media print {
+  #adesivos-botao, #adesivos-painel { display: none !important; }
+}
