@@ -1,53 +1,47 @@
-/* Chrome de navegação INTEGRADO à própria página (não ao casco do site) —
-   amostra do formato vertical. Fica dentro da área de sangria/corte de cada
-   página (exceto a capa principal, que é .sem-chrome) e funciona tanto no
-   site (cliques reais) quanto, futuramente, no PDF interativo (mesma técnica
-   de hyperlink já usada no PDF para tablet). */
+/* Chrome de navegação INTEGRADO à própria página — versão leve e discreta
+   (brief de refinamento: abas estreitas, fundos claros, texto pequeno em
+   grafite, destaque suave do mês ativo, sem blocos de cor fortes). */
 
-.nav-pagina{ position:absolute; inset: 0; z-index:5; pointer-events:none; }
+.nav-pagina{ position:absolute; inset:0; z-index:5; pointer-events:none; }
 .nav-pagina a, .nav-pagina button{ pointer-events:auto; }
 
 /* ---- faixa superior: atalhos por categoria ---- */
 .nav-topo{
   position:absolute; top:0; left:0; right: var(--nav-lateral-w);
   height: var(--nav-topo-h);
-  display:flex; align-items:stretch;
-  background: var(--bege);
-  border-bottom: .3mm solid var(--linha);
+  display:flex; align-items:center; gap:4mm;
+  background:var(--branco);
+  border-bottom:.2mm solid var(--linha);
+  padding:0 4mm;
 }
 .nav-topo a{
-  flex:1; display:flex; align-items:center; justify-content:center; gap:.9mm;
-  font-family:'Montserrat',sans-serif; font-weight:700; font-size:2.1mm; letter-spacing:.2mm;
-  text-transform:uppercase; text-decoration:none; color:var(--tinta); opacity:.75;
-  border-right:.25mm solid rgba(0,0,0,.06);
-  transition:opacity .15s;
+  display:flex; align-items:center;
+  font-family:'Montserrat',sans-serif; font-weight:500; font-size:2mm; letter-spacing:.1mm;
+  text-transform:uppercase; text-decoration:none; color:var(--grafite); opacity:.45;
+  padding-bottom:.4mm; border-bottom:.3mm solid transparent;
 }
-.nav-topo a:last-child{ border-right:none; }
-.nav-topo a .ic{ font-size:2.6mm; line-height:1; }
-.nav-topo a.ativo{ opacity:1; background:var(--verde); color:#fff; }
-.nav-topo a.inicio{ flex:0 0 11mm; background:var(--rosa); color:#fff; opacity:1; font-size:3.4mm; }
+.nav-topo a.ativo{ opacity:1; color:var(--framboesa); border-bottom-color:var(--framboesa); }
+.nav-topo a.inicio{ opacity:1; color:var(--rosa-antigo); font-size:3mm; margin-right:1mm; }
 
 /* ---- faixa lateral direita: abas dos 12 meses + número do ano ---- */
 .nav-lateral{
   position:absolute; top:0; right:0; bottom:0; width: var(--nav-lateral-w);
   display:flex; flex-direction:column;
+  background:var(--rosa-cha);
+  border-left:.2mm solid var(--linha);
 }
 .nav-lateral .ano{
-  flex:0 0 11mm; display:flex; align-items:center; justify-content:center;
-  background:var(--tinta); color:#fff; font-family:'Montserrat',sans-serif;
-  font-weight:800; font-size:3mm;
+  flex:0 0 9mm; display:flex; align-items:center; justify-content:center;
+  color:var(--grafite); opacity:.45; font-family:'Montserrat',sans-serif;
+  font-weight:600; font-size:2.3mm; border-bottom:.2mm solid var(--linha);
 }
 .nav-lateral .mes{
   flex:1; display:flex; align-items:center; justify-content:center;
-  font-family:'Montserrat',sans-serif; font-weight:700; font-size:2mm; letter-spacing:.3mm;
-  text-transform:uppercase; text-decoration:none; color:#fff;
-  border-bottom:.2mm solid rgba(255,255,255,.25);
+  font-family:'Montserrat',sans-serif; font-weight:500; font-size:1.8mm; letter-spacing:.2mm;
+  text-transform:uppercase; text-decoration:none; color:var(--grafite); opacity:.4;
 }
 .nav-lateral .mes.inativa{ cursor:default; }
-.nav-lateral .mes.ativa{ font-weight:800; }
-.nav-lateral .mes:nth-child(odd){ background:var(--verde); }
-.nav-lateral .mes:nth-child(even){ background:var(--rosa); }
-.nav-lateral .mes.ativa{ background:var(--laranja); color:#fff; }
+.nav-lateral .mes.ativa{ opacity:1; font-weight:700; color:var(--framboesa); background:var(--branco); }
 
 /* Ao contrário do casco do site (sidebar/toolbar), este chrome é parte da própria
    página: continua visível na impressão/exportação em PDF. No PDF interativo, os
