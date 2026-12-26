@@ -34,11 +34,16 @@ node src/build.js       # regenera planner.html e index.html
 node src/export-pdf.js  # regenera o PDF a partir do planner.html atual
 ```
 
-## Status — construção incremental (a cada 2–3 meses, com aprovação)
+## Status — planner completo
 
-- ✅ **Lote 1**: Partes 1+2 (25 páginas de reflexão pessoal e estratégia
-  escolar) + Janeiro completo (17 páginas) = 42 páginas físicas.
-- ⏳ Próximo lote: fevereiro + março.
+- ✅ **Completo**: Partes 1+2 (25 páginas de reflexão pessoal e estratégia
+  escolar) + os 12 meses de 2027 completos (capa, conversa + checklist,
+  calendário, painel financeiro, semanas, fechamento) + carta final "À
+  mulher que chega a 2028" = 227 páginas físicas, igual ao total da versão
+  horizontal aprovada.
+- Construído em lotes (janeiro; fevereiro+março; abril+maio; junho a
+  dezembro), cada um testado (0 links quebrados, 0 overflow visível, 0
+  erros de console) antes do próximo.
 
 Conteúdo e cálculos preservados integralmente da versão horizontal aprovada —
 só a diagramação, a paleta e a tipografia mudam. A versão horizontal continua
@@ -47,7 +52,4 @@ intocada em `planner-2027/html-projeto/`.
 ## Pendências conhecidas
 
 - Abas de categoria "Extras" e "Adesivos" ainda não têm destino real (sem
-  conteúdo construído nesta versão vertical ainda).
-- Abas dos meses de fevereiro a dezembro ainda não têm destino (mostram
-  "ainda não construído" ao passar o mouse) — serão habilitadas conforme
-  cada lote for aprovado e construído.
+  conteúdo construído nesta versão vertical).
