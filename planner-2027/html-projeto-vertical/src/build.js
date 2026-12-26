@@ -127,7 +127,7 @@ function reguaEvolucao(label, outputClass) {
 // ---------- capa mensal — um único ornamento completo, fundo suave cíclico ----------
 function capaMes(nomeMes, tema, frase, mesIdx) {
   return pag(`capa-${nomeMes.toLowerCase()}`, `
-  ${ornamento("canto_inferior_direito.png", "bottom:4mm; right:4mm; width:72mm; z-index:1; opacity:.92;")}
+  ${ornamento("canto_inferior_direito.png", "bottom:-2mm; right:-2mm; width:118mm; z-index:1; opacity:.95;")}
   <div style="position:relative; z-index:2; display:flex; flex-direction:column; align-items:center; justify-content:center; height:100%; text-align:center;">
     <div class="titulo-mes" style="font-size:22mm;">${nomeMes.toLowerCase()}.</div>
     <div style="font-family:'Montserrat',sans-serif; font-weight:600; font-size:3.8mm; letter-spacing:.3mm; text-transform:uppercase; color:var(--rosa-antigo); margin:6mm 0 5mm;">${tema}</div>
