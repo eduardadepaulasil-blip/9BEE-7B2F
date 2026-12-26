@@ -21,6 +21,9 @@ function pascoa(ano) {
 }
 function addDias(d, n) { const r = new Date(d); r.setDate(r.getDate() + n); return r; }
 function ymd(d) { return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"); }
+// slug ASCII de um nome de mês, para usar em ids/hrefs (ex.: "Março" → "marco") — nunca usar
+// nomeMes.toLowerCase() puro em id/href, só em texto exibido, porque "março" quebraria os links
+function slugMes(nomeMes) { return nomeMes.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, ""); }
 
 const PASCOA = pascoa(ANO);
 const FERIADOS = {};
@@ -126,7 +129,7 @@ function reguaEvolucao(label, outputClass) {
 
 // ---------- capa mensal — um único ornamento completo, fundo suave cíclico ----------
 function capaMes(nomeMes, tema, frase, mesIdx) {
-  return pag(`capa-${nomeMes.toLowerCase()}`, `
+  return pag(`capa-${slugMes(nomeMes)}`, `
   ${ornamento("canto_inferior_direito.png", "bottom:-2mm; right:-2mm; width:118mm; z-index:1; opacity:.95;")}
   <div style="position:relative; z-index:2; display:flex; flex-direction:column; align-items:center; justify-content:center; height:100%; text-align:center;">
     <div class="titulo-mes" style="font-size:22mm;">${nomeMes.toLowerCase()}.</div>
@@ -196,7 +199,7 @@ function painelMensal(nomeMes) {
     ].map(t => `<div style="flex:1; min-height:0; display:flex; flex-direction:column; justify-content:flex-end;"><p class="corpo-medium" style="font-size:3.4mm; margin-bottom:1.2mm;">${t}</p>${campo("display:block; width:100%; background:transparent;")}</div>`).join("")}
   </div>`;
 
-  return pag(`meus-numeros-${nomeMes.toLowerCase()}`, `
+  return pag(`meus-numeros-${slugMes(nomeMes)}`, `
     <div class="painel-mensal" data-mes="${nomeMes}" style="display:flex; flex-direction:column; height:100%;">
       <div class="titulo-secao" style="font-size:6.6mm; margin-bottom:1.6mm; flex:none;">meus números,<br>minhas decisões</div>
       <p class="corpo" style="margin-bottom:3.6mm; font-size:3.5mm; flex:none;">Acompanhamento financeiro e de matrículas de ${nomeMes.toLowerCase()}.</p>
@@ -212,7 +215,7 @@ function painelMensal(nomeMes) {
 // ---------- fechamento mensal (2 páginas) + preparação do próximo mês ----------
 function fechamentoMesA(nomeMes, mesIdx) {
   const quadro = (bg, titulo, nLinhas) => `<div style="flex:1; background:${bg}; border-radius:2.5mm; padding:3.4mm 3.8mm; display:flex; flex-direction:column;${bg === "var(--branco)" ? " border:.2mm solid var(--linha);" : ""}"><p class="corpo-medium" style="color:var(--framboesa); margin-bottom:2mm; font-size:3.6mm; flex:none;">${titulo}</p><div style="flex:1; min-height:0; display:flex; flex-direction:column; justify-content:space-between;">${[...Array(nLinhas)].map(() => campo("display:block; width:100%; height:6mm; background:transparent;")).join("")}</div></div>`;
-  return pag(`fechamento-${nomeMes.toLowerCase()}-a`, `
+  return pag(`fechamento-${slugMes(nomeMes)}-a`, `
   <div style="display:flex; flex-direction:column; height:100%;">
     <div class="eyebrow" style="flex:none;">Antes de seguir, reconheça o caminho</div>
     <div class="h1" style="font-style:italic; margin-bottom:3mm; flex:none;">fechamento de ${nomeMes.toLowerCase()}</div>
@@ -236,7 +239,7 @@ function fechamentoMesA(nomeMes, mesIdx) {
 }
 function fechamentoMesB(nomeMesSeguinte, mesIdx) {
   const quadro = (bg, titulo, nLinhas) => `<div style="flex:1; background:${bg}; border-radius:2.5mm; padding:3.4mm 3.8mm; display:flex; flex-direction:column;${bg === "var(--branco)" ? " border:.2mm solid var(--linha);" : ""}"><p class="corpo-medium" style="color:var(--framboesa); margin-bottom:2mm; font-size:3.6mm; flex:none;">${titulo}</p><div style="flex:1; min-height:0; display:flex; flex-direction:column; justify-content:space-between;">${[...Array(nLinhas)].map(() => campo("display:block; width:100%; height:6mm; background:transparent;")).join("")}</div></div>`;
-  return pag(`fechamento-${MESES[mesIdx].toLowerCase()}-b`, `
+  return pag(`fechamento-${slugMes(MESES[mesIdx])}-b`, `
   <div style="display:flex; flex-direction:column; height:100%;">
     <div class="legenda" style="margin-bottom:2.6mm; flex:none;">Minha vida</div>
     <div style="display:grid; grid-template-columns:1fr 1fr; grid-template-rows:minmax(0,1fr) minmax(0,1fr); gap:3.4mm; flex:1; min-height:0; margin-bottom:4mm;">
@@ -254,7 +257,7 @@ function fechamentoMesB(nomeMesSeguinte, mesIdx) {
 `, "pagina com-chrome", mesIdx, "vida");
 }
 function preparacaoProximoMes(nomeMesSeguinte, mesIdx) {
-  return pag(`preparacao-${nomeMesSeguinte.toLowerCase()}`, `
+  return pag(`preparacao-${slugMes(nomeMesSeguinte)}`, `
   <div style="display:flex; flex-direction:column; height:100%;">
     <div class="eyebrow" style="flex:none;">O próximo mês começa agora</div>
     <div class="titulo-secao" style="font-size:9mm; margin-bottom:5mm; flex:none;">preparação de ${nomeMesSeguinte.toLowerCase()}</div>
@@ -398,9 +401,11 @@ function navSemana(idAnterior, idProximo, idCalendario) {
 }
 function semanalAltA(segunda, provocacao, mesIdx, idAnterior, idProximo) {
   const datas = semanaDatas(segunda);
-  const titulo = `semana de ${String(datas[0].getDate()).padStart(2, "0")} a ${String(datas[6].getDate()).padStart(2, "0")} de ${MESES[mesIdx].toLowerCase()}`;
+  const titulo = datas[6].getMonth() === datas[0].getMonth()
+    ? `semana de ${String(datas[0].getDate()).padStart(2, "0")} a ${String(datas[6].getDate()).padStart(2, "0")} de ${MESES[mesIdx].toLowerCase()}`
+    : `semana de ${String(datas[0].getDate()).padStart(2, "0")} de ${MESES[datas[0].getMonth()].toLowerCase()} a ${String(datas[6].getDate()).padStart(2, "0")} de ${MESES[datas[6].getMonth()].toLowerCase()}`;
   const id = `semana-${ymd(datas[0])}`;
-  const idCalendario = `calendario-${MESES[mesIdx].toLowerCase()}`;
+  const idCalendario = `calendario-${slugMes(MESES[mesIdx])}`;
   datas.forEach(d => { MAPA_SEMANA_POR_DIA[ymd(d)] = `${id}-esq`; });
   const esquerda = pag(`${id}-esq`, `
     <div style="display:flex; flex-direction:column; height:100%;">
@@ -420,7 +425,7 @@ function semanalAltA(segunda, provocacao, mesIdx, idAnterior, idProximo) {
 // semana parcial (início/fim do ano) — cabe numa página só
 function semanaParcial(datas, provocacao, mesIdx, idAnterior, idProximo) {
   const id = `semana-${ymd(datas[0])}`;
-  const idCalendario = `calendario-${MESES[mesIdx].toLowerCase()}`;
+  const idCalendario = `calendario-${slugMes(MESES[mesIdx])}`;
   datas.forEach(d => { MAPA_SEMANA_POR_DIA[ymd(d)] = id; });
   return { html: pag(id, `
     <div style="display:flex; flex-direction:column; height:100%;">
@@ -447,9 +452,9 @@ const CATEGORIA_DESTINO = {
   extras: null,
   adesivos: null,
 };
-const MES_CONSTRUIDO = [true]; // só janeiro, por enquanto — atualizado a cada lote
+const MES_CONSTRUIDO = [true, true, true]; // jan, fev, mar — atualizado a cada lote
 // id da primeira semana completa de cada mês (para o atalho "rotina semanal" da capa) — preenchido conforme os meses são construídos
-const PRIMEIRA_SEMANA_ID = ["semana-2027-01-04-esq"];
+const PRIMEIRA_SEMANA_ID = ["semana-2027-01-04-esq", "semana-2027-02-01-esq", "semana-2027-03-01-esq"];
 // mapa data (ymd) → id da página de semana correspondente — preenchido por semanalAltA/semanaParcial
 const MAPA_SEMANA_POR_DIA = {};
 
@@ -475,7 +480,7 @@ function atalhoCapa(tipo, label, href, ativo) {
 }
 // seis atalhos da abertura de cada mês, apontando para as páginas reais daquele mês
 function atalhosCapa(nomeMes, mesIdx) {
-  const m = nomeMes.toLowerCase();
+  const m = slugMes(nomeMes);
   const construido = !!MES_CONSTRUIDO[mesIdx];
   const itens = [
     ["calendario", "Calendário", `calendario-${m}`],
@@ -490,7 +495,7 @@ function atalhosCapa(nomeMes, mesIdx) {
 
 function navChrome(mesAtivoIdx, categoriaAtivaId) {
   const voltarMes = (mesAtivoIdx >= 0 && MES_CONSTRUIDO[mesAtivoIdx])
-    ? `<a class="voltar-mes" href="#capa-${MESES[mesAtivoIdx].toLowerCase()}" title="Voltar à abertura de ${MESES[mesAtivoIdx]}"><span class="voltar-mes-icone">${iconeSvg("voltar")}</span></a>`
+    ? `<a class="voltar-mes" href="#capa-${slugMes(MESES[mesAtivoIdx])}" title="Voltar à abertura de ${MESES[mesAtivoIdx]}"><span class="voltar-mes-icone">${iconeSvg("voltar")}</span></a>`
     : "";
   const topo = `<div class="nav-topo">
     <a class="inicio" href="#capa-principal" title="Início">⌂</a>
@@ -503,7 +508,7 @@ function navChrome(mesAtivoIdx, categoriaAtivaId) {
   </div>`;
   const lateral = `<div class="nav-lateral">
     <div class="ano">27</div>
-    ${MESES.map((m, i) => `<a class="mes ${i === mesAtivoIdx ? "ativa" : "inativa"}" href="${MES_CONSTRUIDO[i] ? "#capa-" + m.toLowerCase() : "#"}" title="${MES_CONSTRUIDO[i] ? m : m + " (ainda não construído)"}">${m.slice(0, 3).toUpperCase()}</a>`).join("")}
+    ${MESES.map((m, i) => `<a class="mes ${i === mesAtivoIdx ? "ativa" : "inativa"}" href="${MES_CONSTRUIDO[i] ? "#capa-" + slugMes(m) : "#"}" title="${MES_CONSTRUIDO[i] ? m : m + " (ainda não construído)"}">${m.slice(0, 3).toUpperCase()}</a>`).join("")}
   </div>`;
   return `<div class="nav-pagina">${topo}${lateral}</div>`;
 }
@@ -1141,7 +1146,7 @@ const SEMANAS_JANEIRO = [4, 11, 18, 25];
 SEMANAS_JANEIRO.forEach((dia, i) => {
   const provocacoes = ["Você está gerenciando sua escola ou apenas resolvendo problemas?", "Sua equipe sabe exatamente o que você espera dela?", "O que você fez nesta semana pelo crescimento da sua escola?", "O que você fez nesta semana por você?"];
   const idAnterior = i === 0 ? "semana-2027-01-01" : `semana-${ymd(new Date(2027, 0, SEMANAS_JANEIRO[i - 1]))}-esq`;
-  const idProximo = i === SEMANAS_JANEIRO.length - 1 ? null : `semana-${ymd(new Date(2027, 0, SEMANAS_JANEIRO[i + 1]))}-esq`;
+  const idProximo = i === SEMANAS_JANEIRO.length - 1 ? "semana-2027-02-01-esq" : `semana-${ymd(new Date(2027, 0, SEMANAS_JANEIRO[i + 1]))}-esq`;
   const r = semanalAltA(new Date(2027, 0, dia), provocacoes[i], 0, idAnterior, idProximo);
   addDupla(r.ids, [r.titulo + " (1/2)", r.titulo + " (2/2)"], r.html);
 });
@@ -1149,6 +1154,146 @@ SEMANAS_JANEIRO.forEach((dia, i) => {
 add("fechamento-janeiro-a", "Fechamento de janeiro (1/2)", fechamentoMesA("Janeiro", 0));
 add("fechamento-janeiro-b", "Fechamento de janeiro (2/2)", fechamentoMesB("Fevereiro", 0));
 add("preparacao-fevereiro", "Preparação de fevereiro", preparacaoProximoMes("Fevereiro", 0));
+
+// ============================================================
+// PARTE 4 — FEVEREIRO (completo)
+// ============================================================
+
+add("capa-fevereiro", "Capa de fevereiro", capaMes("Fevereiro", "tempo de acolher", "A segurança de uma criança começa no acolhimento de quem a recebe — e o mesmo vale para você.", 1));
+
+add("conversa-fevereiro", "Na Sala da Diretora · Fevereiro", pag("conversa-fevereiro", `
+  <div style="display:flex; flex-direction:column; height:100%;">
+    <div class="eyebrow" style="flex:none;">Na Sala da Diretora · Fevereiro</div>
+    <div class="h1" style="font-size:8mm; margin-bottom:4.5mm; flex:none;">o começo que acolhe</div>
+    <div style="display:flex; gap:6mm; flex:none; margin-bottom:3.5mm;">
+      <div style="flex:1.35;">
+        <p class="corpo" style="margin-bottom:3mm;">Diretora, se janeiro foi sobre preparar, fevereiro é sobre acolher.</p>
+        <p class="corpo" style="margin-bottom:3mm;">As crianças chegam — muitas pela primeira vez — trazendo famílias inteiras cheias de expectativas, dúvidas e, às vezes, medo. O período de adaptação não é só delas: também é seu, e da sua equipe.</p>
+        <p class="corpo-medium" style="color:var(--framboesa);">Cada choro, cada estranhamento, cada pequena conquista faz parte de um processo que não pode ser apressado.</p>
+      </div>
+      <div style="flex:1; background:var(--pessego); border-radius:2.5mm; padding:4mm 3.6mm; display:flex; align-items:center;">
+        <p class="corpo-medium" style="color:var(--framboesa); font-size:4mm; text-align:center;">Uma adaptação bem conduzida não elimina o choro. Ela constrói confiança.</p>
+      </div>
+    </div>
+    <p class="corpo-medium" style="color:var(--framboesa); margin-bottom:3.5mm; flex:none;">Neste mês, acolher é tão importante quanto organizar.</p>
+    <div style="display:flex; gap:7mm; flex:1; min-height:0; margin-bottom:3mm;">
+      <div style="flex:1; display:flex; flex-direction:column;"><p class="corpo-medium" style="min-height:11.5mm; margin-bottom:1.2mm;">O que preciso observar com mais atenção nesta fase de adaptação?</p>${campo("display:block; width:100%; margin-bottom:1.4mm;")}${campo("display:block; width:100%;")}</div>
+      <div style="flex:1; display:flex; flex-direction:column;"><p class="corpo-medium" style="min-height:11.5mm; margin-bottom:1.2mm;">Como posso apoiar minha equipe nos momentos mais sensíveis deste mês?</p>${campo("display:block; width:100%; margin-bottom:1.4mm;")}${campo("display:block; width:100%;")}</div>
+    </div>
+    <p style="background:var(--rosa-cha); color:var(--framboesa); border-radius:2.5mm; padding:4.5mm 5mm; font-family:'Montserrat',sans-serif; font-weight:700; font-size:5mm; text-align:center; flex:none;">Toda criança — e toda família — tem o seu próprio tempo de confiança.</p>
+  </div>
+`, "pagina com-chrome", 1, "gestao"));
+
+add("ferramenta-fevereiro", "Checklist do período de adaptação", pag("ferramenta-fevereiro", `
+  <div style="display:flex; flex-direction:column; height:100%;">
+    <div class="titulo-secao" style="margin-bottom:1.4mm; flex:none;">checklist do período de adaptação</div>
+    <p class="corpo" style="margin-bottom:2mm; font-size:3.4mm; flex:none;">Utilize este checklist para acompanhar a adaptação das crianças, das famílias e da equipe em fevereiro.</p>
+    <div style="display:grid; grid-template-columns:1fr 1fr; gap:0 6mm; flex:1; min-height:0;">
+      <div>
+        ${quadroChecklist("var(--rosa-cha)", "Acolhimento das famílias", ["Realizar a reunião de acolhimento com as famílias novas.", "Apresentar a rotina e os combinados da escola.", "Esclarecer dúvidas sobre o processo de adaptação.", "Compartilhar os canais de comunicação com os responsáveis."])}
+        ${quadroChecklist("var(--pessego)", "Rotina das crianças", ["Observar o comportamento de cada criança nos primeiros dias.", "Ajustar horários de sono e alimentação conforme necessário.", "Registrar observações individuais de adaptação.", "Criar rituais de acolhimento na chegada e na saída."])}
+        ${quadroChecklist("var(--areia)", "Comunicação com as famílias", ["Enviar relatos diários da adaptação.", "Agendar conversas individuais quando necessário.", "Orientar sobre os sinais normais da fase de adaptação.", "Reforçar a parceria entre escola e família."])}
+        ${quadroChecklist("var(--branco)", "Apoio à equipe", ["Garantir suporte emocional para os educadores.", "Organizar escalas que evitem sobrecarga.", "Alinhar o discurso da equipe com as famílias.", "Celebrar os pequenos avanços de cada turma."])}
+      </div>
+      <div style="display:flex; flex-direction:column;">
+        ${quadroChecklist("var(--rosa-cha)", "Observação pedagógica", ["Registrar o desenvolvimento de cada criança.", "Identificar necessidades específicas de apoio.", "Planejar atividades que facilitem o vínculo.", "Avaliar a adequação dos espaços às turmas."])}
+        <div style="flex:1; min-height:0; display:flex; flex-direction:column;">
+          <p class="corpo-medium" style="margin-bottom:1mm;">O que ainda precisa de atenção?</p>
+          <div style="flex:1; min-height:0; display:flex; flex-direction:column; justify-content:space-between;">${[0, 1, 2, 3].map(() => campo("display:block; width:100%;")).join("")}</div>
+        </div>
+      </div>
+    </div>
+    <p class="epigrafe" style="margin-top:2mm; flex:none;">Uma escola preparada acolhe não apenas os alunos, mas também as famílias e a equipe.</p>
+  </div>
+`, "pagina com-chrome", 1, "gestao"));
+
+add("calendario-fevereiro", "Calendário de fevereiro", pag("calendario-fevereiro", calendarioMes(ANO, 1), "pagina com-chrome", 1, "gestao"));
+
+add("meus-numeros-fevereiro", "Meus números, minhas decisões", painelMensal("Fevereiro"));
+
+// quatro semanas completas de fevereiro (Carnaval na semana de 08 a 14)
+const SEMANAS_FEVEREIRO = [1, 8, 15, 22];
+SEMANAS_FEVEREIRO.forEach((dia, i) => {
+  const provocacoes = ["Como está sendo a adaptação das crianças novas na sua escola?", "O recesso de Carnaval também pode ser um descanso para você?", "Sua equipe está dando conta emocionalmente deste início de ano?", "O que já mudou na rotina da escola desde o primeiro dia de aula?"];
+  const idAnterior = i === 0 ? "semana-2027-01-25-esq" : `semana-${ymd(new Date(2027, 1, SEMANAS_FEVEREIRO[i - 1]))}-esq`;
+  const idProximo = i === SEMANAS_FEVEREIRO.length - 1 ? "semana-2027-03-01-esq" : `semana-${ymd(new Date(2027, 1, SEMANAS_FEVEREIRO[i + 1]))}-esq`;
+  const r = semanalAltA(new Date(2027, 1, dia), provocacoes[i], 1, idAnterior, idProximo);
+  addDupla(r.ids, [r.titulo + " (1/2)", r.titulo + " (2/2)"], r.html);
+});
+
+add("fechamento-fevereiro-a", "Fechamento de fevereiro (1/2)", fechamentoMesA("Fevereiro", 1));
+add("fechamento-fevereiro-b", "Fechamento de fevereiro (2/2)", fechamentoMesB("Março", 1));
+add("preparacao-marco", "Preparação de março", preparacaoProximoMes("Março", 1));
+
+// ============================================================
+// PARTE 5 — MARÇO (completo)
+// ============================================================
+
+add("capa-marco", "Capa de março", capaMes("Março", "tempo de consolidar", "Depois do acolhimento, vem a rotina — e é nela que a confiança se constrói todos os dias.", 2));
+
+add("conversa-marco", "Na Sala da Diretora · Março", pag("conversa-marco", `
+  <div style="display:flex; flex-direction:column; height:100%;">
+    <div class="eyebrow" style="flex:none;">Na Sala da Diretora · Março</div>
+    <div class="h1" style="font-size:8mm; margin-bottom:4.5mm; flex:none;">da adaptação à rotina</div>
+    <div style="display:flex; gap:6mm; flex:none; margin-bottom:3.5mm;">
+      <div style="flex:1.35;">
+        <p class="corpo" style="margin-bottom:3mm;">Diretora, se fevereiro foi sobre acolher, março é sobre sustentar.</p>
+        <p class="corpo" style="margin-bottom:3mm;">As famílias já conhecem a escola. As crianças já têm uma rotina. Agora é hora de observar com mais profundidade o que está funcionando — e o que ainda precisa de ajuste.</p>
+        <p class="corpo-medium" style="color:var(--framboesa);">Março também é o mês da primeira reunião de pais do ano, um momento importante para fortalecer a parceria com as famílias.</p>
+      </div>
+      <div style="flex:1; background:var(--areia); border-radius:2.5mm; padding:4mm 3.6mm; display:flex; align-items:center;">
+        <p class="corpo-medium" style="color:var(--framboesa); font-size:4mm; text-align:center;">Rotina não é repetição vazia. É o que dá segurança para crescer.</p>
+      </div>
+    </div>
+    <p class="corpo-medium" style="color:var(--framboesa); margin-bottom:3.5mm; flex:none;">Neste mês, observe, ajuste e comunique com clareza.</p>
+    <div style="display:flex; gap:7mm; flex:1; min-height:0; margin-bottom:3mm;">
+      <div style="flex:1; display:flex; flex-direction:column;"><p class="corpo-medium" style="min-height:11.5mm; margin-bottom:1.2mm;">O que já está funcionando bem na rotina da escola?</p>${campo("display:block; width:100%; margin-bottom:1.4mm;")}${campo("display:block; width:100%;")}</div>
+      <div style="flex:1; display:flex; flex-direction:column;"><p class="corpo-medium" style="min-height:11.5mm; margin-bottom:1.2mm;">O que ainda precisa de ajuste?</p>${campo("display:block; width:100%; margin-bottom:1.4mm;")}${campo("display:block; width:100%;")}</div>
+    </div>
+    <p style="background:var(--rosa-cha); color:var(--framboesa); border-radius:2.5mm; padding:4.5mm 5mm; font-family:'Montserrat',sans-serif; font-weight:700; font-size:5mm; text-align:center; flex:none;">E neste mês, não esqueça: você também merece ser celebrada.</p>
+  </div>
+`, "pagina com-chrome", 2, "gestao"));
+
+add("ferramenta-marco", "Checklist da primeira reunião de pais", pag("ferramenta-marco", `
+  <div style="display:flex; flex-direction:column; height:100%;">
+    <div class="titulo-secao" style="margin-bottom:1.4mm; flex:none;">checklist da primeira reunião de pais</div>
+    <p class="corpo" style="margin-bottom:2mm; font-size:3.4mm; flex:none;">Utilize este checklist para organizar a primeira reunião de pais e consolidar a rotina do primeiro trimestre.</p>
+    <div style="display:grid; grid-template-columns:1fr 1fr; gap:0 6mm; flex:1; min-height:0;">
+      <div>
+        ${quadroChecklist("var(--rosa-cha)", "Preparação da reunião", ["Definir pauta e objetivos da reunião.", "Preparar relatório de desenvolvimento das turmas.", "Organizar a logística (data, local, materiais).", "Convidar e confirmar presença das famílias."])}
+        ${quadroChecklist("var(--pessego)", "Observação do desenvolvimento", ["Registrar avanços individuais de cada criança.", "Identificar pontos de atenção a comunicar às famílias.", "Atualizar portfólios ou registros pedagógicos.", "Alinhar observações com a equipe pedagógica."])}
+        ${quadroChecklist("var(--areia)", "Comunicação com as famílias", ["Preparar materiais de apoio para a reunião.", "Definir como acolher dúvidas e sugestões.", "Planejar os próximos passos após a reunião.", "Reforçar os canais de comunicação contínua."])}
+      </div>
+      <div style="display:flex; flex-direction:column;">
+        ${quadroChecklist("var(--branco)", "Gestão de equipe", ["Alinhar o discurso da equipe para a reunião.", "Reconhecer o esforço da equipe neste trimestre.", "Ajustar escalas considerando a Semana Santa.", "Planejar a formação continuada do próximo bimestre."])}
+        ${quadroChecklist("var(--rosa-cha)", "Estrutura e manutenção", ["Revisar manutenções pendentes da estrutura física.", "Conferir materiais pedagógicos para o próximo bimestre.", "Avaliar necessidades de compra ou reposição.", "Organizar o espaço para a reunião de pais."])}
+        <div style="flex:1; min-height:0; display:flex; flex-direction:column;">
+          <p class="corpo-medium" style="margin-bottom:1mm;">O que ainda precisa de atenção?</p>
+          <div style="flex:1; min-height:0; display:flex; flex-direction:column; justify-content:space-between;">${[0, 1].map(() => campo("display:block; width:100%;")).join("")}</div>
+        </div>
+      </div>
+    </div>
+    <p class="epigrafe" style="margin-top:2mm; flex:none;">Consolidar uma rotina é um trabalho silencioso — mas é o que sustenta tudo o que vem depois.</p>
+  </div>
+`, "pagina com-chrome", 2, "gestao"));
+
+add("calendario-marco", "Calendário de março", pag("calendario-marco", calendarioMes(ANO, 2), "pagina com-chrome", 2, "gestao"));
+
+add("meus-numeros-marco", "Meus números, minhas decisões", painelMensal("Março"));
+
+// cinco semanas completas de março (a última cruza para abril; Semana Santa na semana de 22 a 28)
+const SEMANAS_MARCO = [1, 8, 15, 22, 29];
+SEMANAS_MARCO.forEach((dia, i) => {
+  const provocacoes = ["O que já está funcionando bem na rotina da escola?", "Como você tem se preparado para a primeira reunião de pais do ano?", "O que as famílias têm comunicado sobre a adaptação dos filhos?", "Nesta Semana Santa, o que você quer celebrar antes de descansar?", "O que você aprendeu sobre sua liderança neste primeiro trimestre?"];
+  const idAnterior = i === 0 ? "semana-2027-02-22-esq" : `semana-${ymd(new Date(2027, 2, SEMANAS_MARCO[i - 1]))}-esq`;
+  const idProximo = i === SEMANAS_MARCO.length - 1 ? null : `semana-${ymd(new Date(2027, 2, SEMANAS_MARCO[i + 1]))}-esq`;
+  const r = semanalAltA(new Date(2027, 2, dia), provocacoes[i], 2, idAnterior, idProximo);
+  addDupla(r.ids, [r.titulo + " (1/2)", r.titulo + " (2/2)"], r.html);
+});
+
+add("fechamento-marco-a", "Fechamento de março (1/2)", fechamentoMesA("Março", 2));
+add("fechamento-marco-b", "Fechamento de março (2/2)", fechamentoMesB("Abril", 2));
+add("preparacao-abril", "Preparação de abril", preparacaoProximoMes("Abril", 2));
 
 // ============================================================
 // montagem final
