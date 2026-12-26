@@ -452,9 +452,9 @@ const CATEGORIA_DESTINO = {
   extras: null,
   adesivos: null,
 };
-const MES_CONSTRUIDO = [true, true, true]; // jan, fev, mar — atualizado a cada lote
+const MES_CONSTRUIDO = [true, true, true, true, true]; // jan–mai — atualizado a cada lote
 // id da primeira semana completa de cada mês (para o atalho "rotina semanal" da capa) — preenchido conforme os meses são construídos
-const PRIMEIRA_SEMANA_ID = ["semana-2027-01-04-esq", "semana-2027-02-01-esq", "semana-2027-03-01-esq"];
+const PRIMEIRA_SEMANA_ID = ["semana-2027-01-04-esq", "semana-2027-02-01-esq", "semana-2027-03-01-esq", "semana-2027-04-05-esq", "semana-2027-05-03-esq"];
 // mapa data (ymd) → id da página de semana correspondente — preenchido por semanalAltA/semanaParcial
 const MAPA_SEMANA_POR_DIA = {};
 
@@ -1286,7 +1286,7 @@ const SEMANAS_MARCO = [1, 8, 15, 22, 29];
 SEMANAS_MARCO.forEach((dia, i) => {
   const provocacoes = ["O que já está funcionando bem na rotina da escola?", "Como você tem se preparado para a primeira reunião de pais do ano?", "O que as famílias têm comunicado sobre a adaptação dos filhos?", "Nesta Semana Santa, o que você quer celebrar antes de descansar?", "O que você aprendeu sobre sua liderança neste primeiro trimestre?"];
   const idAnterior = i === 0 ? "semana-2027-02-22-esq" : `semana-${ymd(new Date(2027, 2, SEMANAS_MARCO[i - 1]))}-esq`;
-  const idProximo = i === SEMANAS_MARCO.length - 1 ? null : `semana-${ymd(new Date(2027, 2, SEMANAS_MARCO[i + 1]))}-esq`;
+  const idProximo = i === SEMANAS_MARCO.length - 1 ? "semana-2027-04-05-esq" : `semana-${ymd(new Date(2027, 2, SEMANAS_MARCO[i + 1]))}-esq`;
   const r = semanalAltA(new Date(2027, 2, dia), provocacoes[i], 2, idAnterior, idProximo);
   addDupla(r.ids, [r.titulo + " (1/2)", r.titulo + " (2/2)"], r.html);
 });
@@ -1294,6 +1294,146 @@ SEMANAS_MARCO.forEach((dia, i) => {
 add("fechamento-marco-a", "Fechamento de março (1/2)", fechamentoMesA("Março", 2));
 add("fechamento-marco-b", "Fechamento de março (2/2)", fechamentoMesB("Abril", 2));
 add("preparacao-abril", "Preparação de abril", preparacaoProximoMes("Abril", 2));
+
+// ============================================================
+// PARTE 6 — ABRIL (completo)
+// ============================================================
+
+add("capa-abril", "Capa de abril", capaMes("Abril", "tempo de observar", "Observar com atenção é a forma mais honesta de cuidar.", 3));
+
+add("conversa-abril", "Na Sala da Diretora · Abril", pag("conversa-abril", `
+  <div style="display:flex; flex-direction:column; height:100%;">
+    <div class="eyebrow" style="flex:none;">Na Sala da Diretora · Abril</div>
+    <div class="h1" style="font-size:8mm; margin-bottom:4.5mm; flex:none;">olhar que transforma</div>
+    <div style="display:flex; gap:6mm; flex:none; margin-bottom:3.5mm;">
+      <div style="flex:1.35;">
+        <p class="corpo" style="margin-bottom:3mm;">Diretora, depois de acolher e consolidar a rotina, abril convida a um olhar mais profundo.</p>
+        <p class="corpo" style="margin-bottom:3mm;">É tempo de observar com atenção o desenvolvimento de cada criança, perceber o que a rotina já revelou e ajustar o que for preciso antes do fechamento do primeiro bimestre.</p>
+        <p class="corpo-medium" style="color:var(--framboesa);">Pequenos ajustes, feitos a tempo, evitam grandes problemas mais à frente.</p>
+      </div>
+      <div style="flex:1; background:var(--pessego); border-radius:2.5mm; padding:4mm 3.6mm; display:flex; align-items:center;">
+        <p class="corpo-medium" style="color:var(--framboesa); font-size:4mm; text-align:center;">Observar não é vigiar. É enxergar o que cada criança está pronta para mostrar.</p>
+      </div>
+    </div>
+    <p class="corpo-medium" style="color:var(--framboesa); margin-bottom:3.5mm; flex:none;">Neste mês, o detalhe importa mais do que o volume de tarefas.</p>
+    <div style="display:flex; gap:7mm; flex:1; min-height:0; margin-bottom:3mm;">
+      <div style="flex:1; display:flex; flex-direction:column;"><p class="corpo-medium" style="min-height:11.5mm; margin-bottom:1.2mm;">O que a observação deste bimestre revelou sobre minha escola?</p>${campo("display:block; width:100%; margin-bottom:1.4mm;")}${campo("display:block; width:100%;")}</div>
+      <div style="flex:1; display:flex; flex-direction:column;"><p class="corpo-medium" style="min-height:11.5mm; margin-bottom:1.2mm;">Que ajuste pedagógico preciso priorizar agora?</p>${campo("display:block; width:100%; margin-bottom:1.4mm;")}${campo("display:block; width:100%;")}</div>
+    </div>
+    <p style="background:var(--rosa-cha); color:var(--framboesa); border-radius:2.5mm; padding:4.5mm 5mm; font-family:'Montserrat',sans-serif; font-weight:700; font-size:5mm; text-align:center; flex:none;">Pequenos ajustes, feitos a tempo, evitam grandes problemas mais à frente.</p>
+  </div>
+`, "pagina com-chrome", 3, "gestao"));
+
+add("ferramenta-abril", "Checklist do fechamento do bimestre", pag("ferramenta-abril", `
+  <div style="display:flex; flex-direction:column; height:100%;">
+    <div class="titulo-secao" style="margin-bottom:1.4mm; flex:none;">checklist do fechamento do bimestre</div>
+    <p class="corpo" style="margin-bottom:2mm; font-size:3.4mm; flex:none;">Utilize este checklist para organizar o fechamento do primeiro bimestre e o planejamento do próximo.</p>
+    <div style="display:grid; grid-template-columns:1fr 1fr; gap:0 6mm; flex:1; min-height:0;">
+      <div>
+        ${quadroChecklist("var(--rosa-cha)", "Registro pedagógico", ["Atualizar os registros de desenvolvimento de cada criança.", "Organizar os portfólios do bimestre.", "Revisar os planejamentos semanais aplicados.", "Identificar lacunas a trabalhar no próximo bimestre."])}
+        ${quadroChecklist("var(--pessego)", "Avaliação da equipe", ["Conversar individualmente com cada educadora.", "Reconhecer avanços e desafios da equipe.", "Alinhar expectativas para o segundo bimestre.", "Planejar formação sobre os pontos identificados."])}
+        ${quadroChecklist("var(--areia)", "Comunicação com as famílias", ["Preparar o retorno pedagógico do bimestre.", "Agendar conversas individuais quando necessário.", "Compartilhar conquistas e desafios com transparência.", "Reforçar os combinados para o próximo período."])}
+      </div>
+      <div style="display:flex; flex-direction:column;">
+        ${quadroChecklist("var(--branco)", "Estrutura e materiais", ["Avaliar o desgaste de materiais e brinquedos.", "Planejar reposições para o próximo bimestre.", "Revisar a adequação dos espaços às turmas.", "Conferir a manutenção preventiva agendada."])}
+        ${quadroChecklist("var(--rosa-cha)", "Planejamento do próximo bimestre", ["Definir os objetivos pedagógicos do 2º bimestre.", "Revisar o calendário de eventos e datas comemorativas.", "Alinhar o projeto pedagógico com a coordenação.", "Preparar a comunicação sobre o que vem a seguir."])}
+        <div style="flex:1; min-height:0; display:flex; flex-direction:column;">
+          <p class="corpo-medium" style="margin-bottom:1mm;">O que ainda precisa de atenção?</p>
+          <div style="flex:1; min-height:0; display:flex; flex-direction:column; justify-content:space-between;">${[0, 1].map(() => campo("display:block; width:100%;")).join("")}</div>
+        </div>
+      </div>
+    </div>
+    <p class="epigrafe" style="margin-top:2mm; flex:none;">Observar com cuidado é o primeiro passo para ajustar com acerto.</p>
+  </div>
+`, "pagina com-chrome", 3, "gestao"));
+
+add("calendario-abril", "Calendário de abril", pag("calendario-abril", calendarioMes(ANO, 3), "pagina com-chrome", 3, "gestao"));
+
+add("meus-numeros-abril", "Meus números, minhas decisões", painelMensal("Abril"));
+
+// quatro semanas completas de abril (Tiradentes na semana de 19 a 25; a última cruza para maio)
+const SEMANAS_ABRIL = [5, 12, 19, 26];
+SEMANAS_ABRIL.forEach((dia, i) => {
+  const provocacoes = ["O que a rotina das últimas semanas revelou sobre cada criança?", "Você tem reservado tempo para observar, não só para resolver?", "O que precisa de ajuste antes do fechamento do bimestre?", "O que você quer celebrar neste fechamento de bimestre?"];
+  const idAnterior = i === 0 ? "semana-2027-03-29-esq" : `semana-${ymd(new Date(2027, 3, SEMANAS_ABRIL[i - 1]))}-esq`;
+  const idProximo = i === SEMANAS_ABRIL.length - 1 ? "semana-2027-05-03-esq" : `semana-${ymd(new Date(2027, 3, SEMANAS_ABRIL[i + 1]))}-esq`;
+  const r = semanalAltA(new Date(2027, 3, dia), provocacoes[i], 3, idAnterior, idProximo);
+  addDupla(r.ids, [r.titulo + " (1/2)", r.titulo + " (2/2)"], r.html);
+});
+
+add("fechamento-abril-a", "Fechamento de abril (1/2)", fechamentoMesA("Abril", 3));
+add("fechamento-abril-b", "Fechamento de abril (2/2)", fechamentoMesB("Maio", 3));
+add("preparacao-maio", "Preparação de maio", preparacaoProximoMes("Maio", 3));
+
+// ============================================================
+// PARTE 7 — MAIO (completo)
+// ============================================================
+
+add("capa-maio", "Capa de maio", capaMes("Maio", "tempo de celebrar", "O amor que atravessa gerações também passa pela escola.", 4));
+
+add("conversa-maio", "Na Sala da Diretora · Maio", pag("conversa-maio", `
+  <div style="display:flex; flex-direction:column; height:100%;">
+    <div class="eyebrow" style="flex:none;">Na Sala da Diretora · Maio</div>
+    <div class="h1" style="font-size:8mm; margin-bottom:4.5mm; flex:none;">o mês que celebra</div>
+    <div style="display:flex; gap:6mm; flex:none; margin-bottom:3.5mm;">
+      <div style="flex:1.35;">
+        <p class="corpo" style="margin-bottom:3mm;">Diretora, maio é um dos meses mais emocionantes do calendário escolar — e um dos mais exigentes.</p>
+        <p class="corpo" style="margin-bottom:3mm;">A festa das mães mobiliza a escola inteira: ensaios, lembrancinhas, decoração, logística... e, no meio de tudo isso, é fácil esquecer de também se incluir na celebração.</p>
+        <p class="corpo-medium" style="color:var(--framboesa);">Você também é mãe, filha, ou alguém que ama — não se esqueça de se incluir nesta celebração.</p>
+      </div>
+      <div style="flex:1; background:var(--areia); border-radius:2.5mm; padding:4mm 3.6mm; display:flex; align-items:center;">
+        <p class="corpo-medium" style="color:var(--framboesa); font-size:4mm; text-align:center;">Celebrar o vínculo entre família e escola é também celebrar o seu trabalho.</p>
+      </div>
+    </div>
+    <p class="corpo-medium" style="color:var(--framboesa); margin-bottom:3.5mm; flex:none;">Neste mês, organize a celebração sem se perder dela.</p>
+    <div style="display:flex; gap:7mm; flex:1; min-height:0; margin-bottom:3mm;">
+      <div style="flex:1; display:flex; flex-direction:column;"><p class="corpo-medium" style="min-height:11.5mm; margin-bottom:1.2mm;">Como você está se sentindo neste mês de tantas emoções?</p>${campo("display:block; width:100%; margin-bottom:1.4mm;")}${campo("display:block; width:100%;")}</div>
+      <div style="flex:1; display:flex; flex-direction:column;"><p class="corpo-medium" style="min-height:11.5mm; margin-bottom:1.2mm;">O que a festa das mães representa para a cultura da sua escola?</p>${campo("display:block; width:100%; margin-bottom:1.4mm;")}${campo("display:block; width:100%;")}</div>
+    </div>
+    <p style="background:var(--rosa-cha); color:var(--framboesa); border-radius:2.5mm; padding:4.5mm 5mm; font-family:'Montserrat',sans-serif; font-weight:700; font-size:5mm; text-align:center; flex:none;">Celebrar o vínculo entre família e escola é também celebrar o seu trabalho.</p>
+  </div>
+`, "pagina com-chrome", 4, "gestao"));
+
+add("ferramenta-maio", "Checklist da festa das mães", pag("ferramenta-maio", `
+  <div style="display:flex; flex-direction:column; height:100%;">
+    <div class="titulo-secao" style="margin-bottom:1.4mm; flex:none;">checklist da festa das mães</div>
+    <p class="corpo" style="margin-bottom:2mm; font-size:3.4mm; flex:none;">Utilize este checklist para organizar a celebração do Dia das Mães com leveza e cuidado.</p>
+    <div style="display:grid; grid-template-columns:1fr 1fr; gap:0 6mm; flex:1; min-height:0;">
+      <div>
+        ${quadroChecklist("var(--rosa-cha)", "Planejamento do evento", ["Definir data, horário e formato da celebração.", "Reservar ou organizar o espaço do evento.", "Definir o tema e a estética da decoração.", "Elaborar o cronograma do dia."])}
+        ${quadroChecklist("var(--pessego)", "Produção pedagógica", ["Planejar a atividade ou apresentação das turmas.", "Preparar as lembrancinhas com as crianças.", "Ensaiar com tempo e sem pressão.", "Envolver as famílias que não puderem comparecer."])}
+        ${quadroChecklist("var(--areia)", "Comunicação com as famílias", ["Enviar o convite com antecedência.", "Confirmar presença das famílias.", "Orientar sobre horários e logística de chegada.", "Agradecer a presença após o evento."])}
+      </div>
+      <div style="display:flex; flex-direction:column;">
+        ${quadroChecklist("var(--branco)", "Logística e estrutura", ["Organizar a decoração do espaço.", "Providenciar materiais e lembrancinhas.", "Planejar o cafezinho ou lanche de confraternização.", "Definir responsáveis por cada etapa do evento."])}
+        ${quadroChecklist("var(--rosa-cha)", "Depois da festa", ["Agradecer à equipe pelo empenho.", "Registrar fotos e momentos especiais.", "Coletar feedback das famílias.", "Celebrar o resultado com a equipe."])}
+        <div style="flex:1; min-height:0; display:flex; flex-direction:column;">
+          <p class="corpo-medium" style="margin-bottom:1mm;">O que ainda precisa de atenção?</p>
+          <div style="flex:1; min-height:0; display:flex; flex-direction:column; justify-content:space-between;">${[0, 1].map(() => campo("display:block; width:100%;")).join("")}</div>
+        </div>
+      </div>
+    </div>
+    <p class="epigrafe" style="margin-top:2mm; flex:none;">Uma festa bem planejada não sobrecarrega. Ela aproxima.</p>
+  </div>
+`, "pagina com-chrome", 4, "gestao"));
+
+add("calendario-maio", "Calendário de maio", pag("calendario-maio", calendarioMes(ANO, 4), "pagina com-chrome", 4, "gestao"));
+
+add("meus-numeros-maio", "Meus números, minhas decisões", painelMensal("Maio"));
+
+// cinco semanas completas de maio (Dia das Mães em 09/05; Corpus Christi em 27/05; a última cruza para junho)
+const SEMANAS_MAIO = [3, 10, 17, 24, 31];
+SEMANAS_MAIO.forEach((dia, i) => {
+  const provocacoes = ["Como você está se preparando, emocionalmente, para este mês?", "O que a festa das mães revelou sobre a cultura da sua escola?", "Você tem comemorado também as suas próprias conquistas?", "Um feriado no meio da semana — o que você fez com esse tempo?", "O que você quer levar deste mês para o próximo?"];
+  const idAnterior = i === 0 ? "semana-2027-04-26-esq" : `semana-${ymd(new Date(2027, 4, SEMANAS_MAIO[i - 1]))}-esq`;
+  const idProximo = i === SEMANAS_MAIO.length - 1 ? null : `semana-${ymd(new Date(2027, 4, SEMANAS_MAIO[i + 1]))}-esq`;
+  const r = semanalAltA(new Date(2027, 4, dia), provocacoes[i], 4, idAnterior, idProximo);
+  addDupla(r.ids, [r.titulo + " (1/2)", r.titulo + " (2/2)"], r.html);
+});
+
+add("fechamento-maio-a", "Fechamento de maio (1/2)", fechamentoMesA("Maio", 4));
+add("fechamento-maio-b", "Fechamento de maio (2/2)", fechamentoMesB("Junho", 4));
+add("preparacao-junho", "Preparação de junho", preparacaoProximoMes("Junho", 4));
 
 // ============================================================
 // montagem final
