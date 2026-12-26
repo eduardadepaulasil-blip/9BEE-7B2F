@@ -79,9 +79,9 @@ function construirRodaSVG(setores, larguraMM, alturaMM) {
   }
   return `<svg width="420" height="400" viewBox="0 0 420 400" style="width:${larguraMM}mm; height:${alturaMM}mm; display:block;"><g transform="translate(60,55)">${g}</g></svg>`;
 }
-function rodaSVG() { return construirRodaSVG(SETORES_RODA, 92, 87.4); }
+function rodaSVG() { return construirRodaSVG(SETORES_RODA, 100, 95.3); }
 function rodaLista() {
-  return SETORES_RODA.map((s, i) => `<div style="margin-bottom:1.8mm;"><span class="legenda">${i + 1}. ${s}</span>${campo("display:block; width:100%; height:auto;")}</div>`).join("\n");
+  return SETORES_RODA.map((s, i) => `<div style="margin-bottom:.8mm;"><span class="legenda">${i + 1}. ${s}</span>${campo("display:block; width:100%; height:auto;")}</div>`).join("\n");
 }
 
 // ---------- roda dos pilares da gestão escolar ----------
@@ -484,17 +484,19 @@ add("planner-pertence-a", "Este planner pertence a", pag("planner-pertence-a", `
 add("carta-boas-vindas", "Carta de boas-vindas", pag("carta-boas-vindas", `
   <div style="display:flex; flex-direction:column; height:100%;">
     <div class="eyebrow" style="flex:none;">Uma carta para você</div>
-    <div class="titulo-secao" style="margin-bottom:3.5mm;">carta de boas-vindas</div>
-    <p class="corpo" style="max-width:150mm; margin-bottom:2.6mm;">Querida diretora,</p>
-    <p class="corpo" style="max-width:150mm; margin-bottom:2.6mm;">Mais um ano começa. E, com ele, chegam novos planos, desafios, expectativas e aquela vontade de fazer tudo acontecer.</p>
-    <p class="corpo" style="max-width:150mm; margin-bottom:2.6mm;">Eu sei que, por trás de uma escola, existe uma mulher que pensa em mil coisas ao mesmo tempo. Que organiza, resolve, acolhe, lidera, toma decisões e, muitas vezes, leva para casa preocupações que ninguém vê.</p>
-    <p class="corpo" style="max-width:150mm; margin-bottom:2.6mm;">Mas também sei que, antes de ser diretora, você é uma pessoa. Tem sonhos que não envolvem a escola, compromissos que não cabem na agenda profissional e uma vida que merece ser vivida com a mesma dedicação que você oferece ao seu trabalho.</p>
-    <p class="corpo-medium" style="max-width:150mm; color:var(--framboesa); margin-bottom:2.6mm;">Foi pensando nisso que este planner nasceu.</p>
-    <p class="corpo" style="max-width:150mm; margin-bottom:2.6mm;">Não para que você consiga fazer ainda mais coisas, mas para que consiga fazer o que realmente importa, com mais intenção, organização e equilíbrio.</p>
-    <p class="corpo" style="max-width:150mm; margin-bottom:2.6mm;">Aqui, vamos planejar a escola que você deseja construir, mas também olhar para a mulher que existe além da direção.</p>
-    <p class="corpo-medium" style="max-width:150mm; color:var(--framboesa); margin-bottom:2.6mm;">Você não precisa dar conta de tudo, todos os dias. Precisa aprender a reconhecer suas prioridades, respeitar seus limites e celebrar o caminho que está construindo.</p>
-    <p class="corpo" style="max-width:150mm; margin-bottom:2.6mm;">Que 2027 seja um ano de crescimento, conquistas e, principalmente, de uma vida que faça sentido para você.</p>
-    <p class="corpo" style="margin-top:auto;">Com carinho,<br>Eduarda<br><span style="opacity:.6;">Na Sala da Diretora</span></p>
+    <div class="titulo-secao" style="margin-bottom:3.5mm; flex:none;">carta de boas-vindas</div>
+    <div style="flex:1; min-height:0; display:flex; flex-direction:column; justify-content:center;">
+      <p class="corpo" style="max-width:150mm; margin-bottom:3.4mm;">Querida diretora,</p>
+      <p class="corpo" style="max-width:150mm; margin-bottom:3.4mm;">Mais um ano começa. E, com ele, chegam novos planos, desafios, expectativas e aquela vontade de fazer tudo acontecer.</p>
+      <p class="corpo" style="max-width:150mm; margin-bottom:3.4mm;">Eu sei que, por trás de uma escola, existe uma mulher que pensa em mil coisas ao mesmo tempo. Que organiza, resolve, acolhe, lidera, toma decisões e, muitas vezes, leva para casa preocupações que ninguém vê.</p>
+      <p class="corpo" style="max-width:150mm; margin-bottom:3.4mm;">Mas também sei que, antes de ser diretora, você é uma pessoa. Tem sonhos que não envolvem a escola, compromissos que não cabem na agenda profissional e uma vida que merece ser vivida com a mesma dedicação que você oferece ao seu trabalho.</p>
+      <p class="corpo-medium" style="max-width:150mm; color:var(--framboesa); margin-bottom:3.4mm;">Foi pensando nisso que este planner nasceu.</p>
+      <p class="corpo" style="max-width:150mm; margin-bottom:3.4mm;">Não para que você consiga fazer ainda mais coisas, mas para que consiga fazer o que realmente importa, com mais intenção, organização e equilíbrio.</p>
+      <p class="corpo" style="max-width:150mm; margin-bottom:3.4mm;">Aqui, vamos planejar a escola que você deseja construir, mas também olhar para a mulher que existe além da direção.</p>
+      <p class="corpo-medium" style="max-width:150mm; color:var(--framboesa); margin-bottom:3.4mm;">Você não precisa dar conta de tudo, todos os dias. Precisa aprender a reconhecer suas prioridades, respeitar seus limites e celebrar o caminho que está construindo.</p>
+      <p class="corpo" style="max-width:150mm; margin-bottom:3.4mm;">Que 2027 seja um ano de crescimento, conquistas e, principalmente, de uma vida que faça sentido para você.</p>
+    </div>
+    <p class="corpo" style="flex:none;">Com carinho,<br>Eduarda<br><span style="opacity:.6;">Na Sala da Diretora</span></p>
   </div>
 `, "pagina com-chrome", -1, "vida"));
 
@@ -523,10 +525,8 @@ add("roda-da-vida", "Minha roda da vida", pag("roda-da-vida", `
     <div class="titulo-secao" style="margin-bottom:1.6mm; flex:none;">minha roda da vida</div>
     <p class="corpo" style="font-size:3.4mm; margin-bottom:1.2mm; flex:none;">A vida é feita de diferentes áreas que, juntas, influenciam nosso bem-estar. Nem todas estarão em equilíbrio o tempo inteiro, e tudo bem. O importante é reconhecer quais precisam de mais cuidado neste momento.</p>
     <p class="corpo-medium" style="color:var(--framboesa); font-size:3.4mm; margin-bottom:2mm; flex:none;">Avalie de 0 a 10 o quanto você está satisfeita com cada área da sua vida.</p>
-    <div style="display:flex; gap:6mm; align-items:flex-start; flex:1; min-height:0;">
-      <div style="flex:none;">${rodaSVG()}</div>
-      <div style="flex:1; padding-top:1mm;">${rodaLista()}</div>
-    </div>
+    <div style="display:flex; flex-direction:column; align-items:center; flex:none; margin-bottom:1.5mm;">${rodaSVG()}</div>
+    <div style="display:grid; grid-template-columns:1fr 1fr; gap:1mm 10mm; flex:none;">${rodaLista()}</div>
     <p class="corpo-medium" style="color:var(--framboesa); font-size:3.3mm; margin:2mm 0 .8mm; flex:none;">Depois de preencher sua roda, reflita:</p>
     <p class="corpo-medium" style="font-size:3.3mm; margin-bottom:.8mm; flex:none;">Qual área está pedindo mais atenção?</p>
     ${campo("display:block; margin-bottom:1mm; width:100%; height:5.6mm;")}
