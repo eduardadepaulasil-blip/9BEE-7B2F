@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, useTransition } from "react";
-import { atualizarStatus, atualizarEdicoes } from "@/app/admin/actions";
+import { atualizarStatus, atualizarEdicoes, regenerarLinkAcesso } from "@/app/admin/actions";
 
 type Cliente = {
   id: string;
@@ -12,6 +12,8 @@ type Cliente = {
   edicoes_liberadas: string[];
   origem: string | null;
   criado_em: string;
+  acesso_link: string | null;
+  acesso_link_gerado_em: string | null;
 };
 
 const SELO: Record<Cliente["status"], string> = {
@@ -47,6 +49,19 @@ export default function ClientesTable({ clientes }: { clientes: Cliente[] }) {
       .map((s) => s.trim())
       .filter(Boolean);
     startTransition(() => atualizarEdicoes(id, lista));
+  }
+
+  const [copiadoId, setCopiadoId] = useState<string | null>(null);
+
+  async function copiarLink(c: Cliente) {
+    if (!c.acesso_link) return;
+    await navigator.clipboard.writeText(c.acesso_link);
+    setCopiadoId(c.id);
+    setTimeout(() => setCopiadoId((atual) => (atual === c.id ? null : atual)), 2000);
+  }
+
+  function gerarNovoLink(id: string) {
+    startTransition(() => regenerarLinkAcesso(id));
   }
 
   return (
@@ -124,6 +139,27 @@ export default function ClientesTable({ clientes }: { clientes: Cliente[] }) {
                     onClick={() => mudarEdicoes(c.id, c.edicoes_liberadas)}
                   >
                     Edições
+                  </button>
+                  {c.acesso_link ? (
+                    <button
+                      className="btn btn-primary"
+                      style={{ padding: "4px 12px", fontSize: "0.78rem" }}
+                      onClick={() => copiarLink(c)}
+                      title={
+                        c.acesso_link_gerado_em
+                          ? `Gerado em ${new Date(c.acesso_link_gerado_em).toLocaleString("pt-BR")}`
+                          : undefined
+                      }
+                    >
+                      {copiadoId === c.id ? "Copiado!" : "Copiar link de acesso"}
+                    </button>
+                  ) : null}
+                  <button
+                    className="btn btn-laranja"
+                    style={{ padding: "4px 12px", fontSize: "0.78rem" }}
+                    onClick={() => gerarNovoLink(c.id)}
+                  >
+                    {c.acesso_link ? "Gerar novo link" : "Gerar link de acesso"}
                   </button>
                 </div>
               </td>

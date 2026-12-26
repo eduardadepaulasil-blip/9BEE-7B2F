@@ -78,18 +78,41 @@ export async function POST(request: NextRequest) {
       .ilike("email", email)
       .maybeSingle();
 
+    const redirectTo = `${request.nextUrl.origin}/auth/callback`;
+
+    // Gera o link de acesso diretamente (sem depender do e-mail automático do
+    // Supabase, que no plano gratuito só envia 2 e-mails/hora no total e falha
+    // silenciosamente quando esse limite é atingido). O link fica salvo no
+    // perfil para a admin copiar e enviar manualmente pelo WhatsApp/e-mail da
+    // compradora assim que a venda cair — ver botão "Copiar link" no painel.
+    const { data: linkData, error: linkError } = await admin.auth.admin.generateLink({
+      type: existente ? "recovery" : "invite",
+      email,
+      options: { redirectTo },
+    });
+
     if (existente) {
       await admin
         .from("profiles")
-        .update({ status: "ativo", origem: "hubla" })
+        .update({
+          status: "ativo",
+          origem: "hubla",
+          acesso_link: linkError ? null : linkData.properties.action_link,
+          acesso_link_gerado_em: new Date().toISOString(),
+        })
         .eq("id", existente.id);
     } else {
-      const { data: criado, error } = await admin.auth.admin.inviteUserByEmail(email, {
-        redirectTo: `${request.nextUrl.origin}/auth/callback`,
-      });
-      if (error) return NextResponse.json({ error: error.message }, { status: 500 });
-      if (criado.user) {
-        await admin.from("profiles").update({ origem: "hubla" }).eq("id", criado.user.id);
+      if (linkError) return NextResponse.json({ error: linkError.message }, { status: 500 });
+      const novoId = linkData.user?.id;
+      if (novoId) {
+        await admin
+          .from("profiles")
+          .update({
+            origem: "hubla",
+            acesso_link: linkData.properties.action_link,
+            acesso_link_gerado_em: new Date().toISOString(),
+          })
+          .eq("id", novoId);
       }
     }
     return NextResponse.json({ ok: true });
