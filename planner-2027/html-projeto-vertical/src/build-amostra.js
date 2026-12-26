@@ -53,8 +53,8 @@ function navChrome(mesAtivoIdx, categoriaAtivaId) {
   </div>`;
   return `<div class="nav-pagina">${topo}${lateral}</div>`;
 }
-function pag(id, inner, cls = "com-chrome", mesAtivoIdx = 0, categoriaAtivaId = "") {
-  return `<section id="${id}" class="pagina ${cls}">${cls.includes("com-chrome") ? navChrome(mesAtivoIdx, categoriaAtivaId) : ""}${inner}</section>`;
+function pag(id, inner, cls = "com-chrome", mesAtivoIdx = 0, categoriaAtivaId = "", estiloExtra = "") {
+  return `<section id="${id}" class="pagina ${cls}"${estiloExtra ? ` style="${estiloExtra}"` : ""}>${cls.includes("com-chrome") ? navChrome(mesAtivoIdx, categoriaAtivaId) : ""}${inner}</section>`;
 }
 
 const paginas = [];
@@ -67,14 +67,14 @@ const paginas = [];
 // ============================================================
 paginas.push(pag("capa-principal", `
   <div style="position:relative; width:100%; height:100%; background:var(--bege);">
-    ${ornamento("canto_superior_esquerdo.png", "top:0; left:0; width:78mm; z-index:1;")}
-    ${ornamento("canto_superior_direito.png", "top:0; right:0; width:78mm; z-index:1;")}
-    ${ornamento("canto_inferior_esquerdo.png", "bottom:0; left:0; width:78mm; z-index:1;")}
-    ${ornamento("canto_inferior_direito.png", "bottom:0; right:0; width:78mm; z-index:1;")}
-    <div style="position:absolute; inset:0; z-index:2; display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; padding:0 22mm;">
-      <div style="font-family:'Montserrat',sans-serif; font-weight:700; font-size:6mm; letter-spacing:3mm; color:var(--vinho);">2027</div>
-      <div style="font-family:'Montserrat',sans-serif; font-weight:800; font-size:9mm; line-height:1.18; color:var(--verde); margin-top:14mm;">É justo que muito custe<br>o que muito vale.</div>
-      <div class="assinatura" style="margin-top:12mm; font-size:4mm;">@nasaladadiretora</div>
+    ${ornamento("canto_superior_esquerdo.png", "top:5mm; left:5mm; width:56mm; z-index:1;")}
+    ${ornamento("canto_superior_direito.png", "top:5mm; right:5mm; width:56mm; z-index:1;")}
+    ${ornamento("canto_inferior_esquerdo.png", "bottom:5mm; left:5mm; width:56mm; z-index:1;")}
+    ${ornamento("canto_inferior_direito.png", "bottom:5mm; right:5mm; width:56mm; z-index:1;")}
+    <div style="position:absolute; inset:0; z-index:2; display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; padding:0 12mm;">
+      <div style="font-family:'Montserrat',sans-serif; font-weight:700; font-size:6mm; letter-spacing:3mm; color:var(--rosa);">2027</div>
+      <div style="font-family:'Montserrat',sans-serif; font-weight:800; font-size:10mm; line-height:1.3; color:var(--verde); margin-top:10mm; max-width:150mm;">É justo que muito custe o que muito vale.</div>
+      <div class="assinatura" style="margin-top:9mm; font-size:4mm;">@nasaladadiretora</div>
     </div>
   </div>
 `, "pagina sem-chrome"));
@@ -83,14 +83,14 @@ paginas.push(pag("capa-principal", `
 // 2 — CAPA DE JANEIRO (vertical, com chrome)
 // ============================================================
 paginas.push(pag("capa-janeiro", `
-  ${ornamento("canto_superior_esquerdo.png", "top:-6mm; left:-6mm; width:62mm; z-index:1;")}
-  ${ornamento("canto_inferior_direito.png", "bottom:-6mm; right:-6mm; width:68mm; z-index:1;")}
+  ${ornamento("canto_superior_esquerdo.png", "top:9mm; left:3mm; width:48mm; z-index:1;")}
+  ${ornamento("canto_inferior_direito.png", "bottom:3mm; right:3mm; width:52mm; z-index:1;")}
   <div style="position:relative; z-index:2; display:flex; flex-direction:column; align-items:center; justify-content:center; height:100%; text-align:center;">
     <div style="font-family:'Montserrat',sans-serif; font-weight:800; font-size:24mm; line-height:.85; letter-spacing:-1mm; text-transform:lowercase; color:var(--laranja);">janeiro.</div>
-    <div style="font-family:'Montserrat',sans-serif; font-weight:800; font-size:4.6mm; letter-spacing:.2mm; text-transform:uppercase; color:var(--vinho); margin:6mm 0 4mm;">o ano começa com você</div>
+    <div style="font-family:'Montserrat',sans-serif; font-weight:800; font-size:4.6mm; letter-spacing:.2mm; text-transform:uppercase; color:var(--rosa); margin:6mm 0 4mm;">o ano começa com você</div>
     <p style="font-family:'Montserrat',sans-serif; font-weight:500; font-style:italic; font-size:4mm; line-height:1.4; color:var(--tinta); opacity:.85; max-width:120mm;">Ano novo, página em branco e uma diretora pronta para escrever a sua melhor versão — dentro e fora da escola.</p>
   </div>
-`, "pagina com-chrome", 0, ""));
+`, "pagina com-chrome", 0, "", "background:var(--bege);"));
 
 // ============================================================
 // 3 — CALENDÁRIO DE JANEIRO (vertical) — inspirado na referência: cabeçalho
@@ -98,7 +98,7 @@ paginas.push(pag("capa-janeiro", `
 // numeração lateral das semanas, datas em etiqueta circular, feriados
 // discretos, quadrantes amplos, sem predominância de uma única cor.
 // ============================================================
-(function () {
+function construirCalendarioJaneiroInner() {
   const ano = ANO, mes = 0;
   const primeiro = new Date(ano, mes, 1), ultimo = new Date(ano, mes + 1, 0);
   let inicio = new Date(primeiro); inicio.setDate(inicio.getDate() - ((inicio.getDay() + 6) % 7));
@@ -134,8 +134,7 @@ paginas.push(pag("capa-janeiro", `
     ${[1, 2].map(() => `<div class="campo" style="margin-bottom:1.6mm;"></div>`).join("")}
   </div>`;
 
-  paginas.push(pag("calendario-janeiro", `
-    <div style="display:flex; flex-direction:column; height:100%;">
+  return `<div style="display:flex; flex-direction:column; height:100%;">
       <div style="display:flex; align-items:baseline; justify-content:space-between; margin-bottom:2mm; flex:none;">
         <div><div class="eyebrow" style="margin-bottom:0;">Calendário de</div><div class="h1" style="color:var(--laranja); font-size:7.5mm;">Janeiro</div></div>
         <div class="legenda" style="opacity:.55;">segunda a domingo</div>
@@ -143,9 +142,9 @@ paginas.push(pag("capa-janeiro", `
       ${header}
       <div style="flex:1; min-height:0; display:flex; flex-direction:column; gap:.4mm;">${linhasHtml}</div>
       ${notas}
-    </div>
-  `, "pagina com-chrome", 0, "gestao"));
-})();
+    </div>`;
+}
+paginas.push(pag("calendario-janeiro", construirCalendarioJaneiroInner(), "pagina com-chrome", 0, "gestao"));
 
 // ============================================================
 // 4 — PLANEJAMENTO SEMANAL (2 páginas) — faixas HORIZONTAIS por dia (não mais
@@ -180,17 +179,17 @@ paginas.push(pag("capa-janeiro", `
 
   const esquerda = pag("semana-04jan-esq", `
     <div style="display:flex; flex-direction:column; height:100%;">
-      <div class="h2" style="color:var(--vinho); margin-bottom:2.5mm; flex:none;">Semana de 04 a 10 de janeiro</div>
+      <div class="h2" style="color:var(--rosa); font-style:italic; font-weight:700; margin-bottom:2.5mm; flex:none;">Semana de 04 a 10 de janeiro</div>
       <div style="flex:1; min-height:0; display:flex; flex-direction:column;">${datas.slice(0, 4).map(faixaDia).join("")}</div>
     </div>
   `, "pagina com-chrome", 0, "gestao");
 
   const organizacaoSemana = `<div style="flex:1; min-height:0; display:flex; flex-direction:column; margin-top:3mm;">
-    <div class="h2" style="color:var(--vinho); margin-bottom:3mm; flex:none;">Organização da semana</div>
+    <div class="h2" style="color:var(--rosa); font-style:italic; font-weight:700; margin-bottom:3mm; flex:none;">Organização da semana</div>
     <div style="flex:1; min-height:0; display:flex; flex-direction:column; justify-content:space-between;">
-      <div style="flex:1; min-height:0; display:flex; flex-direction:column;"><div class="legenda" style="color:var(--vinho); margin-bottom:1.4mm; flex:none;">Prioridades</div><div style="flex:1; min-height:0; display:flex; flex-direction:column; justify-content:space-between;">${[0, 1, 2, 3].map(() => campo("display:block; width:100%; height:auto; flex:1; border-bottom-color:var(--cinza-claro);")).join("")}</div></div>
-      <div style="flex:1; min-height:0; display:flex; flex-direction:column; margin-top:3mm;"><div class="legenda" style="color:var(--vinho); margin-bottom:1.4mm; flex:none;">Delegações</div><div style="flex:1; min-height:0; display:flex; flex-direction:column; justify-content:space-between;">${[0, 1, 2, 3].map(() => campo("display:block; width:100%; height:auto; flex:1; border-bottom-color:var(--cinza-claro);")).join("")}</div></div>
-      <div style="flex:1; min-height:0; display:flex; flex-direction:column; margin-top:3mm;"><div class="legenda" style="color:var(--vinho); margin-bottom:1.4mm; flex:none;">Pendências</div><div style="flex:1; min-height:0; display:flex; flex-direction:column; justify-content:space-between;">${[0, 1, 2, 3].map(() => campo("display:block; width:100%; height:auto; flex:1; border-bottom-color:var(--cinza-claro);")).join("")}</div></div>
+      <div style="flex:1; min-height:0; display:flex; flex-direction:column;"><div class="legenda" style="color:var(--rosa); margin-bottom:1.4mm; flex:none;">Prioridades</div><div style="flex:1; min-height:0; display:flex; flex-direction:column; justify-content:space-between;">${[0, 1, 2, 3].map(() => campo("display:block; width:100%; height:auto; flex:1; border-bottom-color:var(--cinza-claro);")).join("")}</div></div>
+      <div style="flex:1; min-height:0; display:flex; flex-direction:column; margin-top:3mm;"><div class="legenda" style="color:var(--rosa); margin-bottom:1.4mm; flex:none;">Delegações</div><div style="flex:1; min-height:0; display:flex; flex-direction:column; justify-content:space-between;">${[0, 1, 2, 3].map(() => campo("display:block; width:100%; height:auto; flex:1; border-bottom-color:var(--cinza-claro);")).join("")}</div></div>
+      <div style="flex:1; min-height:0; display:flex; flex-direction:column; margin-top:3mm;"><div class="legenda" style="color:var(--rosa); margin-bottom:1.4mm; flex:none;">Pendências</div><div style="flex:1; min-height:0; display:flex; flex-direction:column; justify-content:space-between;">${[0, 1, 2, 3].map(() => campo("display:block; width:100%; height:auto; flex:1; border-bottom-color:var(--cinza-claro);")).join("")}</div></div>
     </div>
     <p class="epigrafe" style="font-size:3.2mm; opacity:.75; margin-top:3mm; flex:none;">A primeira semana de um novo ciclo não precisa ser perfeita — precisa ser real.</p>
   </div>`;
@@ -214,7 +213,12 @@ paginas.push(pag("capa-janeiro", `
   const campoNum = (cls, extra = "") => { fieldSeq++; return `<input type="text" class="campo campo-input ${cls}" data-field="a${fieldSeq}" style="width:20mm; height:auto; text-align:right; ${extra}">`; };
   const linhaFin = (label, cls) => `<div style="display:flex; justify-content:space-between; align-items:baseline; margin-bottom:2.2mm;"><span class="corpo-medium" style="font-size:3.6mm;">${label}</span>${campoFin2(cls)}</div>`;
   const linhaAluno = (label, cls) => `<div style="display:flex; justify-content:space-between; align-items:baseline; margin-bottom:2.2mm;"><span class="corpo-medium" style="font-size:3.6mm;">${label}</span>${campoNum(cls)}</div>`;
-  const indicadorCalc = (label, cor) => `<div style="flex:1; background:${cor}; border-radius:3mm; padding:4mm 3mm; text-align:center;"><div class="legenda" style="color:#fff; opacity:.85; margin-bottom:1.6mm;">${label}</div><output style="display:block; font-family:'Montserrat',sans-serif; font-weight:800; font-size:6mm; color:#fff;">—</output></div>`;
+  const indicadorCalc = (label, cor, bgClara) => `<div style="flex:1; display:flex; flex-direction:column; align-items:center;">
+    <div class="legenda" style="color:${cor}; margin-bottom:2.4mm; text-align:center;">${label}</div>
+    <div style="width:28mm; height:28mm; border-radius:50%; border:.9mm solid ${cor}; background:${bgClara}; display:flex; align-items:center; justify-content:center;">
+      <output style="font-family:'Montserrat',sans-serif; font-weight:800; font-size:4.6mm; color:${cor};">—</output>
+    </div>
+  </div>`;
   const quadroReflexao = (label, cor, corClara) => `<div style="flex:1; background:${corClara}; border-radius:3mm; padding:3.2mm 3.6mm; display:flex; flex-direction:column;"><p class="corpo-medium" style="color:${cor}; margin-bottom:2mm; font-size:3.6mm; flex:none;">${label}</p>${campo("display:block; width:100%; height:6mm; margin-bottom:1.6mm; background:transparent;")}${campo("display:block; width:100%; height:6mm; background:transparent;")}</div>`;
 
   paginas.push(pag("meus-numeros", `
@@ -222,8 +226,8 @@ paginas.push(pag("capa-janeiro", `
       <div class="titulo-secao" style="color:var(--laranja); font-size:6.6mm; margin-bottom:1.4mm; flex:none;">Meus números,<br>minhas decisões</div>
       <p class="corpo" style="margin-bottom:3.4mm; font-size:3.6mm; flex:none;">Acompanhamento financeiro e de matrículas de janeiro.</p>
       <div style="display:flex; gap:5mm; flex:none; margin-bottom:4mm;">
-        ${indicadorCalc("Resultado do mês", "var(--verde)")}
-        ${indicadorCalc("Saldo final", "var(--laranja)")}
+        ${indicadorCalc("Resultado do mês", "var(--verde)", "#E2EDEB")}
+        ${indicadorCalc("Saldo final", "var(--laranja)", "#FDEDDF")}
       </div>
       <div style="background:#E2EDEB; border-radius:3.5mm; padding:4mm 4.5mm; flex:none; margin-bottom:4mm;">
         <div class="legenda" style="color:var(--verde); margin-bottom:2.2mm;">Acompanhamento financeiro</div>
@@ -236,7 +240,7 @@ paginas.push(pag("capa-janeiro", `
       </div>
       <div style="display:flex; gap:5mm; flex:1; min-height:0;">
         ${quadroReflexao("O que preciso antecipar neste mês?", "var(--coral)", "#FDE3DE")}
-        ${quadroReflexao("O que não precisa depender só de mim?", "var(--vinho)", "#F4E6EE")}
+        ${quadroReflexao("O que não precisa depender só de mim?", "var(--rosa)", "#F8E3EF")}
       </div>
     </div>
   `, "pagina com-chrome", 0, "financeiro"));
@@ -247,9 +251,9 @@ paginas.push(pag("capa-janeiro", `
 // ============================================================
 paginas.push(pag("quem-sou", `
   <div style="display:flex; flex-direction:column; height:100%;">
-    <div class="titulo-secao" style="color:var(--rosa); margin-bottom:3.2mm; flex:none;">Quem sou e<br>quem desejo ser</div>
+    <div class="titulo-secao" style="color:var(--rosa); font-size:6mm; white-space:nowrap; margin-bottom:3.2mm; flex:none;">Quem sou e quem desejo ser?</div>
     <p class="corpo" style="margin-bottom:4mm; flex:none;">Você já parou para pensar em quem está se tornando enquanto constrói tudo aquilo que deseja? Mais do que alcançar resultados, crescer também significa reconhecer nossas qualidades, enfrentar nossos limites e escolher conscientemente a pessoa que queremos ser.</p>
-    <div style="background:var(--bege); border-radius:3.5mm; padding:4.5mm 5mm; flex:none; margin-bottom:4mm;">
+    <div style="background:#fff; border-left:1.4mm solid var(--laranja); border-radius:2mm; padding:4.5mm 5mm; flex:none; margin-bottom:4mm;">
       <p class="h2" style="color:var(--laranja); margin-bottom:3mm;">A mulher que sou hoje</p>
       <p class="corpo-medium" style="margin-bottom:2mm;">Três qualidades que reconheço em mim:</p>
       ${[1, 2, 3].map(n => `<div style="display:flex; align-items:baseline; gap:2.4mm; margin-bottom:2mm;"><span class="legenda" style="color:var(--coral); flex:none;">0${n}</span>${campo("flex:1; height:6mm; background:transparent;")}</div>`).join("")}
@@ -258,13 +262,13 @@ paginas.push(pag("quem-sou", `
       <p class="corpo-medium" style="margin:3mm 0 1.6mm;">Algo em mim de que tenho orgulho:</p>
       ${campo("display:block; width:100%; height:6mm; background:transparent;")}
     </div>
-    <div style="background:#E2EDEB; border-radius:3.5mm; padding:4.5mm 5mm; flex:1; min-height:0; display:flex; flex-direction:column;">
+    <div style="background:#fff; border-left:1.4mm solid var(--verde); border-radius:2mm; padding:4.5mm 5mm; flex:1; min-height:0; display:flex; flex-direction:column;">
       <p class="h2" style="color:var(--verde); margin-bottom:3mm; flex:none;">A mulher que desejo ser</p>
       <div style="flex:1; min-height:0; display:flex; flex-direction:column; justify-content:space-between;">
-        ${["Quero ser mais…", "Quero aprender a…", "Quero ter coragem para…", "Quero parar de…"].map((l, i) => `<div><p class="corpo-medium" style="margin-bottom:1.6mm; color:${["var(--vinho)", "var(--laranja)", "var(--coral)", "var(--rosa)"][i]};">${l}</p>${campo("display:block; width:100%; height:6mm; background:transparent;")}</div>`).join("")}
+        ${["Quero ser mais…", "Quero aprender a…", "Quero ter coragem para…", "Quero parar de…"].map((l, i) => `<div><p class="corpo-medium" style="margin-bottom:1.6mm; color:${["var(--rosa)", "var(--laranja)", "var(--coral)", "var(--verde)"][i]};">${l}</p>${campo("display:block; width:100%; height:6mm; background:transparent;")}</div>`).join("")}
       </div>
     </div>
-    <p class="epigrafe" style="text-align:center; background:#F8E3EF; color:var(--vinho); border-radius:3mm; padding:3.4mm 5mm; margin-top:4mm; flex:none;">Que minhas conquistas não me afastem da pessoa que desejo ser.</p>
+    <p class="epigrafe" style="text-align:center; background:#F8E3EF; color:var(--rosa); border-radius:3mm; padding:3.4mm 5mm; margin-top:4mm; flex:none;">Que minhas conquistas não me afastem da pessoa que desejo ser.</p>
   </div>
 `, "pagina com-chrome", 0, "vida"));
 
@@ -277,7 +281,7 @@ paginas.push(pag("quem-sou", `
   const pA = pag("fechamento-jan-a", `
     <div style="display:flex; flex-direction:column; height:100%;">
       <div class="eyebrow" style="flex:none;">Antes de seguir, reconheça o caminho</div>
-      <div class="h1" style="color:var(--verde); margin-bottom:3mm; flex:none;">Fechamento de janeiro</div>
+      <div class="h1" style="color:var(--verde); font-style:italic; font-weight:700; margin-bottom:3mm; flex:none;">Fechamento de janeiro</div>
       <div style="display:grid; grid-template-columns:1fr 1fr; grid-template-rows:minmax(0,1fr) minmax(0,1fr); gap:3.4mm; flex:1; min-height:0; margin-bottom:4mm;">
         ${quadro("var(--verde)", "#E2EDEB", "Metas alcançadas", 3)}
         ${quadro("var(--rosa)", "#F8E3EF", "Metas não alcançadas", 3)}
@@ -318,14 +322,11 @@ paginas.push(pag("quem-sou", `
 // identidade visual clara/delicada deste novo formato.
 // ============================================================
 paginas.push(pag("central-adesivos", `
-  <div style="display:flex; flex-direction:column; height:100%; position:relative;">
-    <div class="h2" style="color:var(--vinho); margin-bottom:2mm; flex:none;">Calendário de janeiro</div>
-    <div style="flex:1; min-height:0; background:#fff; border:.25mm solid var(--linha); border-radius:2mm; opacity:.35;"></div>
-  </div>
+  <div style="position:absolute; inset:0; opacity:.5; pointer-events:none;">${pag("calendario-janeiro-fundo", construirCalendarioJaneiroInner(), "pagina com-chrome")}</div>
   <div style="position:absolute; top:calc(var(--sangria) + var(--nav-topo-h) + 4mm); right:calc(var(--sangria) + var(--nav-lateral-w) + 4mm); bottom:14mm; width:62mm; background:#fff; border:.3mm solid var(--linha); border-radius:4mm; box-shadow:0 2mm 6mm rgba(0,0,0,.15); display:flex; flex-direction:column; padding:4mm;">
     <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:3mm;">
-      <div class="h2" style="color:var(--vinho); font-size:4mm;">Meus adesivos</div>
-      <div style="width:6mm; height:6mm; border-radius:50%; background:var(--bege); display:flex; align-items:center; justify-content:center; font-weight:800; color:var(--vinho);">×</div>
+      <div class="h2" style="color:var(--rosa); font-size:4mm;">Meus adesivos</div>
+      <div style="width:6mm; height:6mm; border-radius:50%; background:var(--bege); display:flex; align-items:center; justify-content:center; font-weight:800; color:var(--rosa);">×</div>
     </div>
     <div style="display:flex; flex-wrap:wrap; gap:1.4mm; margin-bottom:3mm;">
       ${["Gestão", "Financeiro", "Pessoal", "Organização", "Ilustrados", "Funcionais", "Frases"].map((c, i) => `<div style="padding:1.2mm 2.4mm; border-radius:10mm; font-size:2.3mm; font-weight:700; text-transform:uppercase; letter-spacing:.2mm; background:${i === 0 ? "var(--rosa)" : "var(--bege)"}; color:${i === 0 ? "#fff" : "var(--tinta)"};">${c}</div>`).join("")}

@@ -25,7 +25,7 @@
 .nav-topo a:last-child{ border-right:none; }
 .nav-topo a .ic{ font-size:2.6mm; line-height:1; }
 .nav-topo a.ativo{ opacity:1; background:var(--verde); color:#fff; }
-.nav-topo a.inicio{ flex:0 0 11mm; background:var(--vinho); color:#fff; opacity:1; font-size:3.4mm; }
+.nav-topo a.inicio{ flex:0 0 11mm; background:var(--rosa); color:#fff; opacity:1; font-size:3.4mm; }
 
 /* ---- faixa lateral direita: abas dos 12 meses + número do ano ---- */
 .nav-lateral{
@@ -46,7 +46,7 @@
 .nav-lateral .mes.inativa{ cursor:default; }
 .nav-lateral .mes.ativa{ font-weight:800; }
 .nav-lateral .mes:nth-child(odd){ background:var(--verde); }
-.nav-lateral .mes:nth-child(even){ background:var(--vinho); }
+.nav-lateral .mes:nth-child(even){ background:var(--rosa); }
 .nav-lateral .mes.ativa{ background:var(--laranja); color:#fff; }
 
 /* Ao contrário do casco do site (sidebar/toolbar), este chrome é parte da própria
