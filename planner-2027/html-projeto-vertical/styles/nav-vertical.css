@@ -1,0 +1,55 @@
+/* Chrome de navegação INTEGRADO à própria página (não ao casco do site) —
+   amostra do formato vertical. Fica dentro da área de sangria/corte de cada
+   página (exceto a capa principal, que é .sem-chrome) e funciona tanto no
+   site (cliques reais) quanto, futuramente, no PDF interativo (mesma técnica
+   de hyperlink já usada no PDF para tablet). */
+
+.nav-pagina{ position:absolute; inset: 0; z-index:5; pointer-events:none; }
+.nav-pagina a, .nav-pagina button{ pointer-events:auto; }
+
+/* ---- faixa superior: atalhos por categoria ---- */
+.nav-topo{
+  position:absolute; top:0; left:0; right: var(--nav-lateral-w);
+  height: var(--nav-topo-h);
+  display:flex; align-items:stretch;
+  background: var(--bege);
+  border-bottom: .3mm solid var(--linha);
+}
+.nav-topo a{
+  flex:1; display:flex; align-items:center; justify-content:center; gap:.9mm;
+  font-family:'Montserrat',sans-serif; font-weight:700; font-size:2.1mm; letter-spacing:.2mm;
+  text-transform:uppercase; text-decoration:none; color:var(--tinta); opacity:.75;
+  border-right:.25mm solid rgba(0,0,0,.06);
+  transition:opacity .15s;
+}
+.nav-topo a:last-child{ border-right:none; }
+.nav-topo a .ic{ font-size:2.6mm; line-height:1; }
+.nav-topo a.ativo{ opacity:1; background:var(--verde); color:#fff; }
+.nav-topo a.inicio{ flex:0 0 11mm; background:var(--vinho); color:#fff; opacity:1; font-size:3.4mm; }
+
+/* ---- faixa lateral direita: abas dos 12 meses + número do ano ---- */
+.nav-lateral{
+  position:absolute; top:0; right:0; bottom:0; width: var(--nav-lateral-w);
+  display:flex; flex-direction:column;
+}
+.nav-lateral .ano{
+  flex:0 0 11mm; display:flex; align-items:center; justify-content:center;
+  background:var(--tinta); color:#fff; font-family:'Montserrat',sans-serif;
+  font-weight:800; font-size:3mm;
+}
+.nav-lateral .mes{
+  flex:1; display:flex; align-items:center; justify-content:center;
+  font-family:'Montserrat',sans-serif; font-weight:700; font-size:2mm; letter-spacing:.3mm;
+  text-transform:uppercase; text-decoration:none; color:#fff;
+  border-bottom:.2mm solid rgba(255,255,255,.25);
+}
+.nav-lateral .mes.inativa{ cursor:default; }
+.nav-lateral .mes.ativa{ font-weight:800; }
+.nav-lateral .mes:nth-child(odd){ background:var(--verde); }
+.nav-lateral .mes:nth-child(even){ background:var(--vinho); }
+.nav-lateral .mes.ativa{ background:var(--laranja); color:#fff; }
+
+/* Ao contrário do casco do site (sidebar/toolbar), este chrome é parte da própria
+   página: continua visível na impressão/exportação em PDF. No PDF interativo, os
+   mesmos retângulos viram links reais via pós-processamento (pdf-lib), igual à
+   técnica já usada no índice do PDF para tablet. */

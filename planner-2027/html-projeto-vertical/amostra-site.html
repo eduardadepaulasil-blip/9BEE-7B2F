@@ -1,0 +1,579 @@
+<!doctype html>
+<html lang="pt-BR">
+<head><meta charset="utf-8"><title>Amostra — Planner vertical 2027</title>
+<link rel="stylesheet" href="styles/tokens.css">
+<link rel="stylesheet" href="styles/print.css">
+<link rel="stylesheet" href="styles/nav-vertical.css">
+<link rel="stylesheet" href="styles/app.css">
+</head>
+<body>
+<div id="app">
+  <button id="btn-expand" type="button" title="Mostrar menu">☰</button>
+  <nav id="sidebar">
+    <div id="sidebar-head">
+      <div><div id="sidebar-title">Planner da Diretora<br>2027 · vertical</div><div id="sidebar-sub">amostra — 10 páginas</div></div>
+      <button id="btn-collapse" type="button" title="Recolher menu">‹</button>
+    </div>
+    <div id="indice"></div>
+    <div id="sidebar-foot">
+      <div id="tools-menu">
+        <button id="btn-export" type="button">Exportar preenchimento (.json)</button>
+        <label id="btn-import">Importar preenchimento (.json)<input type="file" id="input-import" accept="application/json"></label>
+        <button id="btn-print" type="button">Exportar / imprimir PDF</button>
+      </div>
+      <button id="btn-tools" type="button">⚙ Ferramentas</button>
+    </div>
+  </nav>
+  <div id="scrim"></div>
+  <div id="toolbar">
+    <button id="btn-prev" type="button" title="Página anterior">‹</button>
+    <span id="toolbar-label"></span>
+    <button id="btn-next" type="button" title="Próxima página">›</button>
+    <span class="sep"></span>
+    <button id="btn-single" type="button" class="toggle">Página única</button>
+    <button id="btn-spread" type="button" class="toggle">Dupla</button>
+    <span class="sep"></span>
+    <button id="btn-fit" type="button" class="toggle">Ajustar à tela</button>
+    <button id="btn-zoom-out" type="button" title="Reduzir">−</button>
+    <span id="zoom-label">100%</span>
+    <button id="btn-zoom-in" type="button" title="Ampliar">+</button>
+  </div>
+  <main id="stage"><div id="stage-inner">
+<section id="capa-principal" class="pagina pagina sem-chrome">
+  <div style="position:relative; width:100%; height:100%; background:var(--bege);">
+    <img class="orn" src="assets/ornamentos/canto_superior_esquerdo.png" style="top:0; left:0; width:78mm; z-index:1;">
+    <img class="orn" src="assets/ornamentos/canto_superior_direito.png" style="top:0; right:0; width:78mm; z-index:1;">
+    <img class="orn" src="assets/ornamentos/canto_inferior_esquerdo.png" style="bottom:0; left:0; width:78mm; z-index:1;">
+    <img class="orn" src="assets/ornamentos/canto_inferior_direito.png" style="bottom:0; right:0; width:78mm; z-index:1;">
+    <div style="position:absolute; inset:0; z-index:2; display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; padding:0 22mm;">
+      <div style="font-family:'Montserrat',sans-serif; font-weight:700; font-size:6mm; letter-spacing:3mm; color:var(--vinho);">2027</div>
+      <div style="font-family:'Montserrat',sans-serif; font-weight:800; font-size:9mm; line-height:1.18; color:var(--verde); margin-top:14mm;">É justo que muito custe<br>o que muito vale.</div>
+      <div class="assinatura" style="margin-top:12mm; font-size:4mm;">@nasaladadiretora</div>
+    </div>
+  </div>
+</section>
+<section id="capa-janeiro" class="pagina pagina com-chrome"><div class="nav-pagina"><div class="nav-topo">
+    <a class="inicio" href="#capa-principal" title="Início">⌂</a>
+    <a href="#vida" class="">Vida pessoal</a><a href="#gestao" class="">Gestão escolar</a><a href="#financeiro" class="">Financeiro</a><a href="#extras" class="">Extras</a><a href="#adesivos" class="">Adesivos</a>
+  </div><div class="nav-lateral">
+    <div class="ano">27</div>
+    <a class="mes ativa" href="#capa-janeiro" title="Janeiro">JAN</a><a class="mes inativa" href="#" title="Fevereiro (ainda não construído nesta amostra)">FEV</a><a class="mes inativa" href="#" title="Março (ainda não construído nesta amostra)">MAR</a><a class="mes inativa" href="#" title="Abril (ainda não construído nesta amostra)">ABR</a><a class="mes inativa" href="#" title="Maio (ainda não construído nesta amostra)">MAI</a><a class="mes inativa" href="#" title="Junho (ainda não construído nesta amostra)">JUN</a><a class="mes inativa" href="#" title="Julho (ainda não construído nesta amostra)">JUL</a><a class="mes inativa" href="#" title="Agosto (ainda não construído nesta amostra)">AGO</a><a class="mes inativa" href="#" title="Setembro (ainda não construído nesta amostra)">SET</a><a class="mes inativa" href="#" title="Outubro (ainda não construído nesta amostra)">OUT</a><a class="mes inativa" href="#" title="Novembro (ainda não construído nesta amostra)">NOV</a><a class="mes inativa" href="#" title="Dezembro (ainda não construído nesta amostra)">DEZ</a>
+  </div></div>
+  <img class="orn" src="assets/ornamentos/canto_superior_esquerdo.png" style="top:-6mm; left:-6mm; width:62mm; z-index:1;">
+  <img class="orn" src="assets/ornamentos/canto_inferior_direito.png" style="bottom:-6mm; right:-6mm; width:68mm; z-index:1;">
+  <div style="position:relative; z-index:2; display:flex; flex-direction:column; align-items:center; justify-content:center; height:100%; text-align:center;">
+    <div style="font-family:'Montserrat',sans-serif; font-weight:800; font-size:24mm; line-height:.85; letter-spacing:-1mm; text-transform:lowercase; color:var(--laranja);">janeiro.</div>
+    <div style="font-family:'Montserrat',sans-serif; font-weight:800; font-size:4.6mm; letter-spacing:.2mm; text-transform:uppercase; color:var(--vinho); margin:6mm 0 4mm;">o ano começa com você</div>
+    <p style="font-family:'Montserrat',sans-serif; font-weight:500; font-style:italic; font-size:4mm; line-height:1.4; color:var(--tinta); opacity:.85; max-width:120mm;">Ano novo, página em branco e uma diretora pronta para escrever a sua melhor versão — dentro e fora da escola.</p>
+  </div>
+</section>
+<section id="calendario-janeiro" class="pagina pagina com-chrome"><div class="nav-pagina"><div class="nav-topo">
+    <a class="inicio" href="#capa-principal" title="Início">⌂</a>
+    <a href="#vida" class="">Vida pessoal</a><a href="#gestao" class="ativo">Gestão escolar</a><a href="#financeiro" class="">Financeiro</a><a href="#extras" class="">Extras</a><a href="#adesivos" class="">Adesivos</a>
+  </div><div class="nav-lateral">
+    <div class="ano">27</div>
+    <a class="mes ativa" href="#capa-janeiro" title="Janeiro">JAN</a><a class="mes inativa" href="#" title="Fevereiro (ainda não construído nesta amostra)">FEV</a><a class="mes inativa" href="#" title="Março (ainda não construído nesta amostra)">MAR</a><a class="mes inativa" href="#" title="Abril (ainda não construído nesta amostra)">ABR</a><a class="mes inativa" href="#" title="Maio (ainda não construído nesta amostra)">MAI</a><a class="mes inativa" href="#" title="Junho (ainda não construído nesta amostra)">JUN</a><a class="mes inativa" href="#" title="Julho (ainda não construído nesta amostra)">JUL</a><a class="mes inativa" href="#" title="Agosto (ainda não construído nesta amostra)">AGO</a><a class="mes inativa" href="#" title="Setembro (ainda não construído nesta amostra)">SET</a><a class="mes inativa" href="#" title="Outubro (ainda não construído nesta amostra)">OUT</a><a class="mes inativa" href="#" title="Novembro (ainda não construído nesta amostra)">NOV</a><a class="mes inativa" href="#" title="Dezembro (ainda não construído nesta amostra)">DEZ</a>
+  </div></div>
+    <div style="display:flex; flex-direction:column; height:100%;">
+      <div style="display:flex; align-items:baseline; justify-content:space-between; margin-bottom:2mm; flex:none;">
+        <div><div class="eyebrow" style="margin-bottom:0;">Calendário de</div><div class="h1" style="color:var(--laranja); font-size:7.5mm;">Janeiro</div></div>
+        <div class="legenda" style="opacity:.55;">segunda a domingo</div>
+      </div>
+      <div style="display:flex; gap:.4mm; margin-bottom:1mm;">
+    <div style="flex:0 0 9mm;"></div>
+    <div class="legenda" style="flex:1; text-align:center; font-size:2.3mm;">SEG</div><div class="legenda" style="flex:1; text-align:center; font-size:2.3mm;">TER</div><div class="legenda" style="flex:1; text-align:center; font-size:2.3mm;">QUA</div><div class="legenda" style="flex:1; text-align:center; font-size:2.3mm;">QUI</div><div class="legenda" style="flex:1; text-align:center; font-size:2.3mm;">SEX</div><div class="legenda" style="flex:1; text-align:center; font-size:2.3mm;">SÁB</div><div class="legenda" style="flex:1; text-align:center; font-size:2.3mm;">DOM</div>
+  </div>
+      <div style="flex:1; min-height:0; display:flex; flex-direction:column; gap:.4mm;"><div style="display:flex; gap:.4mm; flex:1; min-height:0;">
+      <div style="flex:0 0 9mm; display:flex; align-items:center; justify-content:center;"><span class="legenda" style="writing-mode:vertical-rl; opacity:.45; font-size:2.1mm;">SEMANA 01</span></div>
+      <div style="flex:1; min-width:0; background:#fff; border:.25mm solid var(--linha); display:flex; flex-direction:column; padding:1.2mm 1.6mm; overflow:hidden;">
+          <div style="display:flex; align-items:center; justify-content:center; width:5.2mm; height:5.2mm; border-radius:50%; background:transparent; font-family:'Montserrat',sans-serif; font-weight:800; font-size:2.6mm; color:var(--linha); flex:none;">28</div>
+          
+          <textarea class="campo campo-input" data-field="a1" style="flex:1; min-height:0; margin-top:.5mm; width:100%; font-size:2.5mm; line-height:1.25; border-bottom:none;"></textarea>
+        </div><div style="flex:1; min-width:0; background:#fff; border:.25mm solid var(--linha); display:flex; flex-direction:column; padding:1.2mm 1.6mm; overflow:hidden;">
+          <div style="display:flex; align-items:center; justify-content:center; width:5.2mm; height:5.2mm; border-radius:50%; background:transparent; font-family:'Montserrat',sans-serif; font-weight:800; font-size:2.6mm; color:var(--linha); flex:none;">29</div>
+          
+          <textarea class="campo campo-input" data-field="a2" style="flex:1; min-height:0; margin-top:.5mm; width:100%; font-size:2.5mm; line-height:1.25; border-bottom:none;"></textarea>
+        </div><div style="flex:1; min-width:0; background:#fff; border:.25mm solid var(--linha); display:flex; flex-direction:column; padding:1.2mm 1.6mm; overflow:hidden;">
+          <div style="display:flex; align-items:center; justify-content:center; width:5.2mm; height:5.2mm; border-radius:50%; background:transparent; font-family:'Montserrat',sans-serif; font-weight:800; font-size:2.6mm; color:var(--linha); flex:none;">30</div>
+          
+          <textarea class="campo campo-input" data-field="a3" style="flex:1; min-height:0; margin-top:.5mm; width:100%; font-size:2.5mm; line-height:1.25; border-bottom:none;"></textarea>
+        </div><div style="flex:1; min-width:0; background:#fff; border:.25mm solid var(--linha); display:flex; flex-direction:column; padding:1.2mm 1.6mm; overflow:hidden;">
+          <div style="display:flex; align-items:center; justify-content:center; width:5.2mm; height:5.2mm; border-radius:50%; background:transparent; font-family:'Montserrat',sans-serif; font-weight:800; font-size:2.6mm; color:var(--linha); flex:none;">31</div>
+          
+          <textarea class="campo campo-input" data-field="a4" style="flex:1; min-height:0; margin-top:.5mm; width:100%; font-size:2.5mm; line-height:1.25; border-bottom:none;"></textarea>
+        </div><div style="flex:1; min-width:0; background:#fff; border:.25mm solid var(--linha); display:flex; flex-direction:column; padding:1.2mm 1.6mm; overflow:hidden;">
+          <div style="display:flex; align-items:center; justify-content:center; width:5.2mm; height:5.2mm; border-radius:50%; background:var(--bege); font-family:'Montserrat',sans-serif; font-weight:800; font-size:2.6mm; color:var(--laranja); flex:none;">1</div>
+          <div class="feriado-label" style="font-size:1.9mm; margin-top:.3mm;">Confraternização Universal</div>
+          <textarea class="campo campo-input" data-field="a5" style="flex:1; min-height:0; margin-top:.5mm; width:100%; font-size:2.5mm; line-height:1.25; border-bottom:none;"></textarea>
+        </div><div style="flex:1; min-width:0; background:#fff; border:.25mm solid var(--linha); display:flex; flex-direction:column; padding:1.2mm 1.6mm; overflow:hidden;">
+          <div style="display:flex; align-items:center; justify-content:center; width:5.2mm; height:5.2mm; border-radius:50%; background:var(--bege); font-family:'Montserrat',sans-serif; font-weight:800; font-size:2.6mm; color:var(--laranja); flex:none;">2</div>
+          
+          <textarea class="campo campo-input" data-field="a6" style="flex:1; min-height:0; margin-top:.5mm; width:100%; font-size:2.5mm; line-height:1.25; border-bottom:none;"></textarea>
+        </div><div style="flex:1; min-width:0; background:#fff; border:.25mm solid var(--linha); display:flex; flex-direction:column; padding:1.2mm 1.6mm; overflow:hidden;">
+          <div style="display:flex; align-items:center; justify-content:center; width:5.2mm; height:5.2mm; border-radius:50%; background:var(--bege); font-family:'Montserrat',sans-serif; font-weight:800; font-size:2.6mm; color:var(--laranja); flex:none;">3</div>
+          
+          <textarea class="campo campo-input" data-field="a7" style="flex:1; min-height:0; margin-top:.5mm; width:100%; font-size:2.5mm; line-height:1.25; border-bottom:none;"></textarea>
+        </div>
+    </div><div style="display:flex; gap:.4mm; flex:1; min-height:0;">
+      <div style="flex:0 0 9mm; display:flex; align-items:center; justify-content:center;"><span class="legenda" style="writing-mode:vertical-rl; opacity:.45; font-size:2.1mm;">SEMANA 02</span></div>
+      <div style="flex:1; min-width:0; background:#fff; border:.25mm solid var(--linha); display:flex; flex-direction:column; padding:1.2mm 1.6mm; overflow:hidden;">
+          <div style="display:flex; align-items:center; justify-content:center; width:5.2mm; height:5.2mm; border-radius:50%; background:var(--bege); font-family:'Montserrat',sans-serif; font-weight:800; font-size:2.6mm; color:var(--laranja); flex:none;">4</div>
+          
+          <textarea class="campo campo-input" data-field="a8" style="flex:1; min-height:0; margin-top:.5mm; width:100%; font-size:2.5mm; line-height:1.25; border-bottom:none;"></textarea>
+        </div><div style="flex:1; min-width:0; background:#fff; border:.25mm solid var(--linha); display:flex; flex-direction:column; padding:1.2mm 1.6mm; overflow:hidden;">
+          <div style="display:flex; align-items:center; justify-content:center; width:5.2mm; height:5.2mm; border-radius:50%; background:var(--bege); font-family:'Montserrat',sans-serif; font-weight:800; font-size:2.6mm; color:var(--laranja); flex:none;">5</div>
+          
+          <textarea class="campo campo-input" data-field="a9" style="flex:1; min-height:0; margin-top:.5mm; width:100%; font-size:2.5mm; line-height:1.25; border-bottom:none;"></textarea>
+        </div><div style="flex:1; min-width:0; background:#fff; border:.25mm solid var(--linha); display:flex; flex-direction:column; padding:1.2mm 1.6mm; overflow:hidden;">
+          <div style="display:flex; align-items:center; justify-content:center; width:5.2mm; height:5.2mm; border-radius:50%; background:var(--bege); font-family:'Montserrat',sans-serif; font-weight:800; font-size:2.6mm; color:var(--laranja); flex:none;">6</div>
+          
+          <textarea class="campo campo-input" data-field="a10" style="flex:1; min-height:0; margin-top:.5mm; width:100%; font-size:2.5mm; line-height:1.25; border-bottom:none;"></textarea>
+        </div><div style="flex:1; min-width:0; background:#fff; border:.25mm solid var(--linha); display:flex; flex-direction:column; padding:1.2mm 1.6mm; overflow:hidden;">
+          <div style="display:flex; align-items:center; justify-content:center; width:5.2mm; height:5.2mm; border-radius:50%; background:var(--bege); font-family:'Montserrat',sans-serif; font-weight:800; font-size:2.6mm; color:var(--laranja); flex:none;">7</div>
+          
+          <textarea class="campo campo-input" data-field="a11" style="flex:1; min-height:0; margin-top:.5mm; width:100%; font-size:2.5mm; line-height:1.25; border-bottom:none;"></textarea>
+        </div><div style="flex:1; min-width:0; background:#fff; border:.25mm solid var(--linha); display:flex; flex-direction:column; padding:1.2mm 1.6mm; overflow:hidden;">
+          <div style="display:flex; align-items:center; justify-content:center; width:5.2mm; height:5.2mm; border-radius:50%; background:var(--bege); font-family:'Montserrat',sans-serif; font-weight:800; font-size:2.6mm; color:var(--laranja); flex:none;">8</div>
+          
+          <textarea class="campo campo-input" data-field="a12" style="flex:1; min-height:0; margin-top:.5mm; width:100%; font-size:2.5mm; line-height:1.25; border-bottom:none;"></textarea>
+        </div><div style="flex:1; min-width:0; background:#fff; border:.25mm solid var(--linha); display:flex; flex-direction:column; padding:1.2mm 1.6mm; overflow:hidden;">
+          <div style="display:flex; align-items:center; justify-content:center; width:5.2mm; height:5.2mm; border-radius:50%; background:var(--bege); font-family:'Montserrat',sans-serif; font-weight:800; font-size:2.6mm; color:var(--laranja); flex:none;">9</div>
+          
+          <textarea class="campo campo-input" data-field="a13" style="flex:1; min-height:0; margin-top:.5mm; width:100%; font-size:2.5mm; line-height:1.25; border-bottom:none;"></textarea>
+        </div><div style="flex:1; min-width:0; background:#fff; border:.25mm solid var(--linha); display:flex; flex-direction:column; padding:1.2mm 1.6mm; overflow:hidden;">
+          <div style="display:flex; align-items:center; justify-content:center; width:5.2mm; height:5.2mm; border-radius:50%; background:var(--bege); font-family:'Montserrat',sans-serif; font-weight:800; font-size:2.6mm; color:var(--laranja); flex:none;">10</div>
+          
+          <textarea class="campo campo-input" data-field="a14" style="flex:1; min-height:0; margin-top:.5mm; width:100%; font-size:2.5mm; line-height:1.25; border-bottom:none;"></textarea>
+        </div>
+    </div><div style="display:flex; gap:.4mm; flex:1; min-height:0;">
+      <div style="flex:0 0 9mm; display:flex; align-items:center; justify-content:center;"><span class="legenda" style="writing-mode:vertical-rl; opacity:.45; font-size:2.1mm;">SEMANA 03</span></div>
+      <div style="flex:1; min-width:0; background:#fff; border:.25mm solid var(--linha); display:flex; flex-direction:column; padding:1.2mm 1.6mm; overflow:hidden;">
+          <div style="display:flex; align-items:center; justify-content:center; width:5.2mm; height:5.2mm; border-radius:50%; background:var(--bege); font-family:'Montserrat',sans-serif; font-weight:800; font-size:2.6mm; color:var(--laranja); flex:none;">11</div>
+          
+          <textarea class="campo campo-input" data-field="a15" style="flex:1; min-height:0; margin-top:.5mm; width:100%; font-size:2.5mm; line-height:1.25; border-bottom:none;"></textarea>
+        </div><div style="flex:1; min-width:0; background:#fff; border:.25mm solid var(--linha); display:flex; flex-direction:column; padding:1.2mm 1.6mm; overflow:hidden;">
+          <div style="display:flex; align-items:center; justify-content:center; width:5.2mm; height:5.2mm; border-radius:50%; background:var(--bege); font-family:'Montserrat',sans-serif; font-weight:800; font-size:2.6mm; color:var(--laranja); flex:none;">12</div>
+          
+          <textarea class="campo campo-input" data-field="a16" style="flex:1; min-height:0; margin-top:.5mm; width:100%; font-size:2.5mm; line-height:1.25; border-bottom:none;"></textarea>
+        </div><div style="flex:1; min-width:0; background:#fff; border:.25mm solid var(--linha); display:flex; flex-direction:column; padding:1.2mm 1.6mm; overflow:hidden;">
+          <div style="display:flex; align-items:center; justify-content:center; width:5.2mm; height:5.2mm; border-radius:50%; background:var(--bege); font-family:'Montserrat',sans-serif; font-weight:800; font-size:2.6mm; color:var(--laranja); flex:none;">13</div>
+          
+          <textarea class="campo campo-input" data-field="a17" style="flex:1; min-height:0; margin-top:.5mm; width:100%; font-size:2.5mm; line-height:1.25; border-bottom:none;"></textarea>
+        </div><div style="flex:1; min-width:0; background:#fff; border:.25mm solid var(--linha); display:flex; flex-direction:column; padding:1.2mm 1.6mm; overflow:hidden;">
+          <div style="display:flex; align-items:center; justify-content:center; width:5.2mm; height:5.2mm; border-radius:50%; background:var(--bege); font-family:'Montserrat',sans-serif; font-weight:800; font-size:2.6mm; color:var(--laranja); flex:none;">14</div>
+          
+          <textarea class="campo campo-input" data-field="a18" style="flex:1; min-height:0; margin-top:.5mm; width:100%; font-size:2.5mm; line-height:1.25; border-bottom:none;"></textarea>
+        </div><div style="flex:1; min-width:0; background:#fff; border:.25mm solid var(--linha); display:flex; flex-direction:column; padding:1.2mm 1.6mm; overflow:hidden;">
+          <div style="display:flex; align-items:center; justify-content:center; width:5.2mm; height:5.2mm; border-radius:50%; background:var(--bege); font-family:'Montserrat',sans-serif; font-weight:800; font-size:2.6mm; color:var(--laranja); flex:none;">15</div>
+          
+          <textarea class="campo campo-input" data-field="a19" style="flex:1; min-height:0; margin-top:.5mm; width:100%; font-size:2.5mm; line-height:1.25; border-bottom:none;"></textarea>
+        </div><div style="flex:1; min-width:0; background:#fff; border:.25mm solid var(--linha); display:flex; flex-direction:column; padding:1.2mm 1.6mm; overflow:hidden;">
+          <div style="display:flex; align-items:center; justify-content:center; width:5.2mm; height:5.2mm; border-radius:50%; background:var(--bege); font-family:'Montserrat',sans-serif; font-weight:800; font-size:2.6mm; color:var(--laranja); flex:none;">16</div>
+          
+          <textarea class="campo campo-input" data-field="a20" style="flex:1; min-height:0; margin-top:.5mm; width:100%; font-size:2.5mm; line-height:1.25; border-bottom:none;"></textarea>
+        </div><div style="flex:1; min-width:0; background:#fff; border:.25mm solid var(--linha); display:flex; flex-direction:column; padding:1.2mm 1.6mm; overflow:hidden;">
+          <div style="display:flex; align-items:center; justify-content:center; width:5.2mm; height:5.2mm; border-radius:50%; background:var(--bege); font-family:'Montserrat',sans-serif; font-weight:800; font-size:2.6mm; color:var(--laranja); flex:none;">17</div>
+          
+          <textarea class="campo campo-input" data-field="a21" style="flex:1; min-height:0; margin-top:.5mm; width:100%; font-size:2.5mm; line-height:1.25; border-bottom:none;"></textarea>
+        </div>
+    </div><div style="display:flex; gap:.4mm; flex:1; min-height:0;">
+      <div style="flex:0 0 9mm; display:flex; align-items:center; justify-content:center;"><span class="legenda" style="writing-mode:vertical-rl; opacity:.45; font-size:2.1mm;">SEMANA 04</span></div>
+      <div style="flex:1; min-width:0; background:#fff; border:.25mm solid var(--linha); display:flex; flex-direction:column; padding:1.2mm 1.6mm; overflow:hidden;">
+          <div style="display:flex; align-items:center; justify-content:center; width:5.2mm; height:5.2mm; border-radius:50%; background:var(--bege); font-family:'Montserrat',sans-serif; font-weight:800; font-size:2.6mm; color:var(--laranja); flex:none;">18</div>
+          
+          <textarea class="campo campo-input" data-field="a22" style="flex:1; min-height:0; margin-top:.5mm; width:100%; font-size:2.5mm; line-height:1.25; border-bottom:none;"></textarea>
+        </div><div style="flex:1; min-width:0; background:#fff; border:.25mm solid var(--linha); display:flex; flex-direction:column; padding:1.2mm 1.6mm; overflow:hidden;">
+          <div style="display:flex; align-items:center; justify-content:center; width:5.2mm; height:5.2mm; border-radius:50%; background:var(--bege); font-family:'Montserrat',sans-serif; font-weight:800; font-size:2.6mm; color:var(--laranja); flex:none;">19</div>
+          
+          <textarea class="campo campo-input" data-field="a23" style="flex:1; min-height:0; margin-top:.5mm; width:100%; font-size:2.5mm; line-height:1.25; border-bottom:none;"></textarea>
+        </div><div style="flex:1; min-width:0; background:#fff; border:.25mm solid var(--linha); display:flex; flex-direction:column; padding:1.2mm 1.6mm; overflow:hidden;">
+          <div style="display:flex; align-items:center; justify-content:center; width:5.2mm; height:5.2mm; border-radius:50%; background:var(--bege); font-family:'Montserrat',sans-serif; font-weight:800; font-size:2.6mm; color:var(--laranja); flex:none;">20</div>
+          
+          <textarea class="campo campo-input" data-field="a24" style="flex:1; min-height:0; margin-top:.5mm; width:100%; font-size:2.5mm; line-height:1.25; border-bottom:none;"></textarea>
+        </div><div style="flex:1; min-width:0; background:#fff; border:.25mm solid var(--linha); display:flex; flex-direction:column; padding:1.2mm 1.6mm; overflow:hidden;">
+          <div style="display:flex; align-items:center; justify-content:center; width:5.2mm; height:5.2mm; border-radius:50%; background:var(--bege); font-family:'Montserrat',sans-serif; font-weight:800; font-size:2.6mm; color:var(--laranja); flex:none;">21</div>
+          
+          <textarea class="campo campo-input" data-field="a25" style="flex:1; min-height:0; margin-top:.5mm; width:100%; font-size:2.5mm; line-height:1.25; border-bottom:none;"></textarea>
+        </div><div style="flex:1; min-width:0; background:#fff; border:.25mm solid var(--linha); display:flex; flex-direction:column; padding:1.2mm 1.6mm; overflow:hidden;">
+          <div style="display:flex; align-items:center; justify-content:center; width:5.2mm; height:5.2mm; border-radius:50%; background:var(--bege); font-family:'Montserrat',sans-serif; font-weight:800; font-size:2.6mm; color:var(--laranja); flex:none;">22</div>
+          
+          <textarea class="campo campo-input" data-field="a26" style="flex:1; min-height:0; margin-top:.5mm; width:100%; font-size:2.5mm; line-height:1.25; border-bottom:none;"></textarea>
+        </div><div style="flex:1; min-width:0; background:#fff; border:.25mm solid var(--linha); display:flex; flex-direction:column; padding:1.2mm 1.6mm; overflow:hidden;">
+          <div style="display:flex; align-items:center; justify-content:center; width:5.2mm; height:5.2mm; border-radius:50%; background:var(--bege); font-family:'Montserrat',sans-serif; font-weight:800; font-size:2.6mm; color:var(--laranja); flex:none;">23</div>
+          
+          <textarea class="campo campo-input" data-field="a27" style="flex:1; min-height:0; margin-top:.5mm; width:100%; font-size:2.5mm; line-height:1.25; border-bottom:none;"></textarea>
+        </div><div style="flex:1; min-width:0; background:#fff; border:.25mm solid var(--linha); display:flex; flex-direction:column; padding:1.2mm 1.6mm; overflow:hidden;">
+          <div style="display:flex; align-items:center; justify-content:center; width:5.2mm; height:5.2mm; border-radius:50%; background:var(--bege); font-family:'Montserrat',sans-serif; font-weight:800; font-size:2.6mm; color:var(--laranja); flex:none;">24</div>
+          
+          <textarea class="campo campo-input" data-field="a28" style="flex:1; min-height:0; margin-top:.5mm; width:100%; font-size:2.5mm; line-height:1.25; border-bottom:none;"></textarea>
+        </div>
+    </div><div style="display:flex; gap:.4mm; flex:1; min-height:0;">
+      <div style="flex:0 0 9mm; display:flex; align-items:center; justify-content:center;"><span class="legenda" style="writing-mode:vertical-rl; opacity:.45; font-size:2.1mm;">SEMANA 05</span></div>
+      <div style="flex:1; min-width:0; background:#fff; border:.25mm solid var(--linha); display:flex; flex-direction:column; padding:1.2mm 1.6mm; overflow:hidden;">
+          <div style="display:flex; align-items:center; justify-content:center; width:5.2mm; height:5.2mm; border-radius:50%; background:var(--bege); font-family:'Montserrat',sans-serif; font-weight:800; font-size:2.6mm; color:var(--laranja); flex:none;">25</div>
+          
+          <textarea class="campo campo-input" data-field="a29" style="flex:1; min-height:0; margin-top:.5mm; width:100%; font-size:2.5mm; line-height:1.25; border-bottom:none;"></textarea>
+        </div><div style="flex:1; min-width:0; background:#fff; border:.25mm solid var(--linha); display:flex; flex-direction:column; padding:1.2mm 1.6mm; overflow:hidden;">
+          <div style="display:flex; align-items:center; justify-content:center; width:5.2mm; height:5.2mm; border-radius:50%; background:var(--bege); font-family:'Montserrat',sans-serif; font-weight:800; font-size:2.6mm; color:var(--laranja); flex:none;">26</div>
+          
+          <textarea class="campo campo-input" data-field="a30" style="flex:1; min-height:0; margin-top:.5mm; width:100%; font-size:2.5mm; line-height:1.25; border-bottom:none;"></textarea>
+        </div><div style="flex:1; min-width:0; background:#fff; border:.25mm solid var(--linha); display:flex; flex-direction:column; padding:1.2mm 1.6mm; overflow:hidden;">
+          <div style="display:flex; align-items:center; justify-content:center; width:5.2mm; height:5.2mm; border-radius:50%; background:var(--bege); font-family:'Montserrat',sans-serif; font-weight:800; font-size:2.6mm; color:var(--laranja); flex:none;">27</div>
+          
+          <textarea class="campo campo-input" data-field="a31" style="flex:1; min-height:0; margin-top:.5mm; width:100%; font-size:2.5mm; line-height:1.25; border-bottom:none;"></textarea>
+        </div><div style="flex:1; min-width:0; background:#fff; border:.25mm solid var(--linha); display:flex; flex-direction:column; padding:1.2mm 1.6mm; overflow:hidden;">
+          <div style="display:flex; align-items:center; justify-content:center; width:5.2mm; height:5.2mm; border-radius:50%; background:var(--bege); font-family:'Montserrat',sans-serif; font-weight:800; font-size:2.6mm; color:var(--laranja); flex:none;">28</div>
+          
+          <textarea class="campo campo-input" data-field="a32" style="flex:1; min-height:0; margin-top:.5mm; width:100%; font-size:2.5mm; line-height:1.25; border-bottom:none;"></textarea>
+        </div><div style="flex:1; min-width:0; background:#fff; border:.25mm solid var(--linha); display:flex; flex-direction:column; padding:1.2mm 1.6mm; overflow:hidden;">
+          <div style="display:flex; align-items:center; justify-content:center; width:5.2mm; height:5.2mm; border-radius:50%; background:var(--bege); font-family:'Montserrat',sans-serif; font-weight:800; font-size:2.6mm; color:var(--laranja); flex:none;">29</div>
+          
+          <textarea class="campo campo-input" data-field="a33" style="flex:1; min-height:0; margin-top:.5mm; width:100%; font-size:2.5mm; line-height:1.25; border-bottom:none;"></textarea>
+        </div><div style="flex:1; min-width:0; background:#fff; border:.25mm solid var(--linha); display:flex; flex-direction:column; padding:1.2mm 1.6mm; overflow:hidden;">
+          <div style="display:flex; align-items:center; justify-content:center; width:5.2mm; height:5.2mm; border-radius:50%; background:var(--bege); font-family:'Montserrat',sans-serif; font-weight:800; font-size:2.6mm; color:var(--laranja); flex:none;">30</div>
+          
+          <textarea class="campo campo-input" data-field="a34" style="flex:1; min-height:0; margin-top:.5mm; width:100%; font-size:2.5mm; line-height:1.25; border-bottom:none;"></textarea>
+        </div><div style="flex:1; min-width:0; background:#fff; border:.25mm solid var(--linha); display:flex; flex-direction:column; padding:1.2mm 1.6mm; overflow:hidden;">
+          <div style="display:flex; align-items:center; justify-content:center; width:5.2mm; height:5.2mm; border-radius:50%; background:var(--bege); font-family:'Montserrat',sans-serif; font-weight:800; font-size:2.6mm; color:var(--laranja); flex:none;">31</div>
+          
+          <textarea class="campo campo-input" data-field="a35" style="flex:1; min-height:0; margin-top:.5mm; width:100%; font-size:2.5mm; line-height:1.25; border-bottom:none;"></textarea>
+        </div>
+    </div></div>
+      <div style="flex:none; margin-top:2.4mm;">
+    <div class="legenda" style="color:var(--verde); margin-bottom:1.2mm;">Anotações do mês</div>
+    <div class="campo" style="margin-bottom:1.6mm;"></div><div class="campo" style="margin-bottom:1.6mm;"></div>
+  </div>
+    </div>
+  </section>
+<div class="dupla"><section id="semana-04jan-esq" class="pagina pagina com-chrome"><div class="nav-pagina"><div class="nav-topo">
+    <a class="inicio" href="#capa-principal" title="Início">⌂</a>
+    <a href="#vida" class="">Vida pessoal</a><a href="#gestao" class="ativo">Gestão escolar</a><a href="#financeiro" class="">Financeiro</a><a href="#extras" class="">Extras</a><a href="#adesivos" class="">Adesivos</a>
+  </div><div class="nav-lateral">
+    <div class="ano">27</div>
+    <a class="mes ativa" href="#capa-janeiro" title="Janeiro">JAN</a><a class="mes inativa" href="#" title="Fevereiro (ainda não construído nesta amostra)">FEV</a><a class="mes inativa" href="#" title="Março (ainda não construído nesta amostra)">MAR</a><a class="mes inativa" href="#" title="Abril (ainda não construído nesta amostra)">ABR</a><a class="mes inativa" href="#" title="Maio (ainda não construído nesta amostra)">MAI</a><a class="mes inativa" href="#" title="Junho (ainda não construído nesta amostra)">JUN</a><a class="mes inativa" href="#" title="Julho (ainda não construído nesta amostra)">JUL</a><a class="mes inativa" href="#" title="Agosto (ainda não construído nesta amostra)">AGO</a><a class="mes inativa" href="#" title="Setembro (ainda não construído nesta amostra)">SET</a><a class="mes inativa" href="#" title="Outubro (ainda não construído nesta amostra)">OUT</a><a class="mes inativa" href="#" title="Novembro (ainda não construído nesta amostra)">NOV</a><a class="mes inativa" href="#" title="Dezembro (ainda não construído nesta amostra)">DEZ</a>
+  </div></div>
+    <div style="display:flex; flex-direction:column; height:100%;">
+      <div class="h2" style="color:var(--vinho); margin-bottom:2.5mm; flex:none;">Semana de 04 a 10 de janeiro</div>
+      <div style="flex:1; min-height:0; display:flex; flex-direction:column;"><div style="flex:1; min-height:0; display:flex; border-bottom:.3mm solid var(--linha); padding:2.5mm 0;">
+      <div style="flex:0 0 22mm; padding-right:2mm;">
+        <div class="legenda" style="color:var(--vinho);">SEGUNDA</div>
+        <div style="font-family:'Montserrat',sans-serif; font-weight:800; font-size:6mm; color:var(--tinta);">04</div>
+        
+      </div>
+      <div style="flex:1; min-width:0; display:flex; gap:2.5mm;">
+        <div style="flex:1; min-width:0; display:flex; flex-direction:column;">
+          <div class="legenda" style="opacity:.5; font-size:2mm; margin-bottom:1mm; flex:none;">manhã</div>
+          <div style="flex:1; min-height:0; display:flex; flex-direction:column; justify-content:space-between;">
+            <input type="text" class="campo campo-input" data-field="a36" style="display:block; width:100%; height:auto; flex:1; border-bottom-color:var(--cinza-claro);" ><input type="text" class="campo campo-input" data-field="a37" style="display:block; width:100%; height:auto; flex:1; border-bottom-color:var(--cinza-claro);" ><input type="text" class="campo campo-input" data-field="a38" style="display:block; width:100%; height:auto; flex:1; border-bottom-color:var(--cinza-claro);" >
+          </div>
+        </div><div style="flex:1; min-width:0; display:flex; flex-direction:column;">
+          <div class="legenda" style="opacity:.5; font-size:2mm; margin-bottom:1mm; flex:none;">tarde</div>
+          <div style="flex:1; min-height:0; display:flex; flex-direction:column; justify-content:space-between;">
+            <input type="text" class="campo campo-input" data-field="a39" style="display:block; width:100%; height:auto; flex:1; border-bottom-color:var(--cinza-claro);" ><input type="text" class="campo campo-input" data-field="a40" style="display:block; width:100%; height:auto; flex:1; border-bottom-color:var(--cinza-claro);" ><input type="text" class="campo campo-input" data-field="a41" style="display:block; width:100%; height:auto; flex:1; border-bottom-color:var(--cinza-claro);" >
+          </div>
+        </div><div style="flex:1; min-width:0; display:flex; flex-direction:column;">
+          <div class="legenda" style="opacity:.5; font-size:2mm; margin-bottom:1mm; flex:none;">noite</div>
+          <div style="flex:1; min-height:0; display:flex; flex-direction:column; justify-content:space-between;">
+            <input type="text" class="campo campo-input" data-field="a42" style="display:block; width:100%; height:auto; flex:1; border-bottom-color:var(--cinza-claro);" ><input type="text" class="campo campo-input" data-field="a43" style="display:block; width:100%; height:auto; flex:1; border-bottom-color:var(--cinza-claro);" ><input type="text" class="campo campo-input" data-field="a44" style="display:block; width:100%; height:auto; flex:1; border-bottom-color:var(--cinza-claro);" >
+          </div>
+        </div>
+      </div>
+    </div><div style="flex:1; min-height:0; display:flex; border-bottom:.3mm solid var(--linha); padding:2.5mm 0;">
+      <div style="flex:0 0 22mm; padding-right:2mm;">
+        <div class="legenda" style="color:var(--laranja);">TERÇA</div>
+        <div style="font-family:'Montserrat',sans-serif; font-weight:800; font-size:6mm; color:var(--tinta);">05</div>
+        
+      </div>
+      <div style="flex:1; min-width:0; display:flex; gap:2.5mm;">
+        <div style="flex:1; min-width:0; display:flex; flex-direction:column;">
+          <div class="legenda" style="opacity:.5; font-size:2mm; margin-bottom:1mm; flex:none;">manhã</div>
+          <div style="flex:1; min-height:0; display:flex; flex-direction:column; justify-content:space-between;">
+            <input type="text" class="campo campo-input" data-field="a45" style="display:block; width:100%; height:auto; flex:1; border-bottom-color:var(--cinza-claro);" ><input type="text" class="campo campo-input" data-field="a46" style="display:block; width:100%; height:auto; flex:1; border-bottom-color:var(--cinza-claro);" ><input type="text" class="campo campo-input" data-field="a47" style="display:block; width:100%; height:auto; flex:1; border-bottom-color:var(--cinza-claro);" >
+          </div>
+        </div><div style="flex:1; min-width:0; display:flex; flex-direction:column;">
+          <div class="legenda" style="opacity:.5; font-size:2mm; margin-bottom:1mm; flex:none;">tarde</div>
+          <div style="flex:1; min-height:0; display:flex; flex-direction:column; justify-content:space-between;">
+            <input type="text" class="campo campo-input" data-field="a48" style="display:block; width:100%; height:auto; flex:1; border-bottom-color:var(--cinza-claro);" ><input type="text" class="campo campo-input" data-field="a49" style="display:block; width:100%; height:auto; flex:1; border-bottom-color:var(--cinza-claro);" ><input type="text" class="campo campo-input" data-field="a50" style="display:block; width:100%; height:auto; flex:1; border-bottom-color:var(--cinza-claro);" >
+          </div>
+        </div><div style="flex:1; min-width:0; display:flex; flex-direction:column;">
+          <div class="legenda" style="opacity:.5; font-size:2mm; margin-bottom:1mm; flex:none;">noite</div>
+          <div style="flex:1; min-height:0; display:flex; flex-direction:column; justify-content:space-between;">
+            <input type="text" class="campo campo-input" data-field="a51" style="display:block; width:100%; height:auto; flex:1; border-bottom-color:var(--cinza-claro);" ><input type="text" class="campo campo-input" data-field="a52" style="display:block; width:100%; height:auto; flex:1; border-bottom-color:var(--cinza-claro);" ><input type="text" class="campo campo-input" data-field="a53" style="display:block; width:100%; height:auto; flex:1; border-bottom-color:var(--cinza-claro);" >
+          </div>
+        </div>
+      </div>
+    </div><div style="flex:1; min-height:0; display:flex; border-bottom:.3mm solid var(--linha); padding:2.5mm 0;">
+      <div style="flex:0 0 22mm; padding-right:2mm;">
+        <div class="legenda" style="color:var(--verde);">QUARTA</div>
+        <div style="font-family:'Montserrat',sans-serif; font-weight:800; font-size:6mm; color:var(--tinta);">06</div>
+        
+      </div>
+      <div style="flex:1; min-width:0; display:flex; gap:2.5mm;">
+        <div style="flex:1; min-width:0; display:flex; flex-direction:column;">
+          <div class="legenda" style="opacity:.5; font-size:2mm; margin-bottom:1mm; flex:none;">manhã</div>
+          <div style="flex:1; min-height:0; display:flex; flex-direction:column; justify-content:space-between;">
+            <input type="text" class="campo campo-input" data-field="a54" style="display:block; width:100%; height:auto; flex:1; border-bottom-color:var(--cinza-claro);" ><input type="text" class="campo campo-input" data-field="a55" style="display:block; width:100%; height:auto; flex:1; border-bottom-color:var(--cinza-claro);" ><input type="text" class="campo campo-input" data-field="a56" style="display:block; width:100%; height:auto; flex:1; border-bottom-color:var(--cinza-claro);" >
+          </div>
+        </div><div style="flex:1; min-width:0; display:flex; flex-direction:column;">
+          <div class="legenda" style="opacity:.5; font-size:2mm; margin-bottom:1mm; flex:none;">tarde</div>
+          <div style="flex:1; min-height:0; display:flex; flex-direction:column; justify-content:space-between;">
+            <input type="text" class="campo campo-input" data-field="a57" style="display:block; width:100%; height:auto; flex:1; border-bottom-color:var(--cinza-claro);" ><input type="text" class="campo campo-input" data-field="a58" style="display:block; width:100%; height:auto; flex:1; border-bottom-color:var(--cinza-claro);" ><input type="text" class="campo campo-input" data-field="a59" style="display:block; width:100%; height:auto; flex:1; border-bottom-color:var(--cinza-claro);" >
+          </div>
+        </div><div style="flex:1; min-width:0; display:flex; flex-direction:column;">
+          <div class="legenda" style="opacity:.5; font-size:2mm; margin-bottom:1mm; flex:none;">noite</div>
+          <div style="flex:1; min-height:0; display:flex; flex-direction:column; justify-content:space-between;">
+            <input type="text" class="campo campo-input" data-field="a60" style="display:block; width:100%; height:auto; flex:1; border-bottom-color:var(--cinza-claro);" ><input type="text" class="campo campo-input" data-field="a61" style="display:block; width:100%; height:auto; flex:1; border-bottom-color:var(--cinza-claro);" ><input type="text" class="campo campo-input" data-field="a62" style="display:block; width:100%; height:auto; flex:1; border-bottom-color:var(--cinza-claro);" >
+          </div>
+        </div>
+      </div>
+    </div><div style="flex:1; min-height:0; display:flex; border-bottom:.3mm solid var(--linha); padding:2.5mm 0;">
+      <div style="flex:0 0 22mm; padding-right:2mm;">
+        <div class="legenda" style="color:var(--rosa);">QUINTA</div>
+        <div style="font-family:'Montserrat',sans-serif; font-weight:800; font-size:6mm; color:var(--tinta);">07</div>
+        
+      </div>
+      <div style="flex:1; min-width:0; display:flex; gap:2.5mm;">
+        <div style="flex:1; min-width:0; display:flex; flex-direction:column;">
+          <div class="legenda" style="opacity:.5; font-size:2mm; margin-bottom:1mm; flex:none;">manhã</div>
+          <div style="flex:1; min-height:0; display:flex; flex-direction:column; justify-content:space-between;">
+            <input type="text" class="campo campo-input" data-field="a63" style="display:block; width:100%; height:auto; flex:1; border-bottom-color:var(--cinza-claro);" ><input type="text" class="campo campo-input" data-field="a64" style="display:block; width:100%; height:auto; flex:1; border-bottom-color:var(--cinza-claro);" ><input type="text" class="campo campo-input" data-field="a65" style="display:block; width:100%; height:auto; flex:1; border-bottom-color:var(--cinza-claro);" >
+          </div>
+        </div><div style="flex:1; min-width:0; display:flex; flex-direction:column;">
+          <div class="legenda" style="opacity:.5; font-size:2mm; margin-bottom:1mm; flex:none;">tarde</div>
+          <div style="flex:1; min-height:0; display:flex; flex-direction:column; justify-content:space-between;">
+            <input type="text" class="campo campo-input" data-field="a66" style="display:block; width:100%; height:auto; flex:1; border-bottom-color:var(--cinza-claro);" ><input type="text" class="campo campo-input" data-field="a67" style="display:block; width:100%; height:auto; flex:1; border-bottom-color:var(--cinza-claro);" ><input type="text" class="campo campo-input" data-field="a68" style="display:block; width:100%; height:auto; flex:1; border-bottom-color:var(--cinza-claro);" >
+          </div>
+        </div><div style="flex:1; min-width:0; display:flex; flex-direction:column;">
+          <div class="legenda" style="opacity:.5; font-size:2mm; margin-bottom:1mm; flex:none;">noite</div>
+          <div style="flex:1; min-height:0; display:flex; flex-direction:column; justify-content:space-between;">
+            <input type="text" class="campo campo-input" data-field="a69" style="display:block; width:100%; height:auto; flex:1; border-bottom-color:var(--cinza-claro);" ><input type="text" class="campo campo-input" data-field="a70" style="display:block; width:100%; height:auto; flex:1; border-bottom-color:var(--cinza-claro);" ><input type="text" class="campo campo-input" data-field="a71" style="display:block; width:100%; height:auto; flex:1; border-bottom-color:var(--cinza-claro);" >
+          </div>
+        </div>
+      </div>
+    </div></div>
+    </div>
+  </section><section id="semana-04jan-dir" class="pagina pagina com-chrome"><div class="nav-pagina"><div class="nav-topo">
+    <a class="inicio" href="#capa-principal" title="Início">⌂</a>
+    <a href="#vida" class="">Vida pessoal</a><a href="#gestao" class="ativo">Gestão escolar</a><a href="#financeiro" class="">Financeiro</a><a href="#extras" class="">Extras</a><a href="#adesivos" class="">Adesivos</a>
+  </div><div class="nav-lateral">
+    <div class="ano">27</div>
+    <a class="mes ativa" href="#capa-janeiro" title="Janeiro">JAN</a><a class="mes inativa" href="#" title="Fevereiro (ainda não construído nesta amostra)">FEV</a><a class="mes inativa" href="#" title="Março (ainda não construído nesta amostra)">MAR</a><a class="mes inativa" href="#" title="Abril (ainda não construído nesta amostra)">ABR</a><a class="mes inativa" href="#" title="Maio (ainda não construído nesta amostra)">MAI</a><a class="mes inativa" href="#" title="Junho (ainda não construído nesta amostra)">JUN</a><a class="mes inativa" href="#" title="Julho (ainda não construído nesta amostra)">JUL</a><a class="mes inativa" href="#" title="Agosto (ainda não construído nesta amostra)">AGO</a><a class="mes inativa" href="#" title="Setembro (ainda não construído nesta amostra)">SET</a><a class="mes inativa" href="#" title="Outubro (ainda não construído nesta amostra)">OUT</a><a class="mes inativa" href="#" title="Novembro (ainda não construído nesta amostra)">NOV</a><a class="mes inativa" href="#" title="Dezembro (ainda não construído nesta amostra)">DEZ</a>
+  </div></div>
+    <div style="display:flex; flex-direction:column; height:100%;">
+      <div style="flex:0 0 58%; min-height:0; display:flex; flex-direction:column;"><div style="flex:1; min-height:0; display:flex; border-bottom:.3mm solid var(--linha); padding:2.5mm 0;">
+      <div style="flex:0 0 22mm; padding-right:2mm;">
+        <div class="legenda" style="color:var(--vinho);">SEXTA</div>
+        <div style="font-family:'Montserrat',sans-serif; font-weight:800; font-size:6mm; color:var(--tinta);">08</div>
+        
+      </div>
+      <div style="flex:1; min-width:0; display:flex; gap:2.5mm;">
+        <div style="flex:1; min-width:0; display:flex; flex-direction:column;">
+          <div class="legenda" style="opacity:.5; font-size:2mm; margin-bottom:1mm; flex:none;">manhã</div>
+          <div style="flex:1; min-height:0; display:flex; flex-direction:column; justify-content:space-between;">
+            <input type="text" class="campo campo-input" data-field="a84" style="display:block; width:100%; height:auto; flex:1; border-bottom-color:var(--cinza-claro);" ><input type="text" class="campo campo-input" data-field="a85" style="display:block; width:100%; height:auto; flex:1; border-bottom-color:var(--cinza-claro);" ><input type="text" class="campo campo-input" data-field="a86" style="display:block; width:100%; height:auto; flex:1; border-bottom-color:var(--cinza-claro);" >
+          </div>
+        </div><div style="flex:1; min-width:0; display:flex; flex-direction:column;">
+          <div class="legenda" style="opacity:.5; font-size:2mm; margin-bottom:1mm; flex:none;">tarde</div>
+          <div style="flex:1; min-height:0; display:flex; flex-direction:column; justify-content:space-between;">
+            <input type="text" class="campo campo-input" data-field="a87" style="display:block; width:100%; height:auto; flex:1; border-bottom-color:var(--cinza-claro);" ><input type="text" class="campo campo-input" data-field="a88" style="display:block; width:100%; height:auto; flex:1; border-bottom-color:var(--cinza-claro);" ><input type="text" class="campo campo-input" data-field="a89" style="display:block; width:100%; height:auto; flex:1; border-bottom-color:var(--cinza-claro);" >
+          </div>
+        </div><div style="flex:1; min-width:0; display:flex; flex-direction:column;">
+          <div class="legenda" style="opacity:.5; font-size:2mm; margin-bottom:1mm; flex:none;">noite</div>
+          <div style="flex:1; min-height:0; display:flex; flex-direction:column; justify-content:space-between;">
+            <input type="text" class="campo campo-input" data-field="a90" style="display:block; width:100%; height:auto; flex:1; border-bottom-color:var(--cinza-claro);" ><input type="text" class="campo campo-input" data-field="a91" style="display:block; width:100%; height:auto; flex:1; border-bottom-color:var(--cinza-claro);" ><input type="text" class="campo campo-input" data-field="a92" style="display:block; width:100%; height:auto; flex:1; border-bottom-color:var(--cinza-claro);" >
+          </div>
+        </div>
+      </div>
+    </div><div style="flex:1; min-height:0; display:flex; border-bottom:.3mm solid var(--linha); padding:2.5mm 0;">
+      <div style="flex:0 0 22mm; padding-right:2mm;">
+        <div class="legenda" style="color:var(--laranja);">SÁBADO</div>
+        <div style="font-family:'Montserrat',sans-serif; font-weight:800; font-size:6mm; color:var(--tinta);">09</div>
+        
+      </div>
+      <div style="flex:1; min-width:0; display:flex; gap:2.5mm;">
+        <div style="flex:1; min-width:0; display:flex; flex-direction:column;">
+          <div class="legenda" style="opacity:.5; font-size:2mm; margin-bottom:1mm; flex:none;">manhã</div>
+          <div style="flex:1; min-height:0; display:flex; flex-direction:column; justify-content:space-between;">
+            <input type="text" class="campo campo-input" data-field="a93" style="display:block; width:100%; height:auto; flex:1; border-bottom-color:var(--cinza-claro);" ><input type="text" class="campo campo-input" data-field="a94" style="display:block; width:100%; height:auto; flex:1; border-bottom-color:var(--cinza-claro);" ><input type="text" class="campo campo-input" data-field="a95" style="display:block; width:100%; height:auto; flex:1; border-bottom-color:var(--cinza-claro);" >
+          </div>
+        </div><div style="flex:1; min-width:0; display:flex; flex-direction:column;">
+          <div class="legenda" style="opacity:.5; font-size:2mm; margin-bottom:1mm; flex:none;">tarde</div>
+          <div style="flex:1; min-height:0; display:flex; flex-direction:column; justify-content:space-between;">
+            <input type="text" class="campo campo-input" data-field="a96" style="display:block; width:100%; height:auto; flex:1; border-bottom-color:var(--cinza-claro);" ><input type="text" class="campo campo-input" data-field="a97" style="display:block; width:100%; height:auto; flex:1; border-bottom-color:var(--cinza-claro);" ><input type="text" class="campo campo-input" data-field="a98" style="display:block; width:100%; height:auto; flex:1; border-bottom-color:var(--cinza-claro);" >
+          </div>
+        </div><div style="flex:1; min-width:0; display:flex; flex-direction:column;">
+          <div class="legenda" style="opacity:.5; font-size:2mm; margin-bottom:1mm; flex:none;">noite</div>
+          <div style="flex:1; min-height:0; display:flex; flex-direction:column; justify-content:space-between;">
+            <input type="text" class="campo campo-input" data-field="a99" style="display:block; width:100%; height:auto; flex:1; border-bottom-color:var(--cinza-claro);" ><input type="text" class="campo campo-input" data-field="a100" style="display:block; width:100%; height:auto; flex:1; border-bottom-color:var(--cinza-claro);" ><input type="text" class="campo campo-input" data-field="a101" style="display:block; width:100%; height:auto; flex:1; border-bottom-color:var(--cinza-claro);" >
+          </div>
+        </div>
+      </div>
+    </div><div style="flex:1; min-height:0; display:flex; border-bottom:.3mm solid var(--linha); padding:2.5mm 0;">
+      <div style="flex:0 0 22mm; padding-right:2mm;">
+        <div class="legenda" style="color:var(--verde);">DOMINGO</div>
+        <div style="font-family:'Montserrat',sans-serif; font-weight:800; font-size:6mm; color:var(--tinta);">10</div>
+        
+      </div>
+      <div style="flex:1; min-width:0; display:flex; gap:2.5mm;">
+        <div style="flex:1; min-width:0; display:flex; flex-direction:column;">
+          <div class="legenda" style="opacity:.5; font-size:2mm; margin-bottom:1mm; flex:none;">manhã</div>
+          <div style="flex:1; min-height:0; display:flex; flex-direction:column; justify-content:space-between;">
+            <input type="text" class="campo campo-input" data-field="a102" style="display:block; width:100%; height:auto; flex:1; border-bottom-color:var(--cinza-claro);" ><input type="text" class="campo campo-input" data-field="a103" style="display:block; width:100%; height:auto; flex:1; border-bottom-color:var(--cinza-claro);" ><input type="text" class="campo campo-input" data-field="a104" style="display:block; width:100%; height:auto; flex:1; border-bottom-color:var(--cinza-claro);" >
+          </div>
+        </div><div style="flex:1; min-width:0; display:flex; flex-direction:column;">
+          <div class="legenda" style="opacity:.5; font-size:2mm; margin-bottom:1mm; flex:none;">tarde</div>
+          <div style="flex:1; min-height:0; display:flex; flex-direction:column; justify-content:space-between;">
+            <input type="text" class="campo campo-input" data-field="a105" style="display:block; width:100%; height:auto; flex:1; border-bottom-color:var(--cinza-claro);" ><input type="text" class="campo campo-input" data-field="a106" style="display:block; width:100%; height:auto; flex:1; border-bottom-color:var(--cinza-claro);" ><input type="text" class="campo campo-input" data-field="a107" style="display:block; width:100%; height:auto; flex:1; border-bottom-color:var(--cinza-claro);" >
+          </div>
+        </div><div style="flex:1; min-width:0; display:flex; flex-direction:column;">
+          <div class="legenda" style="opacity:.5; font-size:2mm; margin-bottom:1mm; flex:none;">noite</div>
+          <div style="flex:1; min-height:0; display:flex; flex-direction:column; justify-content:space-between;">
+            <input type="text" class="campo campo-input" data-field="a108" style="display:block; width:100%; height:auto; flex:1; border-bottom-color:var(--cinza-claro);" ><input type="text" class="campo campo-input" data-field="a109" style="display:block; width:100%; height:auto; flex:1; border-bottom-color:var(--cinza-claro);" ><input type="text" class="campo campo-input" data-field="a110" style="display:block; width:100%; height:auto; flex:1; border-bottom-color:var(--cinza-claro);" >
+          </div>
+        </div>
+      </div>
+    </div></div>
+      <div style="flex:1; min-height:0; display:flex; flex-direction:column; margin-top:3mm;">
+    <div class="h2" style="color:var(--vinho); margin-bottom:3mm; flex:none;">Organização da semana</div>
+    <div style="flex:1; min-height:0; display:flex; flex-direction:column; justify-content:space-between;">
+      <div style="flex:1; min-height:0; display:flex; flex-direction:column;"><div class="legenda" style="color:var(--vinho); margin-bottom:1.4mm; flex:none;">Prioridades</div><div style="flex:1; min-height:0; display:flex; flex-direction:column; justify-content:space-between;"><input type="text" class="campo campo-input" data-field="a72" style="display:block; width:100%; height:auto; flex:1; border-bottom-color:var(--cinza-claro);" ><input type="text" class="campo campo-input" data-field="a73" style="display:block; width:100%; height:auto; flex:1; border-bottom-color:var(--cinza-claro);" ><input type="text" class="campo campo-input" data-field="a74" style="display:block; width:100%; height:auto; flex:1; border-bottom-color:var(--cinza-claro);" ><input type="text" class="campo campo-input" data-field="a75" style="display:block; width:100%; height:auto; flex:1; border-bottom-color:var(--cinza-claro);" ></div></div>
+      <div style="flex:1; min-height:0; display:flex; flex-direction:column; margin-top:3mm;"><div class="legenda" style="color:var(--vinho); margin-bottom:1.4mm; flex:none;">Delegações</div><div style="flex:1; min-height:0; display:flex; flex-direction:column; justify-content:space-between;"><input type="text" class="campo campo-input" data-field="a76" style="display:block; width:100%; height:auto; flex:1; border-bottom-color:var(--cinza-claro);" ><input type="text" class="campo campo-input" data-field="a77" style="display:block; width:100%; height:auto; flex:1; border-bottom-color:var(--cinza-claro);" ><input type="text" class="campo campo-input" data-field="a78" style="display:block; width:100%; height:auto; flex:1; border-bottom-color:var(--cinza-claro);" ><input type="text" class="campo campo-input" data-field="a79" style="display:block; width:100%; height:auto; flex:1; border-bottom-color:var(--cinza-claro);" ></div></div>
+      <div style="flex:1; min-height:0; display:flex; flex-direction:column; margin-top:3mm;"><div class="legenda" style="color:var(--vinho); margin-bottom:1.4mm; flex:none;">Pendências</div><div style="flex:1; min-height:0; display:flex; flex-direction:column; justify-content:space-between;"><input type="text" class="campo campo-input" data-field="a80" style="display:block; width:100%; height:auto; flex:1; border-bottom-color:var(--cinza-claro);" ><input type="text" class="campo campo-input" data-field="a81" style="display:block; width:100%; height:auto; flex:1; border-bottom-color:var(--cinza-claro);" ><input type="text" class="campo campo-input" data-field="a82" style="display:block; width:100%; height:auto; flex:1; border-bottom-color:var(--cinza-claro);" ><input type="text" class="campo campo-input" data-field="a83" style="display:block; width:100%; height:auto; flex:1; border-bottom-color:var(--cinza-claro);" ></div></div>
+    </div>
+    <p class="epigrafe" style="font-size:3.2mm; opacity:.75; margin-top:3mm; flex:none;">A primeira semana de um novo ciclo não precisa ser perfeita — precisa ser real.</p>
+  </div>
+    </div>
+  </section></div>
+<section id="meus-numeros" class="pagina pagina com-chrome"><div class="nav-pagina"><div class="nav-topo">
+    <a class="inicio" href="#capa-principal" title="Início">⌂</a>
+    <a href="#vida" class="">Vida pessoal</a><a href="#gestao" class="">Gestão escolar</a><a href="#financeiro" class="ativo">Financeiro</a><a href="#extras" class="">Extras</a><a href="#adesivos" class="">Adesivos</a>
+  </div><div class="nav-lateral">
+    <div class="ano">27</div>
+    <a class="mes ativa" href="#capa-janeiro" title="Janeiro">JAN</a><a class="mes inativa" href="#" title="Fevereiro (ainda não construído nesta amostra)">FEV</a><a class="mes inativa" href="#" title="Março (ainda não construído nesta amostra)">MAR</a><a class="mes inativa" href="#" title="Abril (ainda não construído nesta amostra)">ABR</a><a class="mes inativa" href="#" title="Maio (ainda não construído nesta amostra)">MAI</a><a class="mes inativa" href="#" title="Junho (ainda não construído nesta amostra)">JUN</a><a class="mes inativa" href="#" title="Julho (ainda não construído nesta amostra)">JUL</a><a class="mes inativa" href="#" title="Agosto (ainda não construído nesta amostra)">AGO</a><a class="mes inativa" href="#" title="Setembro (ainda não construído nesta amostra)">SET</a><a class="mes inativa" href="#" title="Outubro (ainda não construído nesta amostra)">OUT</a><a class="mes inativa" href="#" title="Novembro (ainda não construído nesta amostra)">NOV</a><a class="mes inativa" href="#" title="Dezembro (ainda não construído nesta amostra)">DEZ</a>
+  </div></div>
+    <div style="display:flex; flex-direction:column; height:100%;">
+      <div class="titulo-secao" style="color:var(--laranja); font-size:6.6mm; margin-bottom:1.4mm; flex:none;">Meus números,<br>minhas decisões</div>
+      <p class="corpo" style="margin-bottom:3.4mm; font-size:3.6mm; flex:none;">Acompanhamento financeiro e de matrículas de janeiro.</p>
+      <div style="display:flex; gap:5mm; flex:none; margin-bottom:4mm;">
+        <div style="flex:1; background:var(--verde); border-radius:3mm; padding:4mm 3mm; text-align:center;"><div class="legenda" style="color:#fff; opacity:.85; margin-bottom:1.6mm;">Resultado do mês</div><output style="display:block; font-family:'Montserrat',sans-serif; font-weight:800; font-size:6mm; color:#fff;">—</output></div>
+        <div style="flex:1; background:var(--laranja); border-radius:3mm; padding:4mm 3mm; text-align:center;"><div class="legenda" style="color:#fff; opacity:.85; margin-bottom:1.6mm;">Saldo final</div><output style="display:block; font-family:'Montserrat',sans-serif; font-weight:800; font-size:6mm; color:#fff;">—</output></div>
+      </div>
+      <div style="background:#E2EDEB; border-radius:3.5mm; padding:4mm 4.5mm; flex:none; margin-bottom:4mm;">
+        <div class="legenda" style="color:var(--verde); margin-bottom:2.2mm;">Acompanhamento financeiro</div>
+        <div style="display:flex; justify-content:space-between; align-items:baseline; margin-bottom:2.2mm;"><span class="corpo-medium" style="font-size:3.6mm;">Saldo inicial</span><input type="text" class="campo campo-input fin-si" data-field="a111" style="width:28mm; height:auto; text-align:right; " placeholder="R$"></div><div style="display:flex; justify-content:space-between; align-items:baseline; margin-bottom:2.2mm;"><span class="corpo-medium" style="font-size:3.6mm;">Receita prevista</span><input type="text" class="campo campo-input fin-rp" data-field="a112" style="width:28mm; height:auto; text-align:right; " placeholder="R$"></div><div style="display:flex; justify-content:space-between; align-items:baseline; margin-bottom:2.2mm;"><span class="corpo-medium" style="font-size:3.6mm;">Receita realizada</span><input type="text" class="campo campo-input fin-rr" data-field="a113" style="width:28mm; height:auto; text-align:right; " placeholder="R$"></div><div style="display:flex; justify-content:space-between; align-items:baseline; margin-bottom:2.2mm;"><span class="corpo-medium" style="font-size:3.6mm;">Despesas previstas</span><input type="text" class="campo campo-input fin-dp" data-field="a114" style="width:28mm; height:auto; text-align:right; " placeholder="R$"></div><div style="display:flex; justify-content:space-between; align-items:baseline; margin-bottom:2.2mm;"><span class="corpo-medium" style="font-size:3.6mm;">Despesas realizadas</span><input type="text" class="campo campo-input fin-dr" data-field="a115" style="width:28mm; height:auto; text-align:right; " placeholder="R$"></div><div style="display:flex; justify-content:space-between; align-items:baseline; margin-bottom:2.2mm;"><span class="corpo-medium" style="font-size:3.6mm;">Valores em aberto</span><input type="text" class="campo campo-input fin-va" data-field="a116" style="width:28mm; height:auto; text-align:right; " placeholder="R$"></div>
+      </div>
+      <div style="background:#F8E3EF; border-radius:3.5mm; padding:4mm 4.5mm; flex:none; margin-bottom:4mm;">
+        <div class="legenda" style="color:var(--rosa); margin-bottom:2.2mm;">Acompanhamento de alunos</div>
+        <div style="display:flex; justify-content:space-between; align-items:baseline; margin-bottom:2.2mm;"><span class="corpo-medium" style="font-size:3.6mm;">Alunos no início do mês</span><input type="text" class="campo campo-input al-i" data-field="a117" style="width:20mm; height:auto; text-align:right; "></div><div style="display:flex; justify-content:space-between; align-items:baseline; margin-bottom:2.2mm;"><span class="corpo-medium" style="font-size:3.6mm;">Meta de novas matrículas</span><input type="text" class="campo campo-input al-m" data-field="a118" style="width:20mm; height:auto; text-align:right; "></div><div style="display:flex; justify-content:space-between; align-items:baseline; margin-bottom:2.2mm;"><span class="corpo-medium" style="font-size:3.6mm;">Novas matrículas realizadas</span><input type="text" class="campo campo-input al-r" data-field="a119" style="width:20mm; height:auto; text-align:right; "></div><div style="display:flex; justify-content:space-between; align-items:baseline; margin-bottom:2.2mm;"><span class="corpo-medium" style="font-size:3.6mm;">Cancelamentos</span><input type="text" class="campo campo-input al-c" data-field="a120" style="width:20mm; height:auto; text-align:right; "></div><div style="display:flex; justify-content:space-between; align-items:baseline; margin-bottom:2.2mm;"><span class="corpo-medium" style="font-size:3.6mm;">Alunos no final do mês</span><input type="text" class="campo campo-input al-f" data-field="a121" style="width:20mm; height:auto; text-align:right; "></div>
+        <div style="display:flex; justify-content:space-between; align-items:baseline;"><span class="corpo-medium" style="font-size:3.6mm;">Taxa de ocupação</span><output style="font-weight:800; color:var(--rosa); font-size:4.2mm;">—</output></div>
+      </div>
+      <div style="display:flex; gap:5mm; flex:1; min-height:0;">
+        <div style="flex:1; background:#FDE3DE; border-radius:3mm; padding:3.2mm 3.6mm; display:flex; flex-direction:column;"><p class="corpo-medium" style="color:var(--coral); margin-bottom:2mm; font-size:3.6mm; flex:none;">O que preciso antecipar neste mês?</p><input type="text" class="campo campo-input" data-field="a122" style="display:block; width:100%; height:6mm; margin-bottom:1.6mm; background:transparent;" ><input type="text" class="campo campo-input" data-field="a123" style="display:block; width:100%; height:6mm; background:transparent;" ></div>
+        <div style="flex:1; background:#F4E6EE; border-radius:3mm; padding:3.2mm 3.6mm; display:flex; flex-direction:column;"><p class="corpo-medium" style="color:var(--vinho); margin-bottom:2mm; font-size:3.6mm; flex:none;">O que não precisa depender só de mim?</p><input type="text" class="campo campo-input" data-field="a124" style="display:block; width:100%; height:6mm; margin-bottom:1.6mm; background:transparent;" ><input type="text" class="campo campo-input" data-field="a125" style="display:block; width:100%; height:6mm; background:transparent;" ></div>
+      </div>
+    </div>
+  </section>
+<section id="quem-sou" class="pagina pagina com-chrome"><div class="nav-pagina"><div class="nav-topo">
+    <a class="inicio" href="#capa-principal" title="Início">⌂</a>
+    <a href="#vida" class="ativo">Vida pessoal</a><a href="#gestao" class="">Gestão escolar</a><a href="#financeiro" class="">Financeiro</a><a href="#extras" class="">Extras</a><a href="#adesivos" class="">Adesivos</a>
+  </div><div class="nav-lateral">
+    <div class="ano">27</div>
+    <a class="mes ativa" href="#capa-janeiro" title="Janeiro">JAN</a><a class="mes inativa" href="#" title="Fevereiro (ainda não construído nesta amostra)">FEV</a><a class="mes inativa" href="#" title="Março (ainda não construído nesta amostra)">MAR</a><a class="mes inativa" href="#" title="Abril (ainda não construído nesta amostra)">ABR</a><a class="mes inativa" href="#" title="Maio (ainda não construído nesta amostra)">MAI</a><a class="mes inativa" href="#" title="Junho (ainda não construído nesta amostra)">JUN</a><a class="mes inativa" href="#" title="Julho (ainda não construído nesta amostra)">JUL</a><a class="mes inativa" href="#" title="Agosto (ainda não construído nesta amostra)">AGO</a><a class="mes inativa" href="#" title="Setembro (ainda não construído nesta amostra)">SET</a><a class="mes inativa" href="#" title="Outubro (ainda não construído nesta amostra)">OUT</a><a class="mes inativa" href="#" title="Novembro (ainda não construído nesta amostra)">NOV</a><a class="mes inativa" href="#" title="Dezembro (ainda não construído nesta amostra)">DEZ</a>
+  </div></div>
+  <div style="display:flex; flex-direction:column; height:100%;">
+    <div class="titulo-secao" style="color:var(--rosa); margin-bottom:3.2mm; flex:none;">Quem sou e<br>quem desejo ser</div>
+    <p class="corpo" style="margin-bottom:4mm; flex:none;">Você já parou para pensar em quem está se tornando enquanto constrói tudo aquilo que deseja? Mais do que alcançar resultados, crescer também significa reconhecer nossas qualidades, enfrentar nossos limites e escolher conscientemente a pessoa que queremos ser.</p>
+    <div style="background:var(--bege); border-radius:3.5mm; padding:4.5mm 5mm; flex:none; margin-bottom:4mm;">
+      <p class="h2" style="color:var(--laranja); margin-bottom:3mm;">A mulher que sou hoje</p>
+      <p class="corpo-medium" style="margin-bottom:2mm;">Três qualidades que reconheço em mim:</p>
+      <div style="display:flex; align-items:baseline; gap:2.4mm; margin-bottom:2mm;"><span class="legenda" style="color:var(--coral); flex:none;">01</span><input type="text" class="campo campo-input" data-field="a126" style="flex:1; height:6mm; background:transparent;" ></div><div style="display:flex; align-items:baseline; gap:2.4mm; margin-bottom:2mm;"><span class="legenda" style="color:var(--coral); flex:none;">02</span><input type="text" class="campo campo-input" data-field="a127" style="flex:1; height:6mm; background:transparent;" ></div><div style="display:flex; align-items:baseline; gap:2.4mm; margin-bottom:2mm;"><span class="legenda" style="color:var(--coral); flex:none;">03</span><input type="text" class="campo campo-input" data-field="a128" style="flex:1; height:6mm; background:transparent;" ></div>
+      <p class="corpo-medium" style="margin:3mm 0 1.6mm;">Uma característica que desejo desenvolver:</p>
+      <input type="text" class="campo campo-input" data-field="a129" style="display:block; width:100%; height:6mm; background:transparent;" >
+      <p class="corpo-medium" style="margin:3mm 0 1.6mm;">Algo em mim de que tenho orgulho:</p>
+      <input type="text" class="campo campo-input" data-field="a130" style="display:block; width:100%; height:6mm; background:transparent;" >
+    </div>
+    <div style="background:#E2EDEB; border-radius:3.5mm; padding:4.5mm 5mm; flex:1; min-height:0; display:flex; flex-direction:column;">
+      <p class="h2" style="color:var(--verde); margin-bottom:3mm; flex:none;">A mulher que desejo ser</p>
+      <div style="flex:1; min-height:0; display:flex; flex-direction:column; justify-content:space-between;">
+        <div><p class="corpo-medium" style="margin-bottom:1.6mm; color:var(--vinho);">Quero ser mais…</p><input type="text" class="campo campo-input" data-field="a131" style="display:block; width:100%; height:6mm; background:transparent;" ></div><div><p class="corpo-medium" style="margin-bottom:1.6mm; color:var(--laranja);">Quero aprender a…</p><input type="text" class="campo campo-input" data-field="a132" style="display:block; width:100%; height:6mm; background:transparent;" ></div><div><p class="corpo-medium" style="margin-bottom:1.6mm; color:var(--coral);">Quero ter coragem para…</p><input type="text" class="campo campo-input" data-field="a133" style="display:block; width:100%; height:6mm; background:transparent;" ></div><div><p class="corpo-medium" style="margin-bottom:1.6mm; color:var(--rosa);">Quero parar de…</p><input type="text" class="campo campo-input" data-field="a134" style="display:block; width:100%; height:6mm; background:transparent;" ></div>
+      </div>
+    </div>
+    <p class="epigrafe" style="text-align:center; background:#F8E3EF; color:var(--vinho); border-radius:3mm; padding:3.4mm 5mm; margin-top:4mm; flex:none;">Que minhas conquistas não me afastem da pessoa que desejo ser.</p>
+  </div>
+</section>
+<div class="dupla"><section id="fechamento-jan-a" class="pagina pagina com-chrome"><div class="nav-pagina"><div class="nav-topo">
+    <a class="inicio" href="#capa-principal" title="Início">⌂</a>
+    <a href="#vida" class="">Vida pessoal</a><a href="#gestao" class="ativo">Gestão escolar</a><a href="#financeiro" class="">Financeiro</a><a href="#extras" class="">Extras</a><a href="#adesivos" class="">Adesivos</a>
+  </div><div class="nav-lateral">
+    <div class="ano">27</div>
+    <a class="mes ativa" href="#capa-janeiro" title="Janeiro">JAN</a><a class="mes inativa" href="#" title="Fevereiro (ainda não construído nesta amostra)">FEV</a><a class="mes inativa" href="#" title="Março (ainda não construído nesta amostra)">MAR</a><a class="mes inativa" href="#" title="Abril (ainda não construído nesta amostra)">ABR</a><a class="mes inativa" href="#" title="Maio (ainda não construído nesta amostra)">MAI</a><a class="mes inativa" href="#" title="Junho (ainda não construído nesta amostra)">JUN</a><a class="mes inativa" href="#" title="Julho (ainda não construído nesta amostra)">JUL</a><a class="mes inativa" href="#" title="Agosto (ainda não construído nesta amostra)">AGO</a><a class="mes inativa" href="#" title="Setembro (ainda não construído nesta amostra)">SET</a><a class="mes inativa" href="#" title="Outubro (ainda não construído nesta amostra)">OUT</a><a class="mes inativa" href="#" title="Novembro (ainda não construído nesta amostra)">NOV</a><a class="mes inativa" href="#" title="Dezembro (ainda não construído nesta amostra)">DEZ</a>
+  </div></div>
+    <div style="display:flex; flex-direction:column; height:100%;">
+      <div class="eyebrow" style="flex:none;">Antes de seguir, reconheça o caminho</div>
+      <div class="h1" style="color:var(--verde); margin-bottom:3mm; flex:none;">Fechamento de janeiro</div>
+      <div style="display:grid; grid-template-columns:1fr 1fr; grid-template-rows:minmax(0,1fr) minmax(0,1fr); gap:3.4mm; flex:1; min-height:0; margin-bottom:4mm;">
+        <div style="flex:1; background:#E2EDEB; border-radius:3mm; padding:3.4mm 3.8mm; display:flex; flex-direction:column;"><p class="corpo-medium" style="color:var(--verde); margin-bottom:2mm; font-size:3.6mm; flex:none;">Metas alcançadas</p><div style="flex:1; min-height:0; display:flex; flex-direction:column; justify-content:space-between;"><input type="text" class="campo campo-input" data-field="a135" style="display:block; width:100%; height:6mm; background:transparent;" ><input type="text" class="campo campo-input" data-field="a136" style="display:block; width:100%; height:6mm; background:transparent;" ><input type="text" class="campo campo-input" data-field="a137" style="display:block; width:100%; height:6mm; background:transparent;" ></div></div>
+        <div style="flex:1; background:#F8E3EF; border-radius:3mm; padding:3.4mm 3.8mm; display:flex; flex-direction:column;"><p class="corpo-medium" style="color:var(--rosa); margin-bottom:2mm; font-size:3.6mm; flex:none;">Metas não alcançadas</p><div style="flex:1; min-height:0; display:flex; flex-direction:column; justify-content:space-between;"><input type="text" class="campo campo-input" data-field="a138" style="display:block; width:100%; height:6mm; background:transparent;" ><input type="text" class="campo campo-input" data-field="a139" style="display:block; width:100%; height:6mm; background:transparent;" ><input type="text" class="campo campo-input" data-field="a140" style="display:block; width:100%; height:6mm; background:transparent;" ></div></div>
+        <div style="flex:1; background:#FDEDDF; border-radius:3mm; padding:3.4mm 3.8mm; display:flex; flex-direction:column;"><p class="corpo-medium" style="color:var(--laranja); margin-bottom:2mm; font-size:3.6mm; flex:none;">Principais resultados</p><div style="flex:1; min-height:0; display:flex; flex-direction:column; justify-content:space-between;"><input type="text" class="campo campo-input" data-field="a141" style="display:block; width:100%; height:6mm; background:transparent;" ><input type="text" class="campo campo-input" data-field="a142" style="display:block; width:100%; height:6mm; background:transparent;" ><input type="text" class="campo campo-input" data-field="a143" style="display:block; width:100%; height:6mm; background:transparent;" ></div></div>
+        <div style="flex:1; background:#F4E6EE; border-radius:3mm; padding:3.4mm 3.8mm; display:flex; flex-direction:column;"><p class="corpo-medium" style="color:var(--vinho); margin-bottom:2mm; font-size:3.6mm; flex:none;">Dificuldades enfrentadas</p><div style="flex:1; min-height:0; display:flex; flex-direction:column; justify-content:space-between;"><input type="text" class="campo campo-input" data-field="a144" style="display:block; width:100%; height:6mm; background:transparent;" ><input type="text" class="campo campo-input" data-field="a145" style="display:block; width:100%; height:6mm; background:transparent;" ><input type="text" class="campo campo-input" data-field="a146" style="display:block; width:100%; height:6mm; background:transparent;" ></div></div>
+      </div>
+      <div style="background:var(--bege); border-radius:3mm; padding:3.4mm 4mm; flex:none;">
+        <p class="corpo-medium" style="color:var(--laranja); margin-bottom:2mm;">Pendências</p>
+        <input type="text" class="campo campo-input" data-field="a147" style="display:block; width:100%; margin-bottom:2mm; background:transparent;" ><input type="text" class="campo campo-input" data-field="a148" style="display:block; width:100%; margin-bottom:2mm; background:transparent;" ><input type="text" class="campo campo-input" data-field="a149" style="display:block; width:100%; margin-bottom:2mm; background:transparent;" >
+      </div>
+    </div>
+  </section><section id="fechamento-jan-b" class="pagina pagina com-chrome"><div class="nav-pagina"><div class="nav-topo">
+    <a class="inicio" href="#capa-principal" title="Início">⌂</a>
+    <a href="#vida" class="ativo">Vida pessoal</a><a href="#gestao" class="">Gestão escolar</a><a href="#financeiro" class="">Financeiro</a><a href="#extras" class="">Extras</a><a href="#adesivos" class="">Adesivos</a>
+  </div><div class="nav-lateral">
+    <div class="ano">27</div>
+    <a class="mes ativa" href="#capa-janeiro" title="Janeiro">JAN</a><a class="mes inativa" href="#" title="Fevereiro (ainda não construído nesta amostra)">FEV</a><a class="mes inativa" href="#" title="Março (ainda não construído nesta amostra)">MAR</a><a class="mes inativa" href="#" title="Abril (ainda não construído nesta amostra)">ABR</a><a class="mes inativa" href="#" title="Maio (ainda não construído nesta amostra)">MAI</a><a class="mes inativa" href="#" title="Junho (ainda não construído nesta amostra)">JUN</a><a class="mes inativa" href="#" title="Julho (ainda não construído nesta amostra)">JUL</a><a class="mes inativa" href="#" title="Agosto (ainda não construído nesta amostra)">AGO</a><a class="mes inativa" href="#" title="Setembro (ainda não construído nesta amostra)">SET</a><a class="mes inativa" href="#" title="Outubro (ainda não construído nesta amostra)">OUT</a><a class="mes inativa" href="#" title="Novembro (ainda não construído nesta amostra)">NOV</a><a class="mes inativa" href="#" title="Dezembro (ainda não construído nesta amostra)">DEZ</a>
+  </div></div>
+    <div style="display:flex; flex-direction:column; height:100%;">
+      <div class="legenda" style="color:var(--rosa); margin-bottom:2.4mm; flex:none;">Minha vida</div>
+      <div style="display:grid; grid-template-columns:1fr 1fr; grid-template-rows:minmax(0,1fr) minmax(0,1fr); gap:3.4mm; flex:1; min-height:0; margin-bottom:4mm;">
+        <div style="flex:1; background:#F8E3EF; border-radius:3mm; padding:3.4mm 3.8mm; display:flex; flex-direction:column;"><p class="corpo-medium" style="color:var(--rosa); margin-bottom:2mm; font-size:3.6mm; flex:none;">Uma conquista da qual me orgulho</p><div style="flex:1; min-height:0; display:flex; flex-direction:column; justify-content:space-between;"><input type="text" class="campo campo-input" data-field="a150" style="display:block; width:100%; height:6mm; background:transparent;" ><input type="text" class="campo campo-input" data-field="a151" style="display:block; width:100%; height:6mm; background:transparent;" ><input type="text" class="campo campo-input" data-field="a152" style="display:block; width:100%; height:6mm; background:transparent;" ></div></div>
+        <div style="flex:1; background:#FDEDDF; border-radius:3mm; padding:3.4mm 3.8mm; display:flex; flex-direction:column;"><p class="corpo-medium" style="color:var(--laranja); margin-bottom:2mm; font-size:3.6mm; flex:none;">Um momento especial fora da escola</p><div style="flex:1; min-height:0; display:flex; flex-direction:column; justify-content:space-between;"><input type="text" class="campo campo-input" data-field="a153" style="display:block; width:100%; height:6mm; background:transparent;" ><input type="text" class="campo campo-input" data-field="a154" style="display:block; width:100%; height:6mm; background:transparent;" ><input type="text" class="campo campo-input" data-field="a155" style="display:block; width:100%; height:6mm; background:transparent;" ></div></div>
+        <div style="flex:1; background:#E2EDEB; border-radius:3mm; padding:3.4mm 3.8mm; display:flex; flex-direction:column;"><p class="corpo-medium" style="color:var(--verde); margin-bottom:2mm; font-size:3.6mm; flex:none;">O que consegui fazer por mim</p><div style="flex:1; min-height:0; display:flex; flex-direction:column; justify-content:space-between;"><input type="text" class="campo campo-input" data-field="a156" style="display:block; width:100%; height:6mm; background:transparent;" ><input type="text" class="campo campo-input" data-field="a157" style="display:block; width:100%; height:6mm; background:transparent;" ><input type="text" class="campo campo-input" data-field="a158" style="display:block; width:100%; height:6mm; background:transparent;" ></div></div>
+        <div style="flex:1; background:#F4E6EE; border-radius:3mm; padding:3.4mm 3.8mm; display:flex; flex-direction:column;"><p class="corpo-medium" style="color:var(--vinho); margin-bottom:2mm; font-size:3.6mm; flex:none;">O que não quero carregar adiante</p><div style="flex:1; min-height:0; display:flex; flex-direction:column; justify-content:space-between;"><input type="text" class="campo campo-input" data-field="a159" style="display:block; width:100%; height:6mm; background:transparent;" ><input type="text" class="campo campo-input" data-field="a160" style="display:block; width:100%; height:6mm; background:transparent;" ><input type="text" class="campo campo-input" data-field="a161" style="display:block; width:100%; height:6mm; background:transparent;" ></div></div>
+      </div>
+      <div style="background:var(--bege); border-radius:3mm; padding:3.4mm 4mm; flex:none; margin-bottom:3mm;">
+        <p class="corpo-medium" style="color:var(--rosa); margin-bottom:2mm;">Prioridades para fevereiro</p>
+        <input type="text" class="campo campo-input" data-field="a162" style="display:block; width:100%; margin-bottom:2mm; background:transparent;" ><input type="text" class="campo campo-input" data-field="a163" style="display:block; width:100%; margin-bottom:2mm; background:transparent;" ><input type="text" class="campo campo-input" data-field="a164" style="display:block; width:100%; margin-bottom:2mm; background:transparent;" >
+      </div>
+      <p class="epigrafe" style="flex:none;">Nem todo progresso pode ser medido em números. Reconheça também aquilo que mudou em você.</p>
+    </div>
+  </section></div>
+<section id="central-adesivos" class="pagina pagina com-chrome"><div class="nav-pagina"><div class="nav-topo">
+    <a class="inicio" href="#capa-principal" title="Início">⌂</a>
+    <a href="#vida" class="">Vida pessoal</a><a href="#gestao" class="">Gestão escolar</a><a href="#financeiro" class="">Financeiro</a><a href="#extras" class="">Extras</a><a href="#adesivos" class="ativo">Adesivos</a>
+  </div><div class="nav-lateral">
+    <div class="ano">27</div>
+    <a class="mes ativa" href="#capa-janeiro" title="Janeiro">JAN</a><a class="mes inativa" href="#" title="Fevereiro (ainda não construído nesta amostra)">FEV</a><a class="mes inativa" href="#" title="Março (ainda não construído nesta amostra)">MAR</a><a class="mes inativa" href="#" title="Abril (ainda não construído nesta amostra)">ABR</a><a class="mes inativa" href="#" title="Maio (ainda não construído nesta amostra)">MAI</a><a class="mes inativa" href="#" title="Junho (ainda não construído nesta amostra)">JUN</a><a class="mes inativa" href="#" title="Julho (ainda não construído nesta amostra)">JUL</a><a class="mes inativa" href="#" title="Agosto (ainda não construído nesta amostra)">AGO</a><a class="mes inativa" href="#" title="Setembro (ainda não construído nesta amostra)">SET</a><a class="mes inativa" href="#" title="Outubro (ainda não construído nesta amostra)">OUT</a><a class="mes inativa" href="#" title="Novembro (ainda não construído nesta amostra)">NOV</a><a class="mes inativa" href="#" title="Dezembro (ainda não construído nesta amostra)">DEZ</a>
+  </div></div>
+  <div style="display:flex; flex-direction:column; height:100%; position:relative;">
+    <div class="h2" style="color:var(--vinho); margin-bottom:2mm; flex:none;">Calendário de janeiro</div>
+    <div style="flex:1; min-height:0; background:#fff; border:.25mm solid var(--linha); border-radius:2mm; opacity:.35;"></div>
+  </div>
+  <div style="position:absolute; top:calc(var(--sangria) + var(--nav-topo-h) + 4mm); right:calc(var(--sangria) + var(--nav-lateral-w) + 4mm); bottom:14mm; width:62mm; background:#fff; border:.3mm solid var(--linha); border-radius:4mm; box-shadow:0 2mm 6mm rgba(0,0,0,.15); display:flex; flex-direction:column; padding:4mm;">
+    <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:3mm;">
+      <div class="h2" style="color:var(--vinho); font-size:4mm;">Meus adesivos</div>
+      <div style="width:6mm; height:6mm; border-radius:50%; background:var(--bege); display:flex; align-items:center; justify-content:center; font-weight:800; color:var(--vinho);">×</div>
+    </div>
+    <div style="display:flex; flex-wrap:wrap; gap:1.4mm; margin-bottom:3mm;">
+      <div style="padding:1.2mm 2.4mm; border-radius:10mm; font-size:2.3mm; font-weight:700; text-transform:uppercase; letter-spacing:.2mm; background:var(--rosa); color:#fff;">Gestão</div><div style="padding:1.2mm 2.4mm; border-radius:10mm; font-size:2.3mm; font-weight:700; text-transform:uppercase; letter-spacing:.2mm; background:var(--bege); color:var(--tinta);">Financeiro</div><div style="padding:1.2mm 2.4mm; border-radius:10mm; font-size:2.3mm; font-weight:700; text-transform:uppercase; letter-spacing:.2mm; background:var(--bege); color:var(--tinta);">Pessoal</div><div style="padding:1.2mm 2.4mm; border-radius:10mm; font-size:2.3mm; font-weight:700; text-transform:uppercase; letter-spacing:.2mm; background:var(--bege); color:var(--tinta);">Organização</div><div style="padding:1.2mm 2.4mm; border-radius:10mm; font-size:2.3mm; font-weight:700; text-transform:uppercase; letter-spacing:.2mm; background:var(--bege); color:var(--tinta);">Ilustrados</div><div style="padding:1.2mm 2.4mm; border-radius:10mm; font-size:2.3mm; font-weight:700; text-transform:uppercase; letter-spacing:.2mm; background:var(--bege); color:var(--tinta);">Funcionais</div><div style="padding:1.2mm 2.4mm; border-radius:10mm; font-size:2.3mm; font-weight:700; text-transform:uppercase; letter-spacing:.2mm; background:var(--bege); color:var(--tinta);">Frases</div>
+    </div>
+    <div style="flex:1; min-height:0; display:grid; grid-template-columns:repeat(3,1fr); gap:2mm; align-content:start;">
+      <div style="aspect-ratio:1; background:var(--bege); border-radius:2.4mm; display:flex; align-items:center; justify-content:center; padding:2mm;"><img src="assets/stickers-mockup/planejamento.png" style="max-width:100%; max-height:100%; object-fit:contain;"></div><div style="aspect-ratio:1; background:var(--bege); border-radius:2.4mm; display:flex; align-items:center; justify-content:center; padding:2mm;"><img src="assets/stickers-mockup/dia-de-pagamento.png" style="max-width:100%; max-height:100%; object-fit:contain;"></div><div style="aspect-ratio:1; background:var(--bege); border-radius:2.4mm; display:flex; align-items:center; justify-content:center; padding:2mm;"><img src="assets/stickers-mockup/autocuidado.png" style="max-width:100%; max-height:100%; object-fit:contain;"></div><div style="aspect-ratio:1; background:var(--bege); border-radius:2.4mm; display:flex; align-items:center; justify-content:center; padding:2mm;"><img src="assets/stickers-mockup/concluido.png" style="max-width:100%; max-height:100%; object-fit:contain;"></div><div style="aspect-ratio:1; background:var(--bege); border-radius:2.4mm; display:flex; align-items:center; justify-content:center; padding:2mm;"><img src="assets/stickers-mockup/xicara-de-cafe.png" style="max-width:100%; max-height:100%; object-fit:contain;"></div><div style="aspect-ratio:1; background:var(--bege); border-radius:2.4mm; display:flex; align-items:center; justify-content:center; padding:2mm;"><img src="assets/stickers-mockup/post-it.png" style="max-width:100%; max-height:100%; object-fit:contain;"></div><div style="aspect-ratio:1; background:var(--bege); border-radius:2.4mm; display:flex; align-items:center; justify-content:center; padding:2mm;"><img src="assets/stickers-mockup/reuniao-de-pais.png" style="max-width:100%; max-height:100%; object-fit:contain;"></div><div style="aspect-ratio:1; background:var(--bege); border-radius:2.4mm; display:flex; align-items:center; justify-content:center; padding:2mm;"><img src="assets/stickers-mockup/cafe.png" style="max-width:100%; max-height:100%; object-fit:contain;"></div><div style="aspect-ratio:1; background:var(--bege); border-radius:2.4mm; display:flex; align-items:center; justify-content:center; padding:2mm;"><img src="assets/stickers-mockup/hoje.png" style="max-width:100%; max-height:100%; object-fit:contain;"></div>
+    </div>
+  </div>
+  <div style="position:absolute; top:40%; left:48%; width:18mm; transform:rotate(-8deg); filter:drop-shadow(0 1mm 2mm rgba(0,0,0,.25));">
+    <img src="assets/stickers-mockup/planejamento.png" style="width:100%; display:block;">
+  </div>
+</section>
+  </div></main>
+</div>
+<script type="application/json" id="indice-data">[{"id":"capa-principal","titulo":"Capa principal"},{"id":"capa-janeiro","titulo":"Capa de janeiro"},{"id":"calendario-janeiro","titulo":"Calendário de janeiro"},{"id":"semana-04jan-esq","titulo":"Semana 04–10 jan. (1/2)"},{"id":"semana-04jan-dir","titulo":"Semana 04–10 jan. (2/2)"},{"id":"meus-numeros","titulo":"Meus números, minhas decisões"},{"id":"quem-sou","titulo":"Quem sou e quem desejo ser"},{"id":"fechamento-jan-a","titulo":"Fechamento de janeiro (1/2)"},{"id":"fechamento-jan-b","titulo":"Fechamento de janeiro (2/2)"},{"id":"central-adesivos","titulo":"Central de adesivos (mockup)"}]</script>
+<script src="styles/app.js"></script>
+</body>
+</html>
