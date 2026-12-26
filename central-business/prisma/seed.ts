@@ -1,7 +1,12 @@
 import { PrismaClient } from "@prisma/client";
 import bcrypt from "bcryptjs";
+import crypto from "crypto";
 
 const prisma = new PrismaClient();
+
+function randomPassword() {
+  return crypto.randomBytes(9).toString("base64url");
+}
 
 // Datas e atividades extraídas literalmente do PDF "Onboarding Business 2027"
 // (páginas 4 a 7 — calendário mensal). Nada aqui foi inventado.
@@ -54,8 +59,12 @@ const externalLinkKeys: { key: string; label: string }[] = [
 
 async function main() {
   // --- usuária administradora ---
-  const adminEmail = "eduarda@nasaladadiretora.com.br";
-  const adminPasswordHash = await bcrypt.hash("TrocarNoPrimeiroAcesso!2027", 10);
+  // E-mail e senha nunca ficam fixos no código: vêm de variáveis de ambiente
+  // (defina ADMIN_EMAIL/ADMIN_PASSWORD no .env) ou, na ausência delas, uma
+  // senha aleatória é gerada e impressa no console a cada execução.
+  const adminEmail = process.env.ADMIN_EMAIL ?? "admin@central-business.local";
+  const adminPassword = process.env.ADMIN_PASSWORD ?? randomPassword();
+  const adminPasswordHash = await bcrypt.hash(adminPassword, 10);
 
   const admin = await prisma.user.upsert({
     where: { email: adminEmail },
@@ -67,11 +76,12 @@ async function main() {
       name: "Eduarda de Paula",
     },
   });
-  console.log("Admin:", admin.email, "(senha provisória: TrocarNoPrimeiroAcesso!2027)");
+  console.log("Admin:", admin.email, "(senha provisória:", adminPassword, ")");
 
   // --- mentorada de teste (para você navegar e validar a experiência) ---
-  const menteeEmail = "mentorada.teste@nasaladadiretora.com.br";
-  const menteePasswordHash = await bcrypt.hash("Teste@2027", 10);
+  const menteeEmail = process.env.TEST_MENTEE_EMAIL ?? "mentorada.teste@central-business.local";
+  const menteePassword = process.env.TEST_MENTEE_PASSWORD ?? randomPassword();
+  const menteePasswordHash = await bcrypt.hash(menteePassword, 10);
 
   const mentee = await prisma.user.upsert({
     where: { email: menteeEmail },
@@ -85,7 +95,7 @@ async function main() {
       cohort: "Turma 01",
     },
   });
-  console.log("Mentorada teste:", mentee.email, "(senha provisória: Teste@2027)");
+  console.log("Mentorada teste:", mentee.email, "(senha provisória:", menteePassword, ")");
 
   await prisma.onboardingProgress.upsert({
     where: { userId: mentee.id },
