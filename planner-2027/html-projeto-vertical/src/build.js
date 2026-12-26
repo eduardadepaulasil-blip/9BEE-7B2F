@@ -117,7 +117,7 @@ function reguaEvolucao(label, outputClass) {
   return `<div style="margin-bottom:4mm;">
     <div style="display:flex; align-items:baseline; justify-content:space-between; margin-bottom:1.4mm;">
       <span class="corpo-medium" style="font-size:3.4mm;">${label}</span>
-      <output class="${outputClass}" style="font-family:'Montserrat',sans-serif; font-weight:700; color:var(--framboesa); font-size:3.4mm;">—</output>
+      <output class="${outputClass} legenda" style="opacity:.5;">—</output>
     </div>
     <div style="display:flex; width:100%; border-radius:2mm; overflow:hidden;">${segmentos}</div>
     <div style="display:flex; justify-content:space-between; margin-top:.8mm;"><span class="legenda" style="font-size:2.1mm;">0%</span><span class="legenda" style="font-size:2.1mm;">50%</span><span class="legenda" style="font-size:2.1mm;">100%</span></div>
@@ -126,20 +126,14 @@ function reguaEvolucao(label, outputClass) {
 
 // ---------- capa mensal — um único ornamento completo, fundo suave cíclico ----------
 function capaMes(nomeMes, tema, frase, mesIdx) {
-  const bg = CICLO_BG[mesIdx % 3];
-  const cantos = [
-    ["canto_inferior_direito.png", "bottom:4mm; right:4mm; width:72mm;"],
-    ["canto_superior_esquerdo.png", "top:4mm; left:4mm; width:68mm;"],
-    ["canto_inferior_esquerdo.png", "bottom:4mm; left:4mm; width:70mm;"],
-  ][mesIdx % 3];
   return pag(`capa-${nomeMes.toLowerCase()}`, `
-  ${ornamento(cantos[0], cantos[1] + " z-index:1; opacity:.92;")}
+  ${ornamento("canto_inferior_direito.png", "bottom:4mm; right:4mm; width:72mm; z-index:1; opacity:.92;")}
   <div style="position:relative; z-index:2; display:flex; flex-direction:column; align-items:center; justify-content:center; height:100%; text-align:center;">
     <div class="titulo-mes" style="font-size:22mm;">${nomeMes.toLowerCase()}.</div>
     <div style="font-family:'Montserrat',sans-serif; font-weight:600; font-size:3.8mm; letter-spacing:.3mm; text-transform:uppercase; color:var(--rosa-antigo); margin:6mm 0 5mm;">${tema}</div>
     <p class="frase-capa" style="max-width:118mm; opacity:.85;">${frase}</p>
   </div>
-`, "pagina com-chrome", MESES.findIndex(m => m === nomeMes), "", `background:${bg};`);
+`, "pagina com-chrome", MESES.findIndex(m => m === nomeMes), "", "background:var(--areia);");
 }
 
 // ---------- painel mensal: financeiro + matrículas + decisões — igual todo mês,
@@ -183,7 +177,7 @@ function painelMensal(nomeMes) {
     ${linha("Cancelamentos", campoNum())}
     ${linha("Alunos no final do mês", campoNum())}
     ${linha("Vagas disponíveis", campoNum())}
-    <div style="display:flex; justify-content:space-between; align-items:baseline;"><span class="corpo-medium" style="font-size:3.5mm;">Taxa de ocupação</span><output class="painel-ocupacao" style="font-weight:700; color:var(--framboesa); font-size:3.6mm;">—</output></div>
+    <div style="display:flex; justify-content:space-between; align-items:baseline;"><span class="corpo-medium" style="font-size:3.5mm;">Taxa de ocupação</span><output class="painel-ocupacao legenda" style="opacity:.5;">—</output></div>
   </div>`;
 
   const minhaEvolucao = `<div style="flex:none; margin:5mm 0 4mm;">
@@ -849,13 +843,13 @@ add("cinco-metas-gestao", "Minhas cinco grandes metas de gestão", pag("cinco-me
 `, "pagina com-chrome", -1, "gestao"));
 
 add("financeiro-anual", "Planejamento financeiro anual", (function () {
-  const campoFin = (placeholder) => { fieldSeq++; return `<input type="text" class="campo campo-input fin-input" data-field="f${fieldSeq}" style="display:block; width:100%; height:3.6mm; text-align:center; font-size:2.6mm; border-bottom-color:var(--linha);" placeholder="${placeholder || "R$"}">`; };
-  const linhasFin = MESES.map((m, i) => `<tr class="fin-row" style="background:${i % 2 ? "var(--rosa-cha)" : "transparent"};">
+  const campoFin = (placeholder) => { fieldSeq++; return `<input type="text" class="campo campo-input" data-field="f${fieldSeq}" style="display:block; width:100%; height:3.6mm; text-align:center; font-size:2.6mm; border-bottom-color:var(--linha);" placeholder="${placeholder || "R$"}">`; };
+  const linhasFin = MESES.map((m, i) => `<tr style="background:${i % 2 ? "var(--rosa-cha)" : "transparent"};">
       <td class="corpo-medium" style="padding:1mm 1.6mm; border-bottom:.2mm solid var(--linha); font-size:2.7mm;">${m}</td>
       <td style="padding:.6mm 1mm; border-bottom:.2mm solid var(--linha);">${campoFin()}</td>
       <td style="padding:.6mm 1mm; border-bottom:.2mm solid var(--linha);">${campoFin()}</td>
       <td style="padding:.6mm 1mm; border-bottom:.2mm solid var(--linha);">${campoFin()}</td>
-      <td style="padding:.6mm 1mm; border-bottom:.2mm solid var(--linha); text-align:center; font-size:2.7mm; font-weight:700; color:var(--framboesa);" class="fin-resultado"></td>
+      <td style="padding:.6mm 1mm; border-bottom:.2mm solid var(--linha); text-align:center; font-size:2.7mm; font-weight:700; color:var(--framboesa);">—</td>
     </tr>`).join("");
   return pag("financeiro-anual", `
   <div style="display:flex; flex-direction:column; height:100%;">
@@ -879,15 +873,7 @@ add("financeiro-anual", "Planejamento financeiro anual", (function () {
         <td class="legenda" style="padding:.8mm; text-align:center; border-bottom:.3mm solid var(--grafite);">Despesas</td>
         <td class="legenda" style="padding:.8mm; text-align:center; border-bottom:.3mm solid var(--grafite);">Resultado</td>
       </tr></thead>
-      <tbody>${linhasFin}
-      <tr class="fin-total-row" style="border-top:.3mm solid var(--grafite);">
-        <td class="corpo-medium" style="padding:1mm 1.6mm; font-size:2.9mm; font-weight:700; color:var(--framboesa);">TOTAL</td>
-        <td class="fin-total" data-fin="prevista" style="padding:1mm; text-align:center; font-size:2.8mm; font-weight:700;"></td>
-        <td class="fin-total" data-fin="realizada" style="padding:1mm; text-align:center; font-size:2.8mm; font-weight:700;"></td>
-        <td class="fin-total" data-fin="despesa" style="padding:1mm; text-align:center; font-size:2.8mm; font-weight:700;"></td>
-        <td class="fin-resultado-total" style="padding:1mm; text-align:center; font-size:2.8mm; font-weight:700; color:var(--framboesa);"></td>
-      </tr>
-      </tbody>
+      <tbody>${linhasFin}</tbody>
     </table>
     <div style="display:flex; gap:5mm; margin-top:4mm; flex:1; min-height:0;">
       <div style="flex:1; background:var(--rosa-cha); border-radius:2mm; padding:3.4mm 4mm;"><p class="corpo-medium" style="margin-bottom:1.6mm; font-size:3.4mm;">Minha principal prioridade financeira em 2027:</p>${campo("display:block; width:100%; background:transparent; margin-bottom:1.6mm;")}${campo("display:block; width:100%; background:transparent;")}</div>
