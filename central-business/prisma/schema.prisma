@@ -1,0 +1,338 @@
+// Central Business — Escola de Excelência 2027
+// Schema completo: autenticação, onboarding, raio-x, acompanhamento, calendário, administração.
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+// ---------- Autenticação / usuários ----------
+
+enum Role {
+  ADMIN
+  MENTEE
+}
+
+enum MenteeStatus {
+  ACTIVE
+  PAUSED
+  COMPLETED
+}
+
+model User {
+  id            String    @id @default(cuid())
+  email         String    @unique
+  passwordHash  String
+  role          Role      @default(MENTEE)
+  name          String
+  createdAt     DateTime  @default(now())
+  updatedAt     DateTime  @updatedAt
+
+  // Perfil da mentorada (só preenchido quando role = MENTEE)
+  cohort            String?       @default("Turma 01")
+  schoolName        String?
+  whatsapp          String?
+  instagram         String?
+  birthday          DateTime?
+  status            MenteeStatus? @default(ACTIVE)
+
+  sessions          Session[]
+  onboarding        OnboardingProgress?
+  businessBox       BusinessBoxAddress?
+  raioX             RaioXDiagnostic?
+  monthlyCheckIns   MonthlyCheckIn[]
+  presentationSignups PresentationSignup[]
+  notifications     Notification[]
+  auditLogs         AuditLog[]        @relation("ActorLogs")
+  devolutivas       Devolutiva[]
+  individualSessions IndividualSession[]
+  strategicPlan     StrategicPlan?
+
+  @@map("users")
+}
+
+// Sessão de login persistida (Auth.js database strategy)
+model Session {
+  id           String   @id @default(cuid())
+  sessionToken String   @unique
+  userId       String
+  expires      DateTime
+  user         User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@map("sessions")
+}
+
+// ---------- Onboarding (5 etapas) ----------
+
+model OnboardingProgress {
+  id              String   @id @default(cuid())
+  userId          String   @unique
+  user            User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  currentStep     Int      @default(1) // 1..5
+  step1Done       Boolean  @default(false) // carta de boas-vindas / vídeo
+  step2Done       Boolean  @default(false) // cadastro + endereço
+  step3Done       Boolean  @default(false) // grupo + planner + clube
+  step4Done       Boolean  @default(false) // 4 pilares + calendário
+  step5Done       Boolean  @default(false) // raio-x + agendamento
+  completedAt     DateTime?
+
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+
+  @@map("onboarding_progress")
+}
+
+// ---------- Cadastro + Business Box ----------
+
+enum BusinessBoxStatus {
+  AGUARDANDO_ENDERECO
+  PENDENTE_ENVIO
+  ENVIADA
+  ENTREGUE
+}
+
+model BusinessBoxAddress {
+  id          String   @id @default(cuid())
+  userId      String   @unique
+  user        User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  fullName    String
+  schoolName  String
+  email       String
+  whatsapp    String
+  birthday    DateTime?
+  instagram   String?
+  zipCode     String
+  street      String
+  number      String
+  complement  String?
+  neighborhood String
+  city        String
+  state       String
+
+  status      BusinessBoxStatus @default(AGUARDANDO_ENDERECO)
+  trackingNote String? // observação da admin (ex: código de rastreio), nunca inventado pelo sistema
+
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  @@map("business_box_addresses")
+}
+
+// ---------- Raio-X empresarial (diagnóstico em etapas) ----------
+
+enum DiagnosticStatus {
+  NAO_INICIADO
+  EM_ANDAMENTO
+  CONCLUIDO
+}
+
+model RaioXDiagnostic {
+  id        String   @id @default(cuid())
+  userId    String   @unique
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  status    DiagnosticStatus @default(NAO_INICIADO)
+
+  // Cada seção é salva como JSON livre (perguntas podem evoluir sem migration),
+  // mas a existência da chave indica que a seção foi ao menos iniciada.
+  perfilEmpresa       Json?
+  estruturaEscolar    Json?
+  matriculas          Json?
+  gestaoFinanceira    Json?
+  gestaoPessoas       Json?
+  processosInternos   Json?
+  gestaoPedagogica    Json?
+  marketing           Json?
+  rotinaDiretora      Json?
+  desafiosObjetivos   Json?
+
+  startedAt   DateTime?
+  completedAt DateTime?
+  updatedAt   DateTime @updatedAt
+
+  @@map("raio_x_diagnostics")
+}
+
+// Encontro individual (1º obrigatório após Raio-X, 2º sob demanda)
+enum IndividualSessionKind {
+  DIAGNOSTICO
+  SOB_DEMANDA
+}
+
+enum IndividualSessionStatus {
+  BLOQUEADO
+  LIBERADO
+  AGENDADO
+  REALIZADO
+}
+
+model IndividualSession {
+  id        String   @id @default(cuid())
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  kind      IndividualSessionKind
+  status    IndividualSessionStatus @default(BLOQUEADO)
+  scheduledFor DateTime? // confirmado manualmente pela admin após agendamento externo
+  note      String?   // observação privada da admin
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@unique([userId, kind])
+  @@map("individual_sessions")
+}
+
+// ---------- Acompanhamento mensal ----------
+
+model MonthlyCheckIn {
+  id            String   @id @default(cuid())
+  userId        String
+  user          User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  referenceMonth String  // "2027-02" etc.
+  indicadores    Json?   // números livres (matrículas, financeiro, etc. definidos por ela)
+  metas          String?
+  dificuldades   String?
+  conquistas     String?
+  acoesImplementadas String?
+
+  devolutivaAdmin String? // visível só para a mentorada, escrita pela admin
+  observacaoAdminPrivada String? // nunca exposta à mentorada
+
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+
+  @@unique([userId, referenceMonth])
+  @@map("monthly_checkins")
+}
+
+// ---------- De Empresária para Empresária ----------
+
+enum PresentationStatus {
+  SOLICITADO
+  CONFIRMADO
+  RECUSADO
+  REALIZADO
+}
+
+model PresentationSlot {
+  id          String   @id @default(cuid())
+  date        DateTime
+  label       String   // ex: "10/02 · 19h30"
+  capacity    Int      @default(2)
+  signups     PresentationSignup[]
+
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  @@map("presentation_slots")
+}
+
+model PresentationSignup {
+  id          String   @id @default(cuid())
+  userId      String
+  user        User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  slotId      String
+  slot        PresentationSlot @relation(fields: [slotId], references: [id], onDelete: Cascade)
+
+  theme       String
+  experience  String
+  whatWillTeach String
+  status      PresentationStatus @default(SOLICITADO)
+
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  @@map("presentation_signups")
+}
+
+// ---------- Calendário Business ----------
+
+model CalendarEvent {
+  id          String   @id @default(cuid())
+  date        DateTime
+  time        String?  // "19h30" — texto livre, como no material original
+  title       String
+  description String?
+  category    String?  // "Encontro", "Raio-X", "Conselho", "Business Experience", "Empresária", "Business Box", etc.
+  highlighted Boolean  @default(false)
+
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  @@map("calendar_events")
+}
+
+// ---------- Links e materiais configuráveis (nunca hardcoded/inventados) ----------
+
+model ExternalLink {
+  id          String   @id @default(cuid())
+  key         String   @unique // "whatsapp_group", "scheduling", "planner", "clube_diretores", "central_business_url", "welcome_video"
+  label       String
+  url         String?  // nulo = ainda não configurado
+  updatedAt   DateTime @updatedAt
+
+  @@map("external_links")
+}
+
+// ---------- Planejamento estratégico individual (entregue pela admin) ----------
+
+model StrategicPlan {
+  id        String   @id @default(cuid())
+  userId    String   @unique
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  content   String?  // texto/rich text entregue pela admin após a 1ª sessão
+  fileUrl   String?  // opcional, PDF anexado
+  deliveredAt DateTime?
+  updatedAt DateTime @updatedAt
+
+  @@map("strategic_plans")
+}
+
+// ---------- Devolutivas avulsas (além da mensal) ----------
+
+model Devolutiva {
+  id        String   @id @default(cuid())
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  title     String
+  content   String
+  createdAt DateTime @default(now())
+
+  @@map("devolutivas")
+}
+
+// ---------- Notificações internas ----------
+
+model Notification {
+  id        String   @id @default(cuid())
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  title     String
+  body      String?
+  read      Boolean  @default(false)
+  createdAt DateTime @default(now())
+
+  @@map("notifications")
+}
+
+// ---------- Auditoria (histórico cronológico) ----------
+
+model AuditLog {
+  id        String   @id @default(cuid())
+  actorId   String?
+  actor     User?    @relation("ActorLogs", fields: [actorId], references: [id], onDelete: SetNull)
+  action    String   // ex: "raio_x.updated", "business_box.status_changed"
+  targetUserId String?
+  metadata  Json?
+  createdAt DateTime @default(now())
+
+  @@map("audit_logs")
+}

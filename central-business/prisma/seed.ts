@@ -1,0 +1,159 @@
+import { PrismaClient } from "@prisma/client";
+import bcrypt from "bcryptjs";
+
+const prisma = new PrismaClient();
+
+// Datas e atividades extraídas literalmente do PDF "Onboarding Business 2027"
+// (páginas 4 a 7 — calendário mensal). Nada aqui foi inventado.
+const calendarEvents: {
+  date: string;
+  time?: string;
+  title: string;
+  category: string;
+  highlighted?: boolean;
+}[] = [
+  // Janeiro
+  { date: "2027-01-05", time: "19h30", title: "Encontro inaugural Business + Vision Board", category: "Encontro", highlighted: true },
+  { date: "2027-01-05", title: "Prazo previsto da Business Box (inscrições até 28/12)", category: "Business Box" },
+  { date: "2027-01-06", title: "Liberação do aplicativo Raio-X empresarial", category: "Raio-X", highlighted: true },
+  { date: "2027-01-07", title: "Sessões individuais iniciais · 07 a 22/01 (agendamento)", category: "Agendamento" },
+  { date: "2027-01-25", time: "9h", title: "Aula inaugural Escola de Excelência", category: "Escola de Excelência", highlighted: true },
+  { date: "2027-01-26", time: "19h30", title: "Business Experience · Cerâmica fria", category: "Business Experience", highlighted: true },
+  { date: "2027-01-29", time: "14h", title: "Conselho Estratégico", category: "Conselho" },
+
+  // Fevereiro
+  { date: "2027-02-01", title: "Acompanhamento individual mensal (após a aula)", category: "Acompanhamento", highlighted: true },
+  { date: "2027-02-05", time: "14h", title: "Conselho Estratégico", category: "Conselho" },
+  { date: "2027-02-10", time: "19h30", title: "De Empresária para Empresária", category: "Empresária", highlighted: true },
+  { date: "2027-02-23", time: "19h30", title: "Business Experience · Desenho e pintura acrílica", category: "Business Experience" },
+  { date: "2027-02-24", time: "19h30", title: "De Empresária para Empresária", category: "Empresária" },
+
+  // Março
+  { date: "2027-03-01", title: "Acompanhamento individual mensal (após a aula)", category: "Acompanhamento", highlighted: true },
+  { date: "2027-03-05", time: "14h", title: "Conselho Estratégico", category: "Conselho" },
+  { date: "2027-03-10", time: "19h30", title: "De Empresária para Empresária", category: "Empresária" },
+  { date: "2027-03-24", time: "19h30", title: "De Empresária para Empresária", category: "Empresária" },
+  { date: "2027-03-30", time: "19h30", title: "Business Experience · Desafio Fitness", category: "Business Experience" },
+
+  // Abril
+  { date: "2027-04-02", time: "14h", title: "Conselho Estratégico", category: "Conselho" },
+  { date: "2027-04-05", title: "Acompanhamento individual mensal (após a aula)", category: "Acompanhamento" },
+  { date: "2027-04-14", time: "19h30", title: "De Empresária para Empresária", category: "Empresária" },
+  { date: "2027-04-27", time: "19h30", title: "Business Experience · Pintura de taças + encerramento", category: "Business Experience", highlighted: true },
+  { date: "2027-04-30", title: "Devolutiva final individual", category: "Devolutiva", highlighted: true },
+];
+
+// Links externos: ficam todos nulos até a administradora configurar de verdade.
+const externalLinkKeys: { key: string; label: string }[] = [
+  { key: "whatsapp_group", label: "Grupo exclusivo (WhatsApp)" },
+  { key: "scheduling", label: "Agenda para sessões individuais" },
+  { key: "planner", label: "Planner Digital da Diretora" },
+  { key: "clube_diretores", label: "Clube de Diretores" },
+  { key: "welcome_video", label: "Vídeo de boas-vindas (recepção)" },
+];
+
+async function main() {
+  // --- usuária administradora ---
+  const adminEmail = "eduarda@nasaladadiretora.com.br";
+  const adminPasswordHash = await bcrypt.hash("TrocarNoPrimeiroAcesso!2027", 10);
+
+  const admin = await prisma.user.upsert({
+    where: { email: adminEmail },
+    update: {},
+    create: {
+      email: adminEmail,
+      passwordHash: adminPasswordHash,
+      role: "ADMIN",
+      name: "Eduarda de Paula",
+    },
+  });
+  console.log("Admin:", admin.email, "(senha provisória: TrocarNoPrimeiroAcesso!2027)");
+
+  // --- mentorada de teste (para você navegar e validar a experiência) ---
+  const menteeEmail = "mentorada.teste@nasaladadiretora.com.br";
+  const menteePasswordHash = await bcrypt.hash("Teste@2027", 10);
+
+  const mentee = await prisma.user.upsert({
+    where: { email: menteeEmail },
+    update: {},
+    create: {
+      email: menteeEmail,
+      passwordHash: menteePasswordHash,
+      role: "MENTEE",
+      name: "Mentorada Teste",
+      schoolName: "Escola Exemplo",
+      cohort: "Turma 01",
+    },
+  });
+  console.log("Mentorada teste:", mentee.email, "(senha provisória: Teste@2027)");
+
+  await prisma.onboardingProgress.upsert({
+    where: { userId: mentee.id },
+    update: {},
+    create: { userId: mentee.id },
+  });
+
+  await prisma.raioXDiagnostic.upsert({
+    where: { userId: mentee.id },
+    update: {},
+    create: { userId: mentee.id },
+  });
+
+  await prisma.individualSession.createMany({
+    data: [
+      { userId: mentee.id, kind: "DIAGNOSTICO", status: "BLOQUEADO" },
+      { userId: mentee.id, kind: "SOB_DEMANDA", status: "BLOQUEADO" },
+    ],
+    skipDuplicates: true,
+  });
+
+  // --- calendário real (jan–abr 2027) ---
+  await prisma.calendarEvent.deleteMany({});
+  await prisma.calendarEvent.createMany({
+    data: calendarEvents.map((e) => ({
+      date: new Date(`${e.date}T00:00:00-03:00`),
+      time: e.time,
+      title: e.title,
+      category: e.category,
+      highlighted: e.highlighted ?? false,
+    })),
+  });
+  console.log(`Calendário: ${calendarEvents.length} eventos (jan–abr 2027).`);
+
+  // --- links externos (todos em branco até a administradora preencher) ---
+  for (const link of externalLinkKeys) {
+    await prisma.externalLink.upsert({
+      where: { key: link.key },
+      update: {},
+      create: { key: link.key, label: link.label, url: null },
+    });
+  }
+  console.log(`Links configuráveis criados (em branco): ${externalLinkKeys.map((l) => l.key).join(", ")}`);
+
+  // --- vagas de "De Empresária para Empresária" (datas reais do calendário) ---
+  const presentationDates = [
+    { date: "2027-02-10T19:30:00-03:00", label: "10/02 · 19h30" },
+    { date: "2027-02-24T19:30:00-03:00", label: "24/02 · 19h30" },
+    { date: "2027-03-10T19:30:00-03:00", label: "10/03 · 19h30" },
+    { date: "2027-03-24T19:30:00-03:00", label: "24/03 · 19h30" },
+    { date: "2027-04-14T19:30:00-03:00", label: "14/04 · 19h30" },
+  ];
+  await prisma.presentationSlot.deleteMany({});
+  await prisma.presentationSlot.createMany({
+    data: presentationDates.map((d) => ({
+      date: new Date(d.date),
+      label: d.label,
+      capacity: 2,
+    })),
+  });
+  console.log(`Vagas de "De Empresária para Empresária" criadas: ${presentationDates.length}`);
+}
+
+main()
+  .catch((e) => {
+    console.error(e);
+    process.exit(1);
+  })
+  .finally(async () => {
+    await prisma.$disconnect();
+  });
