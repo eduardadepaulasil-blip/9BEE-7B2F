@@ -39,6 +39,7 @@ model User {
   instagram         String?
   birthday          DateTime?
   status            MenteeStatus? @default(ACTIVE)
+  plannerInvitedAt  DateTime? // último convite enviado para o Planner Digital (Supabase, projeto separado)
 
   sessions          Session[]
   onboarding        OnboardingProgress?

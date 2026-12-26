@@ -4,6 +4,7 @@ import { auth } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
 import { redirect } from "next/navigation";
 import { revalidatePath } from "next/cache";
+import { invitePlannerAccount } from "@/lib/planner-invite";
 
 async function requireAdmin() {
   const session = await auth();
@@ -60,6 +61,24 @@ export async function saveDevolutiva(checkInId: string, menteeId: string, formDa
   await prisma.monthlyCheckIn.update({
     where: { id: checkInId },
     data: { devolutivaAdmin, observacaoAdminPrivada },
+  });
+
+  revalidatePath(`/admin/mentoradas/${menteeId}`);
+}
+
+export async function invitePlannerAccess(menteeId: string) {
+  await requireAdmin();
+
+  const mentee = await prisma.user.findUniqueOrThrow({ where: { id: menteeId } });
+  const result = await invitePlannerAccount(mentee.email);
+
+  if (!result.ok) {
+    throw new Error(result.error);
+  }
+
+  await prisma.user.update({
+    where: { id: menteeId },
+    data: { plannerInvitedAt: new Date() },
   });
 
   revalidatePath(`/admin/mentoradas/${menteeId}`);

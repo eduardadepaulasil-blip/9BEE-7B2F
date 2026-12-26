@@ -7,6 +7,8 @@ import {
   saveDevolutiva,
   updateIndividualSession,
 } from "./actions";
+import { InvitePlannerButton } from "./invite-planner-button";
+import { plannerInviteConfigured } from "@/lib/planner-invite";
 
 const MONTH_LABEL: Record<string, string> = {
   "2027-01": "Janeiro 2027",
@@ -76,6 +78,18 @@ export default async function MenteeDetailPage({
           /5 etapas concluídas
           {mentee.onboarding?.completedAt ? " · onboarding concluído" : ""}
         </p>
+      </Section>
+
+      {/* Planner Digital da Diretora */}
+      <Section title="Planner Digital da Diretora">
+        {plannerInviteConfigured() ? (
+          <InvitePlannerButton menteeId={mentee.id} invitedAt={mentee.plannerInvitedAt} />
+        ) : (
+          <p className="text-sm text-black/50">
+            Integração com o Planner não configurada (variáveis de ambiente
+            PLANNER_SUPABASE_URL / PLANNER_SUPABASE_SERVICE_KEY).
+          </p>
+        )}
       </Section>
 
       {/* Business Box */}
