@@ -319,6 +319,24 @@ function calendarioMes(ano, mesIdx) {
 
 // ---------- mini-mês (calendário anual) ----------
 const LETRAS_SEMANA = ["S", "T", "Q", "Q", "S", "S", "D"];
+// datas comemorativas por mês — [dia, descrição, éFeriadoNacional]. Só os 9
+// feriados nacionais por lei levam `true`; as demais (comemorativas, pontos
+// facultativos, Carnaval/Páscoa) levam `false` e aparecem em tom neutro.
+const DATAS_COMEMORATIVAS = [
+  [[1, "Confraternização Universal", true], [7, "Dia do Leitor", false], [24, "Dia Internacional da Educação", false], [30, "Dia da Saudade", false]],
+  [[9, "Carnaval", false], [14, "Dia Internacional da Doação de Livros", false], [19, "Dia do Esportista", false]],
+  [[8, "Dia Internacional da Mulher", false], [15, "Dia da Escola", false], [20, "Início do Outono", false], [21, "Dia Internacional da Síndrome de Down", false], [22, "Dia Mundial da Água", false], [26, "Sexta-feira da Paixão", false], [28, "Páscoa", false]],
+  [[2, "Dia Mundial de Conscientização do Autismo", false], [7, "Dia Mundial da Saúde", false], [18, "Dia Nacional do Livro Infantil", false], [19, "Dia dos Povos Indígenas", false], [21, "Tiradentes", true], [22, "Dia da Terra", false], [28, "Dia da Educação", false]],
+  [[1, "Dia do Trabalhador", true], [9, "Dia das Mães", false], [15, "Dia Internacional da Família", false], [18, "Dia Nacional de Combate ao Abuso e à Exploração Sexual de Crianças e Adolescentes", false], [27, "Corpus Christi", false], [28, "Dia Mundial do Brincar", false]],
+  [[5, "Dia Mundial do Meio Ambiente", false], [12, "Dia Mundial contra o Trabalho Infantil", false], [13, "Santo Antônio", false], [21, "Início do Inverno", false], [24, "São João", false], [29, "São Pedro", false]],
+  [[20, "Dia do Amigo", false], [26, "Dia dos Avós", false]],
+  [[8, "Dia dos Pais", false], [11, "Dia do Estudante", false], [22, "Dia do Folclore", false], [25, "Dia Nacional da Educação Infantil", false]],
+  [[7, "Independência do Brasil", true], [8, "Dia Internacional da Alfabetização", false], [19, "Dia Nacional do Teatro", false], [21, "Dia da Árvore", false], [21, "Dia Nacional de Luta da Pessoa com Deficiência", false], [23, "Início da Primavera", false], [25, "Dia Nacional do Trânsito", false]],
+  [[4, "Dia Mundial dos Animais", false], [12, "Dia das Crianças / Nossa Senhora Aparecida", true], [15, "Dia dos Professores", false], [29, "Dia Nacional do Livro", false], [31, "Dia do Saci", false]],
+  [[2, "Finados", true], [5, "Dia Nacional da Cultura", false], [12, "Dia do Diretor Escolar", false], [15, "Proclamação da República", true], [19, "Dia da Bandeira", false], [20, "Dia Nacional de Zumbi e da Consciência Negra", true]],
+  [[3, "Dia Internacional das Pessoas com Deficiência", false], [10, "Dia dos Direitos Humanos", false], [21, "Início do Verão", false], [25, "Natal", true], [31, "Véspera de Ano-Novo", false]],
+];
+
 function miniMes(mesIdx) {
   const primeiro = new Date(ANO, mesIdx, 1);
   let inicio = new Date(primeiro); inicio.setDate(inicio.getDate() - ((inicio.getDay() + 6) % 7));
@@ -330,10 +348,15 @@ function miniMes(mesIdx) {
     const estilo = foraDoMes ? "opacity:.2;" : feriado ? `font-weight:700; color:var(--framboesa);` : "";
     return `<div style="text-align:center; font-size:2.6mm; padding:.5mm 0; ${estilo}">${d.getDate()}</div>`;
   }).join("");
+  const datas = DATAS_COMEMORATIVAS[mesIdx].map(([dia, desc, ehFeriado]) => `<div style="display:flex; gap:1.2mm; margin-top:.7mm;">
+    <span style="font-family:'Montserrat',sans-serif; font-weight:${ehFeriado ? 700 : 500}; font-size:2mm; color:${ehFeriado ? "var(--framboesa)" : "var(--grafite)"}; flex:none;">${String(dia).padStart(2, "0")}</span>
+    <span style="font-family:'Montserrat',sans-serif; font-weight:400; font-size:2mm; color:var(--grafite); opacity:.75;">${desc}</span>
+  </div>`).join("");
   return `<div>
     <div style="font-family:'Montserrat',sans-serif; font-weight:700; font-size:3.6mm; letter-spacing:-.05mm; text-transform:lowercase; color:var(--framboesa); margin-bottom:1mm;">${MESES[mesIdx].toLowerCase()}</div>
     <div style="display:grid; grid-template-columns:repeat(7,1fr); gap:.2mm; margin-bottom:.3mm;">${header}</div>
     <div style="display:grid; grid-template-columns:repeat(7,1fr); grid-template-rows:repeat(6,1fr); gap:.2mm;">${corpoGrid}</div>
+    <div style="margin-top:.4mm;">${datas}</div>
   </div>`;
 }
 
@@ -622,28 +645,53 @@ add("preciso-de-cuidado", "Eu também preciso de cuidado", pag("preciso-de-cuida
 `, "pagina com-chrome", -1, "vida"));
 
 add("pequenos-habitos", "Pequenos hábitos, grandes mudanças", pag("pequenos-habitos", `
-  <div class="titulo-secao" style="margin:0 0 2.5mm;">pequenos hábitos,<br>grandes mudanças</div>
-  <p class="corpo" style="max-width:150mm; margin-bottom:1mm;">Nem sempre são as grandes decisões que transformam nossa vida. Muitas vezes, são as pequenas atitudes que conseguimos repetir, mesmo nos dias comuns, que nos aproximam de quem desejamos ser.</p>
-  <p class="corpo" style="max-width:150mm; margin-bottom:4mm;">Pense em hábitos simples, possíveis e alinhados à sua realidade.</p>
-  <div style="display:flex; gap:9mm;">
-    <div style="flex:1;">
-      <p class="h2" style="margin-bottom:3mm;">três hábitos que quero<br>cultivar em 2027</p>
-      ${[1, 2, 3].map(n => `<div style="margin-bottom:4mm;"><div style="display:flex; align-items:baseline; gap:2mm;"><span class="h1" style="font-size:5.4mm;">0${n}.</span>${campo("flex:1; height:auto;")}</div><p class="legenda" style="margin:1.5mm 0 .6mm;">Por que quero cultivá-lo?</p>${campo("display:block; width:100%;")}</div>`).join("")}
+  <div style="display:flex; flex-direction:column; height:100%;">
+    <div class="titulo-secao" style="margin:0 0 2.5mm; flex:none;">pequenos hábitos,<br>grandes mudanças</div>
+    <p class="corpo" style="max-width:155mm; margin-bottom:1mm; flex:none;">Nem sempre são as grandes decisões que transformam nossa vida. Muitas vezes, são as pequenas atitudes que conseguimos repetir, mesmo nos dias comuns, que nos aproximam de quem desejamos ser.</p>
+    <p class="corpo" style="max-width:155mm; margin-bottom:4mm; flex:none;">Pense em hábitos simples, possíveis e alinhados à sua realidade.</p>
+    <p class="h2" style="margin-bottom:3mm; flex:none;">três hábitos que quero cultivar em 2027</p>
+    <div style="flex:1; min-height:0; display:flex; flex-direction:column; justify-content:space-between;">
+      ${[1, 2, 3].map(n => `<div><div style="display:flex; align-items:baseline; gap:3mm; margin-bottom:2mm;"><span class="h1" style="font-size:6mm; flex:none;">0${n}.</span>${campo("flex:1; height:auto;")}</div><p class="legenda" style="margin-bottom:1.2mm;">Por que quero cultivá-lo?</p>${campo("display:block; width:100%; margin-bottom:1.2mm;")}${campo("display:block; width:100%;")}</div>`).join("")}
     </div>
-    <div style="flex:1;">
-      <p class="h2" style="margin-bottom:1.5mm;">meu acompanhamento<br>ao longo do ano</p>
-      <p class="corpo" style="margin-bottom:1.5mm;">Marque os meses em que conseguiu praticar cada hábito com regularidade.</p>
-      ${[["JAN", "FEV", "MAR", "ABR", "MAI", "JUN"], ["JUL", "AGO", "SET", "OUT", "NOV", "DEZ"]].map(meses => `
-      <table style="width:100%; border-collapse:collapse; margin-bottom:1.5mm;">
-        <thead><tr>
-          <td class="legenda" style="padding:1.4mm 2mm; border-bottom:.3mm solid var(--grafite);">Hábito</td>
-          ${meses.map(m => `<td class="legenda" style="padding:1.4mm; text-align:center; border-bottom:.3mm solid var(--grafite);">${m}</td>`).join("")}
-        </tr></thead>
-        <tbody>${[1, 2, 3].map(n => `<tr><td class="corpo-medium" style="padding:1.6mm 2mm; border-bottom:.2mm solid var(--linha);">0${n}</td>${meses.map(() => `<td style="padding:1.6mm; border-bottom:.2mm solid var(--linha); text-align:center;">${campoCheck()}</td>`).join("")}</tr>`).join("")}</tbody>
-      </table>`).join("")}
-    </div>
+    <p class="epigrafe" style="text-align:center; margin-top:3mm; flex:none;">Constância não é fazer perfeitamente. É continuar, mesmo quando precisamos recomeçar.</p>
   </div>
-  <p class="epigrafe" style="text-align:center;">Constância não é fazer perfeitamente. É continuar, mesmo quando precisamos recomeçar.</p>
+`, "pagina com-chrome", -1, "vida"));
+
+const DIAS_NO_MES = MESES.map((_, i) => new Date(ANO, i + 1, 0).getDate());
+function celulaHabito() {
+  fieldSeq++;
+  return `<div style="flex:0 0 4.3mm; height:4.3mm; display:flex; align-items:center; justify-content:center;"><input type="checkbox" class="campo-check" data-field="f${fieldSeq}" style="width:3mm; height:3mm; margin:0;"></div>`;
+}
+function tabelaHabitoSemestre(indicesMeses) {
+  const header = `<div style="display:flex; margin-bottom:.8mm;">
+    <div style="flex:0 0 9mm;"></div>
+    ${[...Array(31)].map((_, i) => `<div style="flex:0 0 4.3mm; text-align:center; font-size:1.6mm; color:var(--grafite); opacity:.45;">${i + 1}</div>`).join("")}
+  </div>`;
+  const linhas = indicesMeses.map(mi => {
+    const dias = DIAS_NO_MES[mi];
+    return `<div style="display:flex; align-items:center; margin-bottom:.6mm;">
+      <div style="flex:0 0 9mm;"><span class="legenda" style="font-size:2mm;">${MESES[mi].slice(0, 3)}</span></div>
+      ${[...Array(31)].map((_, d) => d < dias ? celulaHabito() : `<div style="flex:0 0 4.3mm; height:4.3mm; background:var(--linha); opacity:.3; border-radius:.5mm;"></div>`).join("")}
+    </div>`;
+  }).join("");
+  return header + linhas;
+}
+add("controle-habitos", "Meu controle de hábitos 2027", pag("controle-habitos", `
+  <div style="display:flex; flex-direction:column; height:100%;">
+    <div class="titulo-secao" style="margin-bottom:2.4mm; flex:none;">meu controle de hábitos 2027</div>
+    <p class="corpo" style="margin-bottom:3mm; flex:none;">Escolha um hábito prioritário e acompanhe sua constância dia a dia, durante o ano inteiro.</p>
+    <div style="display:flex; gap:6mm; flex:none; margin-bottom:4mm;">
+      <div style="flex:1;"><p class="legenda" style="margin-bottom:1mm;">O hábito que desejo cultivar</p>${campo("display:block; width:100%;")}</div>
+      <div style="flex:1;"><p class="legenda" style="margin-bottom:1mm;">Minha motivação</p>${campo("display:block; width:100%;")}</div>
+    </div>
+    <div class="legenda" style="margin-bottom:1.6mm; flex:none;">Janeiro a junho</div>
+    <div style="flex:none; margin-bottom:4mm;">${tabelaHabitoSemestre([0, 1, 2, 3, 4, 5])}</div>
+    <div class="legenda" style="margin-bottom:1.6mm; flex:none;">Julho a dezembro</div>
+    <div style="flex:none; margin-bottom:4mm;">${tabelaHabitoSemestre([6, 7, 8, 9, 10, 11])}</div>
+    <p class="corpo-medium" style="margin-bottom:1mm; flex:none;">Minhas percepções sobre a evolução desse hábito</p>
+    <div style="flex:1; min-height:0;">${campoArea("display:block; width:100%; height:100%; border:.2mm solid var(--linha); border-radius:2mm; padding:3mm;")}</div>
+    <p class="epigrafe" style="text-align:center; margin-top:3mm; flex:none;">Pequenas escolhas, repetidas todos os dias, transformam grandes histórias.</p>
+  </div>
 `, "pagina com-chrome", -1, "vida"));
 
 add("compromisso-comigo", "Meu compromisso comigo mesma", pag("compromisso-comigo", `
@@ -957,10 +1005,10 @@ add("marketing-comunicacao", "Marketing, comunicação e relacionamento", pag("m
 add("calendario-anual", "Calendário anual 2027", pag("calendario-anual", `
   <div style="display:flex; flex-direction:column; height:100%;">
     <div class="h1" style="margin-bottom:3mm; flex:none;">calendário anual 2027</div>
-    <div style="display:grid; grid-template-columns:repeat(3,1fr); grid-template-rows:repeat(4,1fr); gap:4mm 6mm; flex:1; min-height:0;">
+    <div style="display:grid; grid-template-columns:repeat(3,1fr); grid-template-rows:repeat(4,auto); gap:4mm 6mm; flex:none;">
       ${[...Array(12)].map((_, i) => miniMes(i)).join("")}
     </div>
-    <p class="legenda" style="margin-top:2.5mm; flex:none;">Em framboesa, os feriados nacionais já considerados neste planner.</p>
+    <p class="legenda" style="margin-top:2.5mm; flex:none;">Em framboesa, os feriados nacionais por lei; as demais datas são comemorativas ou facultativas.</p>
   </div>
 `, "pagina com-chrome", -1, "gestao"));
 
