@@ -16,6 +16,12 @@ const itens = [
     externo: true,
   },
   {
+    href: "/downloads/Stickers-da-Diretora.zip",
+    titulo: "Baixar stickers da diretora",
+    descricao: "82 adesivos digitais + catálogo e instruções, prontos para o GoodNotes.",
+    externo: true,
+  },
+  {
     href: "/app/tutorial",
     titulo: "Tutorial de utilização",
     descricao: "Como navegar, preencher e tirar o melhor proveito do planner.",
