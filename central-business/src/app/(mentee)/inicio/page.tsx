@@ -8,7 +8,7 @@ export default async function InicioPage() {
   const session = await auth();
   const userId = session!.user.id;
 
-  const [user, onboarding, nextEvent, raioX] = await Promise.all([
+  const [user, onboarding, nextEvent, raioX, links] = await Promise.all([
     prisma.user.findUnique({ where: { id: userId } }),
     prisma.onboardingProgress.findUnique({ where: { userId } }),
     prisma.calendarEvent.findFirst({
@@ -16,7 +16,9 @@ export default async function InicioPage() {
       orderBy: { date: "asc" },
     }),
     prisma.raioXDiagnostic.findUnique({ where: { userId } }),
+    prisma.externalLink.findMany(),
   ]);
+  const linkMap = Object.fromEntries(links.map((l) => [l.key, l.url]));
 
   const stepsDone = onboarding
     ? [
@@ -127,9 +129,17 @@ export default async function InicioPage() {
       <section>
         <h2 className="mb-4 text-xl font-bold">Acesso rápido</h2>
         <div className="grid grid-cols-2 gap-4 md:grid-cols-4">
-          <QuickLink href="/business-club" label="Grupo exclusivo" />
-          <QuickLink href="/onboarding" label="Planner da Diretora" />
-          <QuickLink href="/onboarding" label="Clube de Diretores" />
+          <QuickLink
+            href={linkMap.whatsapp_group || "/business-club"}
+            external={Boolean(linkMap.whatsapp_group)}
+            label="Grupo exclusivo"
+          />
+          <QuickLink href="/onboarding/3" label="Planner da Diretora" />
+          <QuickLink
+            href={linkMap.instagram || "/onboarding/3"}
+            external={Boolean(linkMap.instagram)}
+            label="Clube de Diretores"
+          />
           <QuickLink
             href="/raio-x"
             label={
@@ -144,12 +154,27 @@ export default async function InicioPage() {
   );
 }
 
-function QuickLink({ href, label }: { href: string; label: string }) {
+function QuickLink({
+  href,
+  label,
+  external,
+}: {
+  href: string;
+  label: string;
+  external?: boolean;
+}) {
+  const className =
+    "flex min-h-24 flex-col items-center justify-center gap-2 rounded-xl border border-black/10 bg-white-warm p-4 text-center text-sm font-medium text-black/80 shadow-sm transition hover:border-champagne hover:text-black";
+
+  if (external) {
+    return (
+      <a href={href} target="_blank" rel="noreferrer" className={className}>
+        {label}
+      </a>
+    );
+  }
   return (
-    <Link
-      href={href}
-      className="flex min-h-24 flex-col items-center justify-center gap-2 rounded-xl border border-black/10 bg-white-warm p-4 text-center text-sm font-medium text-black/80 shadow-sm transition hover:border-champagne hover:text-black"
-    >
+    <Link href={href} className={className}>
       {label}
     </Link>
   );

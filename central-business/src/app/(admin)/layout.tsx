@@ -5,6 +5,7 @@ import { SignOutButton } from "@/components/sign-out-button";
 
 const NAV_ITEMS = [
   { href: "/admin", label: "Mentoradas" },
+  { href: "/admin/agendamento", label: "Agendamento individual" },
   { href: "/admin/apresentacoes", label: "De Empresária p/ Empresária" },
   { href: "/admin/calendario", label: "Calendário" },
   { href: "/admin/links", label: "Links e acessos" },

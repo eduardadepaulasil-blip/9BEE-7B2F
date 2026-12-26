@@ -6,6 +6,7 @@ const NAV_ITEMS = [
   { href: "/onboarding", label: "Onboarding" },
   { href: "/calendario", label: "Calendário" },
   { href: "/raio-x", label: "Raio-X empresarial" },
+  { href: "/agendamento", label: "Agendamento individual" },
   { href: "/planejamento", label: "Meu planejamento" },
   { href: "/acompanhamento", label: "Meus resultados" },
   { href: "/empresaria", label: "De Empresária p/ Empresária" },

@@ -36,8 +36,9 @@ export default async function OnboardingStepPage({
         {step === 3 && (
           <Step3
             whatsapp={linkMap.whatsapp_group}
-            planner={linkMap.planner}
-            clube={linkMap.clube_diretores}
+            plannerSite={linkMap.planner_site}
+            plannerPdf={linkMap.planner_pdf}
+            instagram={linkMap.instagram}
           />
         )}
         {step === 4 && <Step4 />}
@@ -126,53 +127,83 @@ function Step1({ videoUrl }: { videoUrl?: string | null }) {
 
 function Step3({
   whatsapp,
-  planner,
-  clube,
+  plannerSite,
+  plannerPdf,
+  instagram,
 }: {
   whatsapp?: string | null;
-  planner?: string | null;
-  clube?: string | null;
+  plannerSite?: string | null;
+  plannerPdf?: string | null;
+  instagram?: string | null;
 }) {
-  const items = [
-    { label: "Grupo exclusivo", desc: "Entre na comunidade Business e acompanhe os avisos.", url: whatsapp },
-    { label: "Planner Digital da Diretora", desc: "Acesse seu planner 2027 imediatamente após a inscrição.", url: planner },
-    { label: "Clube de Diretores", desc: "Acesso à comunidade e aos materiais durante a mentoria.", url: clube },
-  ];
   return (
     <div className="flex flex-col gap-4">
       <h1 className="text-2xl font-black text-black">seus primeiros acessos.</h1>
       <p className="text-black/70">
-        Planner e Clube: acesso imediato. Business Box após 28/12, conforme
-        prazo dos Correios.
+        Planner e Clube de Diretores: acesso imediato. Business Box após
+        28/12, conforme prazo dos Correios.
       </p>
+
       <div className="flex flex-col gap-3">
-        {items.map((item) => (
-          <div
-            key={item.label}
-            className="flex items-center justify-between gap-4 rounded-lg border border-black/10 p-4"
-          >
-            <div>
-              <p className="font-semibold text-black">{item.label}</p>
-              <p className="text-sm text-black/60">{item.desc}</p>
-            </div>
-            {item.url ? (
-              <a
-                href={item.url}
-                target="_blank"
-                rel="noreferrer"
-                className="shrink-0 rounded-md bg-black px-4 py-2 text-sm font-semibold text-white-warm"
-              >
-                Acessar
-              </a>
-            ) : (
-              <span className="shrink-0 rounded-md bg-black/5 px-4 py-2 text-xs font-medium text-black/40">
-                Aguardando configuração
-              </span>
-            )}
+        <AccessRow label="Grupo exclusivo" desc="Entre na comunidade Business e acompanhe os avisos.">
+          <AccessButton url={whatsapp} label="Acessar" />
+        </AccessRow>
+
+        <AccessRow label="Planner Digital da Diretora" desc="Escolha como prefere acessar: pelo site ou em PDF.">
+          <div className="flex shrink-0 gap-2">
+            <AccessButton url={plannerSite} label="Site" />
+            <AccessButton url={plannerPdf} label="PDF" />
           </div>
-        ))}
+        </AccessRow>
+
+        <AccessRow
+          label="Clube de Diretores"
+          desc="Acesse o Instagram e envie uma mensagem direta com o seu @ para ser adicionada aos Melhores Amigos e acompanhar o conteúdo exclusivo."
+        >
+          <AccessButton url={instagram} label="Abrir Instagram" />
+        </AccessRow>
       </div>
     </div>
+  );
+}
+
+function AccessRow({
+  label,
+  desc,
+  children,
+}: {
+  label: string;
+  desc: string;
+  children: React.ReactNode;
+}) {
+  return (
+    <div className="flex items-center justify-between gap-4 rounded-lg border border-black/10 p-4">
+      <div>
+        <p className="font-semibold text-black">{label}</p>
+        <p className="text-sm text-black/60">{desc}</p>
+      </div>
+      {children}
+    </div>
+  );
+}
+
+function AccessButton({ url, label }: { url?: string | null; label: string }) {
+  if (!url) {
+    return (
+      <span className="shrink-0 rounded-md bg-black/5 px-4 py-2 text-xs font-medium text-black/40">
+        Aguardando configuração
+      </span>
+    );
+  }
+  return (
+    <a
+      href={url}
+      target="_blank"
+      rel="noreferrer"
+      className="shrink-0 rounded-md bg-black px-4 py-2 text-sm font-semibold text-white-warm"
+    >
+      {label}
+    </a>
   );
 }
 

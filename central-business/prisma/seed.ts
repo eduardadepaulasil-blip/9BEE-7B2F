@@ -51,9 +51,9 @@ const calendarEvents: {
 // Links externos: ficam todos nulos até a administradora configurar de verdade.
 const externalLinkKeys: { key: string; label: string }[] = [
   { key: "whatsapp_group", label: "Grupo exclusivo (WhatsApp)" },
-  { key: "scheduling", label: "Agenda para sessões individuais" },
-  { key: "planner", label: "Planner Digital da Diretora" },
-  { key: "clube_diretores", label: "Clube de Diretores" },
+  { key: "planner_site", label: "Planner Digital da Diretora — site" },
+  { key: "planner_pdf", label: "Planner Digital da Diretora — PDF" },
+  { key: "instagram", label: "Instagram (@nasaladadiretora) — acesso ao Clube de Diretores" },
   { key: "welcome_video", label: "Vídeo de boas-vindas (recepção)" },
 ];
 
@@ -157,6 +157,34 @@ async function main() {
     })),
   });
   console.log(`Vagas de "De Empresária para Empresária" criadas: ${presentationDates.length}`);
+
+  // --- horários de sessão individual ---
+  // Janeiro 15 e 22: primeira sessão (diagnóstico). Abril 9, 16 e 23: segunda
+  // sessão (sob demanda — só quem solicitar usa, mas o horário fica reservado).
+  const schedulingDays = [
+    "2027-01-15",
+    "2027-01-22",
+    "2027-04-09",
+    "2027-04-16",
+    "2027-04-23",
+  ];
+  const schedulingHours = [14, 15, 16, 17];
+  const schedulingSlotsData: { date: Date; label: string }[] = [];
+  for (const day of schedulingDays) {
+    for (const hour of schedulingHours) {
+      const slotDate = new Date(`${day}T00:00:00-03:00`);
+      slotDate.setHours(hour, 0, 0, 0);
+      schedulingSlotsData.push({
+        date: slotDate,
+        label: `${slotDate.toLocaleDateString("pt-BR")} · ${hour}h`,
+      });
+    }
+  }
+  await prisma.schedulingSlot.deleteMany({});
+  await prisma.schedulingSlot.createMany({
+    data: schedulingSlotsData.map((s) => ({ date: s.date, label: s.label, capacity: 1 })),
+  });
+  console.log(`Horários de sessão individual criados: ${schedulingSlotsData.length}`);
 }
 
 main()
