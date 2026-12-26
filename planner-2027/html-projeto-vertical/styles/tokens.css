@@ -47,6 +47,7 @@ html,body{ margin:0; padding:0; background:#ddd; }
 .corpo-medium{ font-family:'Montserrat',sans-serif; font-size:3.8mm; line-height:1.5; font-weight:500; color:var(--grafite); margin:0; }
 .legenda{ font-family:'Montserrat',sans-serif; font-size:2.8mm; line-height:1.3; font-weight:500; letter-spacing:.1mm; color:var(--grafite); opacity:.6; text-transform:uppercase; margin:0; }
 .numero-data{ font-family:'Montserrat',sans-serif; font-size:3.6mm; font-weight:600; color:var(--grafite); }
+.numero-data-link{ display:block; text-decoration:none; cursor:pointer; }
 .feriado-label{ font-family:'Montserrat',sans-serif; font-size:2.3mm; line-height:1.2; font-weight:500; color:var(--framboesa); margin-top:.3mm; }
 .epigrafe{ font-family:'Montserrat',sans-serif; font-weight:500; font-size:4mm; line-height:1.45; font-style:italic; color:var(--grafite); margin:0; }
 

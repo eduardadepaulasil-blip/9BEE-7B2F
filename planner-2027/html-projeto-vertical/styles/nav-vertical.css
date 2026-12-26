@@ -47,3 +47,20 @@
    página: continua visível na impressão/exportação em PDF. No PDF interativo, os
    mesmos retângulos viram links reais via pós-processamento (pdf-lib), igual à
    técnica já usada no índice do PDF para tablet. */
+
+/* ---- voltar à abertura do mês (ícone pequeno no nav-topo) ---- */
+.nav-topo a.voltar-mes{ opacity:.5; color:var(--grafite); margin:0 -1mm 0 -2mm; }
+.nav-topo a.voltar-mes .voltar-mes-icone{ width:3.6mm; height:3.6mm; display:block; }
+
+/* ---- atalhos de navegação da capa do mês (6 ícones lineares) ---- */
+.atalhos-capa{ display:flex; gap:6mm; justify-content:center; flex-wrap:nowrap; }
+.atalho-capa{ display:flex; flex-direction:column; align-items:center; gap:1.4mm; text-decoration:none; color:var(--framboesa); }
+.atalho-capa-icone{ width:7mm; height:7mm; display:block; }
+.atalho-capa-label{ font-family:'Montserrat',sans-serif; font-weight:400; font-size:2.1mm; letter-spacing:.1mm; color:var(--grafite); white-space:nowrap; }
+.atalho-capa.inativo{ opacity:.35; cursor:default; }
+
+/* ---- navegação discreta nas páginas semanais (semana anterior/próxima + calendário) ---- */
+.nav-semana{ display:flex; align-items:center; justify-content:space-between; flex:none; margin-bottom:2mm; }
+.nav-semana a{ font-family:'Montserrat',sans-serif; font-weight:500; font-size:2mm; letter-spacing:.1mm; text-transform:uppercase; text-decoration:none; color:var(--grafite); opacity:.5; }
+.nav-semana a.central{ color:var(--rosa-antigo); opacity:1; }
+.nav-semana a.inativo{ visibility:hidden; }

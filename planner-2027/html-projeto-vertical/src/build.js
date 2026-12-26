@@ -131,7 +131,8 @@ function capaMes(nomeMes, tema, frase, mesIdx) {
   <div style="position:relative; z-index:2; display:flex; flex-direction:column; align-items:center; justify-content:center; height:100%; text-align:center;">
     <div class="titulo-mes" style="font-size:22mm;">${nomeMes.toLowerCase()}.</div>
     <div style="font-family:'Montserrat',sans-serif; font-weight:600; font-size:3.8mm; letter-spacing:.3mm; text-transform:uppercase; color:var(--rosa-antigo); margin:6mm 0 5mm;">${tema}</div>
-    <p class="frase-capa" style="max-width:118mm; opacity:.85;">${frase}</p>
+    <p class="frase-capa" style="max-width:118mm; opacity:.85; margin-bottom:7mm;">${frase}</p>
+    ${atalhosCapa(nomeMes, mesIdx)}
   </div>
 `, "pagina com-chrome", MESES.findIndex(m => m === nomeMes), "", "background:var(--areia);");
 }
@@ -287,7 +288,7 @@ function calendarioMes(ano, mesIdx) {
         const foraDoMes = d.getMonth() !== mesIdx;
         const feriado = FERIADOS[ymd(d)];
         return `<div style="flex:1; min-width:0; background:#fff; border:.2mm solid var(--linha); display:flex; flex-direction:column; padding:1.6mm 1.8mm; overflow:hidden;">
-          <div class="numero-data" style="${foraDoMes ? "opacity:.25;" : ""}">${d.getDate()}</div>
+          <div class="numero-data" data-dia="${ymd(d)}" style="${foraDoMes ? "opacity:.25;" : ""}">${d.getDate()}</div>
           ${feriado ? `<div class="feriado-label" style="font-size:1.8mm; margin-top:.3mm;">${feriado}</div>` : ""}
           ${campoArea("flex:1; min-height:0; margin-top:.5mm; width:100%; font-size:2.4mm; line-height:1.3; border-bottom:none;")}
         </div>`;
@@ -384,12 +385,26 @@ function organizacaoSemana(provocacao) {
     ${provocacao ? `<p class="epigrafe" style="font-size:3.1mm; opacity:.75; margin-top:3mm; flex:none;">${provocacao}</p>` : ""}
   </div>`;
 }
-function semanalAltA(segunda, provocacao, mesIdx) {
+// navegação discreta no topo das páginas semanais: semana anterior / calendário do mês / próxima semana
+function navSemana(idAnterior, idProximo, idCalendario) {
+  const link = (id, label) => id
+    ? `<a href="#${id}">${label}</a>`
+    : `<a class="inativo">${label}</a>`;
+  return `<div class="nav-semana">
+    ${link(idAnterior, "‹ semana anterior")}
+    <a class="central" href="#${idCalendario}">calendário</a>
+    ${link(idProximo, "próxima semana ›")}
+  </div>`;
+}
+function semanalAltA(segunda, provocacao, mesIdx, idAnterior, idProximo) {
   const datas = semanaDatas(segunda);
   const titulo = `semana de ${String(datas[0].getDate()).padStart(2, "0")} a ${String(datas[6].getDate()).padStart(2, "0")} de ${MESES[mesIdx].toLowerCase()}`;
   const id = `semana-${ymd(datas[0])}`;
+  const idCalendario = `calendario-${MESES[mesIdx].toLowerCase()}`;
+  datas.forEach(d => { MAPA_SEMANA_POR_DIA[ymd(d)] = `${id}-esq`; });
   const esquerda = pag(`${id}-esq`, `
     <div style="display:flex; flex-direction:column; height:100%;">
+      ${navSemana(idAnterior, idProximo, idCalendario)}
       <div class="h2" style="font-style:italic; margin-bottom:2.6mm; flex:none;">${titulo}</div>
       <div style="flex:1; min-height:0; display:flex; flex-direction:column;">${datas.slice(0, 4).map(faixaDia).join("")}</div>
     </div>
@@ -403,10 +418,13 @@ function semanalAltA(segunda, provocacao, mesIdx) {
   return { html: `<div class="dupla">${esquerda}${direita}</div>`, ids: [`${id}-esq`, `${id}-dir`], titulo };
 }
 // semana parcial (início/fim do ano) — cabe numa página só
-function semanaParcial(datas, provocacao, mesIdx) {
+function semanaParcial(datas, provocacao, mesIdx, idAnterior, idProximo) {
   const id = `semana-${ymd(datas[0])}`;
+  const idCalendario = `calendario-${MESES[mesIdx].toLowerCase()}`;
+  datas.forEach(d => { MAPA_SEMANA_POR_DIA[ymd(d)] = id; });
   return { html: pag(id, `
     <div style="display:flex; flex-direction:column; height:100%;">
+      ${navSemana(idAnterior, idProximo, idCalendario)}
       <div style="flex:0 0 58%; min-height:0; display:flex; flex-direction:column;">${datas.map(faixaDia).join("")}</div>
       ${organizacaoSemana(provocacao)}
     </div>
@@ -430,10 +448,53 @@ const CATEGORIA_DESTINO = {
   adesivos: null,
 };
 const MES_CONSTRUIDO = [true]; // só janeiro, por enquanto — atualizado a cada lote
+// id da primeira semana completa de cada mês (para o atalho "rotina semanal" da capa) — preenchido conforme os meses são construídos
+const PRIMEIRA_SEMANA_ID = ["semana-2027-01-04-esq"];
+// mapa data (ymd) → id da página de semana correspondente — preenchido por semanalAltA/semanaParcial
+const MAPA_SEMANA_POR_DIA = {};
+
+// ---------- ícones lineares (capa do mês + navegação) ----------
+function iconeSvg(tipo) {
+  const base = `fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"`;
+  const miolo = {
+    calendario: `<rect x="3" y="4.5" width="18" height="16" rx="2" ${base}/><line x1="16" y1="2.5" x2="16" y2="6.5" ${base}/><line x1="8" y1="2.5" x2="8" y2="6.5" ${base}/><line x1="3" y1="9.5" x2="21" y2="9.5" ${base}/>`,
+    checklist: `<path d="M3 6l1.6 1.6L7.2 4.6" ${base}/><line x1="10" y1="6" x2="21" y2="6" ${base}/><path d="M3 13l1.6 1.6L7.2 11.6" ${base}/><line x1="10" y1="13" x2="21" y2="13" ${base}/><path d="M3 20l1.6 1.6L7.2 18.6" ${base}/><line x1="10" y1="20" x2="21" y2="20" ${base}/>`,
+    metas: `<circle cx="12" cy="12" r="9" ${base}/><circle cx="12" cy="12" r="5.2" ${base}/><circle cx="12" cy="12" r="1.3" fill="currentColor" stroke="none"/>`,
+    financeiro: `<rect x="3" y="6" width="18" height="13" rx="2" ${base}/><path d="M3 10h14a3 3 0 010 6" ${base}/><circle cx="16.3" cy="13" r="1" fill="currentColor" stroke="none"/>`,
+    rotina: `<rect x="3" y="4.5" width="18" height="16" rx="2" ${base}/><line x1="16" y1="2.5" x2="16" y2="6.5" ${base}/><line x1="8" y1="2.5" x2="8" y2="6.5" ${base}/><line x1="3" y1="9.5" x2="21" y2="9.5" ${base}/><circle cx="8" cy="15" r="1" fill="currentColor" stroke="none"/><circle cx="12" cy="15" r="1" fill="currentColor" stroke="none"/><circle cx="16" cy="15" r="1" fill="currentColor" stroke="none"/>`,
+    fechamento: `<rect x="5" y="3.5" width="14" height="18" rx="2" ${base}/><rect x="9" y="1.5" width="6" height="3.4" rx="1" ${base}/><path d="M8.5 13l2.2 2.2L15.8 10" ${base}/>`,
+    voltar: `<path d="M14 6l-6 6 6 6" ${base}/>`,
+  }[tipo] || "";
+  return `<svg viewBox="0 0 24 24" width="100%" height="100%">${miolo}</svg>`;
+}
+function atalhoCapa(tipo, label, href, ativo) {
+  return `<a href="${ativo ? "#" + href : "#"}" class="atalho-capa${ativo ? "" : " inativo"}" title="${ativo ? label : label + " (ainda não construído)"}">
+    <span class="atalho-capa-icone">${iconeSvg(tipo)}</span>
+    <span class="atalho-capa-label">${label}</span>
+  </a>`;
+}
+// seis atalhos da abertura de cada mês, apontando para as páginas reais daquele mês
+function atalhosCapa(nomeMes, mesIdx) {
+  const m = nomeMes.toLowerCase();
+  const construido = !!MES_CONSTRUIDO[mesIdx];
+  const itens = [
+    ["calendario", "Calendário", `calendario-${m}`],
+    ["checklist", "Checklist", `ferramenta-${m}`],
+    ["metas", "Metas do mês", `conversa-${m}`],
+    ["financeiro", "Financeiro", `meus-numeros-${m}`],
+    ["rotina", "Rotina semanal", PRIMEIRA_SEMANA_ID[mesIdx] || ""],
+    ["fechamento", "Fechamento", `fechamento-${m}-a`],
+  ];
+  return `<div class="atalhos-capa">${itens.map(([tipo, label, destino]) => atalhoCapa(tipo, label, destino, construido && !!destino)).join("")}</div>`;
+}
 
 function navChrome(mesAtivoIdx, categoriaAtivaId) {
+  const voltarMes = (mesAtivoIdx >= 0 && MES_CONSTRUIDO[mesAtivoIdx])
+    ? `<a class="voltar-mes" href="#capa-${MESES[mesAtivoIdx].toLowerCase()}" title="Voltar à abertura de ${MESES[mesAtivoIdx]}"><span class="voltar-mes-icone">${iconeSvg("voltar")}</span></a>`
+    : "";
   const topo = `<div class="nav-topo">
     <a class="inicio" href="#capa-principal" title="Início">⌂</a>
+    ${voltarMes}
     ${CATEGORIAS.map(c => {
       const destino = CATEGORIA_DESTINO[c.id];
       const ativo = c.id === categoriaAtivaId;
@@ -1072,15 +1133,16 @@ add("meus-numeros-janeiro", "Meus números, minhas decisões", painelMensal("Jan
 
 // 01–03/jan — semana parcial (fora da primeira segunda-feira)
 (function () {
-  const r = semanaParcial([new Date(2027, 0, 1), new Date(2027, 0, 2), new Date(2027, 0, 3)], "O que você está fazendo que já deveria ter delegado?", 0);
+  const r = semanaParcial([new Date(2027, 0, 1), new Date(2027, 0, 2), new Date(2027, 0, 3)], "O que você está fazendo que já deveria ter delegado?", 0, null, "semana-2027-01-04-esq");
   add(r.ids[0], r.titulo, r.html);
 })();
 // quatro semanas completas de janeiro
-[[4, "Você está gerenciando sua escola ou apenas resolvendo problemas?"],
- [11, "Sua equipe sabe exatamente o que você espera dela?"],
- [18, "O que você fez nesta semana pelo crescimento da sua escola?"],
- [25, "O que você fez nesta semana por você?"]].forEach(([dia, provocacao]) => {
-  const r = semanalAltA(new Date(2027, 0, dia), provocacao, 0);
+const SEMANAS_JANEIRO = [4, 11, 18, 25];
+SEMANAS_JANEIRO.forEach((dia, i) => {
+  const provocacoes = ["Você está gerenciando sua escola ou apenas resolvendo problemas?", "Sua equipe sabe exatamente o que você espera dela?", "O que você fez nesta semana pelo crescimento da sua escola?", "O que você fez nesta semana por você?"];
+  const idAnterior = i === 0 ? "semana-2027-01-01" : `semana-${ymd(new Date(2027, 0, SEMANAS_JANEIRO[i - 1]))}-esq`;
+  const idProximo = i === SEMANAS_JANEIRO.length - 1 ? null : `semana-${ymd(new Date(2027, 0, SEMANAS_JANEIRO[i + 1]))}-esq`;
+  const r = semanalAltA(new Date(2027, 0, dia), provocacoes[i], 0, idAnterior, idProximo);
   addDupla(r.ids, [r.titulo + " (1/2)", r.titulo + " (2/2)"], r.html);
 });
 
@@ -1091,7 +1153,18 @@ add("preparacao-fevereiro", "Preparação de fevereiro", preparacaoProximoMes("F
 // ============================================================
 // montagem final
 // ============================================================
-const corpo = paginas.join("\n");
+// linkifica os números do calendário mensal → página da semana correspondente
+// (passo único, no fim: as semanas só ficam registradas em MAPA_SEMANA_POR_DIA
+// depois de construídas, independentemente da ordem em que o calendário do mês
+// foi gerado no script)
+function linkificarCalendarios(html) {
+  return html.replace(/<div class="numero-data" data-dia="(\d{4}-\d{2}-\d{2})"([^>]*)>(\d+)<\/div>/g, (match, dia, resto, numero) => {
+    const destino = MAPA_SEMANA_POR_DIA[dia];
+    if (!destino) return `<div class="numero-data"${resto}>${numero}</div>`;
+    return `<a class="numero-data numero-data-link" href="#${destino}"${resto}>${numero}</a>`;
+  });
+}
+const corpo = linkificarCalendarios(paginas.join("\n"));
 const totalPaginasFisicas = INDICE.length;
 
 const printHtml = `<!doctype html>
