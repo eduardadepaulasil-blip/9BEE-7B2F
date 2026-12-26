@@ -60,23 +60,13 @@ function pag(id, inner, cls = "com-chrome", mesAtivoIdx = 0, categoriaAtivaId = 
 const paginas = [];
 
 // ============================================================
-// 1 — CAPA PRINCIPAL (vertical, sem chrome, composição 100% artística)
-// Reconstruída a partir dos mesmos 4 ornamentos de canto (não é a imagem
-// achatada original, que tem proporção 1,166:1 — esticá-la distorceria a
-// composição). Mesmo texto, mesmas cores, mesma tipografia.
+// 1 — CAPA PRINCIPAL (vertical, sem chrome) — imagem enviada pela Eduarda,
+// já pronta nessa proporção (0,708:1, bem próxima da 0,695:1 da página).
+// Usada tal como enviada, sem recriar tipografia nem reposicionar elementos
+// (mesmo critério da capa horizontal aprovada).
 // ============================================================
 paginas.push(pag("capa-principal", `
-  <div style="position:relative; width:100%; height:100%; background:var(--bege);">
-    ${ornamento("canto_superior_esquerdo.png", "top:3mm; left:3mm; width:108mm; z-index:1;")}
-    ${ornamento("canto_superior_direito.png", "top:3mm; right:3mm; width:108mm; z-index:1;")}
-    ${ornamento("canto_inferior_esquerdo.png", "bottom:3mm; left:3mm; width:102mm; z-index:1;")}
-    ${ornamento("canto_inferior_direito.png", "bottom:3mm; right:3mm; width:102mm; z-index:1;")}
-    <div style="position:absolute; inset:0; z-index:2; display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; padding:0 12mm;">
-      <div style="font-family:'Montserrat',sans-serif; font-weight:700; font-size:6mm; letter-spacing:3mm; color:var(--rosa);">2027</div>
-      <div style="font-family:'Montserrat',sans-serif; font-weight:800; font-size:10mm; line-height:1.3; color:var(--verde); margin-top:10mm; max-width:150mm;">É justo que muito custe o que muito vale.</div>
-      <div class="assinatura" style="margin-top:9mm; font-size:4mm;">@nasaladadiretora</div>
-    </div>
-  </div>
+  <img src="assets/capa-aprovada-vertical.png" alt="Capa — Planner da Diretora 2027" style="position:absolute; inset:0; width:100%; height:100%; object-fit:cover;">
 `, "pagina sem-chrome"));
 
 // ============================================================
