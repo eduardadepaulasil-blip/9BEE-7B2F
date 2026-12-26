@@ -16,8 +16,16 @@ body{ font-family:'Montserrat',sans-serif; }
   overflow: hidden;
   padding: calc(var(--sangria) + var(--mx));
 }
-.pagina.par{ padding-left: calc(var(--sangria) + var(--mx)); padding-right: calc(var(--sangria) + var(--me)); }
-.pagina.impar{ padding-left: calc(var(--sangria) + var(--me)); padding-right: calc(var(--sangria) + var(--mx)); }
+/* Formato vertical digital-first: sem alternância par/ímpar de encadernação —
+   margem lateral uniforme; topo e direita reservam espaço para o chrome de
+   navegação integrado à própria página (ver nav-vertical.css). */
+.pagina.par, .pagina.impar{ padding-left: calc(var(--sangria) + var(--mx)); padding-right: calc(var(--sangria) + var(--mx)); }
+.pagina.com-chrome{
+  padding-top: calc(var(--sangria) + var(--nav-topo-h) + 4mm);
+  padding-right: calc(var(--sangria) + var(--nav-lateral-w) + 4mm);
+}
+/* capa principal: sem chrome nenhum, composição 100% artística */
+.pagina.sem-chrome{ padding: 0; }
 
 /* planejamento semanal: só a margem de encadernação precisa ser generosa —
    topo/base ficam no mínimo (sangria + 3mm) para maximizar a altura de escrita. */

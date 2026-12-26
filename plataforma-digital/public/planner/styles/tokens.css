@@ -1,51 +1,70 @@
-/* Tokens do Planner da Diretora 2027 — espelha planner-2027/sistema-visual/tokens.json */
+/* Tokens do Planner da Diretora 2027 — FORMATO VERTICAL, paleta interna de papelaria
+   premium (brief de refinamento visual da Eduarda). A capa e as aberturas mensais
+   seguem a arte colorida (paisley); as páginas de escrita seguem esta paleta clara,
+   com o rosa como base e framboesa como único acento mais saturado. */
 @font-face{ font-family:'Montserrat'; src:url('../fonts/Montserrat-Variable.woff2') format('woff2'); font-weight:300 800; font-style:normal; font-display:swap; }
 
 :root{
-  --branco:#FFFFFF; --vinho:#731C50; --rosa:#D33683; --coral:#F26B78; --laranja:#ED8749; --verde:#246B64; --bege:#F5EBDD;
-  --tinta:#2E2420; --linha:#D8C6AE; --cinza-claro:#E2E2E2;
+  --branco:#FFFFFF;
+  --rosa-cha:#F6E5E9;
+  --rosa-antigo:#E8A0B2;
+  --pessego:#F7DFD0;
+  --areia:#F4EDE3;
+  --framboesa:#B64D70;
+  --grafite:#343130;
+  --linha:#E7D9D6;
 
-  /* dimensões físicas */
-  --trim-w:210mm; --trim-h:180mm;
+  /* acentos esporádicos, derivados da capa — nunca em grande superfície */
+  --acento-verde:#4C8B82;
+  --acento-laranja:#E29A6E;
+
+  /* dimensões físicas — FORMATO VERTICAL, proporção 0,695:1 largura:altura,
+     igual à do planner de referência (973 × 1400 pt). 180mm de largura retoma a altura
+     do formato horizontal original; 180/0,695 ≈ 259mm de altura. */
+  --trim-w:180mm; --trim-h:259mm;
   --sangria:3mm;
-  --artboard-w:216mm; --artboard-h:186mm; /* trim + sangria nas 4 bordas */
-  --me:12mm;  /* margem de encadernação */
-  --mx:6mm;   /* margem externa — reduzida para ganhar área de escrita */
+  --artboard-w:186mm; --artboard-h:265mm; /* trim + sangria nas 4 bordas */
+  --me:10mm;
+  --mx:10mm;
+  /* chrome de navegação integrado à própria página — mais estreito e discreto */
+  --nav-topo-h:10mm;
+  --nav-lateral-w:9mm;
 }
 
 *{ box-sizing:border-box; }
 html,body{ margin:0; padding:0; background:#ddd; }
 
-/* ---- escala tipográfica — exclusivamente Montserrat ---- */
-.titulo-mes{ font-family:'Montserrat',sans-serif; font-size:13mm; line-height:.92; font-weight:800; text-transform:uppercase; letter-spacing:-.3mm; color:var(--verde); }
-.frase-capa{ font-family:'Montserrat',sans-serif; font-size:7.5mm; line-height:1.1; font-weight:800; text-transform:uppercase; letter-spacing:-.15mm; color:var(--verde); }
-.titulo-secao{ font-family:'Montserrat',sans-serif; font-size:7.8mm; line-height:.98; font-weight:800; text-transform:uppercase; letter-spacing:-.2mm; color:var(--verde); }
-.titulo-secao .acento{ color:var(--vinho); }
-.assinatura{ font-family:'Montserrat',sans-serif; font-style:italic; font-weight:500; font-size:3.6mm; color:var(--vinho); }
-.h1{ font-family:'Montserrat',sans-serif; font-size:6.8mm; line-height:1.05; font-weight:800; letter-spacing:-.15mm; color:var(--tinta); margin:0; }
-.h2{ font-family:'Montserrat',sans-serif; font-size:4.6mm; line-height:1.1; font-weight:800; letter-spacing:-.1mm; color:var(--tinta); margin:0; }
-.eyebrow{ font-family:'Montserrat',sans-serif; font-size:3.2mm; line-height:1.3; font-weight:700; letter-spacing:.3mm; color:var(--tinta); opacity:.55; text-transform:uppercase; margin:0 0 1mm; }
-.corpo{ font-family:'Montserrat',sans-serif; font-size:3.9mm; line-height:1.5; font-weight:400; color:var(--tinta); margin:0; }
-.corpo-medium{ font-family:'Montserrat',sans-serif; font-size:3.9mm; line-height:1.5; font-weight:600; color:var(--tinta); margin:0; }
-.legenda{ font-family:'Montserrat',sans-serif; font-size:2.9mm; line-height:1.3; font-weight:700; letter-spacing:.15mm; color:var(--tinta); text-transform:uppercase; margin:0; }
-.numero-data{ font-family:'Montserrat',sans-serif; font-size:5mm; font-weight:800; color:var(--laranja); }
-.feriado-label{ font-family:'Montserrat',sans-serif; font-size:2.5mm; line-height:1.2; font-weight:500; color:var(--vinho); margin-top:.3mm; }
-.epigrafe{ font-family:'Montserrat',sans-serif; font-weight:500; font-size:4.2mm; line-height:1.4; font-style:italic; color:var(--tinta); margin:0; }
+/* ---- escala tipográfica — exclusivamente Montserrat, títulos em minúsculas ---- */
+.titulo-mes{ font-family:'Montserrat',sans-serif; font-size:15mm; line-height:.95; font-weight:800; text-transform:lowercase; letter-spacing:-.4mm; color:var(--framboesa); }
+.frase-capa{ font-family:'Montserrat',sans-serif; font-size:5.6mm; line-height:1.25; font-weight:600; letter-spacing:0; color:var(--grafite); }
+.titulo-secao{ font-family:'Montserrat',sans-serif; font-size:7.6mm; line-height:1.05; font-weight:800; text-transform:lowercase; letter-spacing:-.3mm; color:var(--framboesa); }
+.titulo-secao .acento{ color:var(--rosa-antigo); }
+.assinatura{ font-family:'Montserrat',sans-serif; font-style:italic; font-weight:500; font-size:3.6mm; color:var(--framboesa); }
+.h1{ font-family:'Montserrat',sans-serif; font-size:6.4mm; line-height:1.1; font-weight:800; text-transform:lowercase; letter-spacing:-.2mm; color:var(--framboesa); margin:0; }
+.h2{ font-family:'Montserrat',sans-serif; font-size:4.4mm; line-height:1.15; font-weight:700; text-transform:lowercase; letter-spacing:-.1mm; color:var(--grafite); margin:0; }
+.eyebrow{ font-family:'Montserrat',sans-serif; font-size:3mm; line-height:1.3; font-weight:600; letter-spacing:.25mm; color:var(--grafite); opacity:.5; text-transform:uppercase; margin:0 0 1mm; }
+.corpo{ font-family:'Montserrat',sans-serif; font-size:3.8mm; line-height:1.55; font-weight:400; color:var(--grafite); margin:0; }
+.corpo-medium{ font-family:'Montserrat',sans-serif; font-size:3.8mm; line-height:1.5; font-weight:500; color:var(--grafite); margin:0; }
+.legenda{ font-family:'Montserrat',sans-serif; font-size:2.8mm; line-height:1.3; font-weight:500; letter-spacing:.1mm; color:var(--grafite); opacity:.6; text-transform:uppercase; margin:0; }
+.numero-data{ font-family:'Montserrat',sans-serif; font-size:3.6mm; font-weight:600; color:var(--grafite); }
+.numero-data-link{ display:block; text-decoration:none; cursor:pointer; }
+.feriado-label{ font-family:'Montserrat',sans-serif; font-size:2.3mm; line-height:1.2; font-weight:500; color:var(--framboesa); margin-top:.3mm; }
+.epigrafe{ font-family:'Montserrat',sans-serif; font-weight:500; font-size:4mm; line-height:1.45; font-style:italic; color:var(--grafite); margin:0; }
 
 /* ---- campos de preenchimento: linha estática (impressão) ---- */
-.campo{ border:none; border-bottom:.35mm solid var(--linha); height:8.5mm; }
+.campo{ border:none; border-bottom:.3mm solid var(--linha); height:8.5mm; }
 
 /* ---- campos interativos (site HTML) — mesma linha visual, agora digitável ---- */
-.campo-input{ font-family:'Montserrat',sans-serif; font-size:3.9mm; font-weight:400; color:var(--tinta); background:transparent; border:none; border-bottom:.35mm solid var(--linha); border-radius:0; width:100%; padding:0 0 .8mm; height:8.5mm; outline:none; }
-.campo-input:focus{ border-bottom-color:var(--vinho); }
+.campo-input{ font-family:'Montserrat',sans-serif; font-size:3.8mm; font-weight:400; color:var(--grafite); background:transparent; border:none; border-bottom:.3mm solid var(--linha); border-radius:0; width:100%; padding:0 0 .8mm; height:8.5mm; outline:none; }
+.campo-input:focus{ border-bottom-color:var(--framboesa); }
 textarea.campo-input{ height:auto; resize:none; line-height:1.5; padding-top:.8mm; font-family:'Montserrat',sans-serif; }
-.campo-check{ width:3.6mm; height:3.6mm; border:.35mm solid var(--linha); accent-color:var(--vinho); flex:none; }
+.campo-check{ width:3.4mm; height:3.4mm; border:.3mm solid var(--linha); accent-color:var(--framboesa); flex:none; }
 
-.rascunho{ position:absolute; top:3mm; right:3mm; font-family:'Montserrat',sans-serif; font-size:2.4mm; font-weight:700; letter-spacing:.2mm; text-transform:uppercase; color:#fff; background:var(--coral); padding:.8mm 2.2mm; }
+.rascunho{ position:absolute; top:3mm; right:3mm; font-family:'Montserrat',sans-serif; font-size:2.4mm; font-weight:700; letter-spacing:.2mm; text-transform:uppercase; color:#fff; background:var(--framboesa); padding:.8mm 2.2mm; }
 
-/* régua de evolução: 10 segmentos pintáveis à mão na versão impressa, clicáveis na versão digital */
-.segmento{ appearance:none; -webkit-appearance:none; width:100%; height:7.5mm; border:.3mm solid var(--linha); border-right:none; margin:0; cursor:pointer; flex:1; }
-.segmento:last-child{ border-right:.3mm solid var(--linha); }
-.segmento:checked{ background:var(--seg-cor, var(--laranja)); border-color:var(--seg-cor, var(--laranja)); }
+/* régua de evolução: linha delicada 0–100%, sem segmentos grossos */
+.segmento{ appearance:none; -webkit-appearance:none; width:100%; height:2.2mm; border:none; border-right:.2mm solid var(--branco); margin:0; cursor:pointer; flex:1; background:var(--linha); }
+.segmento:last-child{ border-right:none; }
+.segmento:checked{ background:var(--seg-cor, var(--framboesa)); }
 .corner{ position:absolute; pointer-events:none; z-index:0; }
 .corner img{ display:block; width:100%; }
