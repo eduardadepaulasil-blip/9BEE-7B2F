@@ -51,8 +51,7 @@ const calendarEvents: {
 // Links externos: ficam todos nulos até a administradora configurar de verdade.
 const externalLinkKeys: { key: string; label: string }[] = [
   { key: "whatsapp_group", label: "Grupo exclusivo (WhatsApp)" },
-  { key: "planner_site", label: "Planner Digital da Diretora — site" },
-  { key: "planner_pdf", label: "Planner Digital da Diretora — PDF" },
+  { key: "planner", label: "Planner Digital da Diretora" },
   { key: "instagram", label: "Instagram (@nasaladadiretora) — acesso ao Clube de Diretores" },
   { key: "welcome_video", label: "Vídeo de boas-vindas (recepção)" },
 ];

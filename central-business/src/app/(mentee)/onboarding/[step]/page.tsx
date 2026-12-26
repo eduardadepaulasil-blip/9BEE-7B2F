@@ -36,8 +36,7 @@ export default async function OnboardingStepPage({
         {step === 3 && (
           <Step3
             whatsapp={linkMap.whatsapp_group}
-            plannerSite={linkMap.planner_site}
-            plannerPdf={linkMap.planner_pdf}
+            planner={linkMap.planner}
             instagram={linkMap.instagram}
           />
         )}
@@ -127,13 +126,11 @@ function Step1({ videoUrl }: { videoUrl?: string | null }) {
 
 function Step3({
   whatsapp,
-  plannerSite,
-  plannerPdf,
+  planner,
   instagram,
 }: {
   whatsapp?: string | null;
-  plannerSite?: string | null;
-  plannerPdf?: string | null;
+  planner?: string | null;
   instagram?: string | null;
 }) {
   return (
@@ -149,11 +146,8 @@ function Step3({
           <AccessButton url={whatsapp} label="Acessar" />
         </AccessRow>
 
-        <AccessRow label="Planner Digital da Diretora" desc="Escolha como prefere acessar: pelo site ou em PDF.">
-          <div className="flex shrink-0 gap-2">
-            <AccessButton url={plannerSite} label="Site" />
-            <AccessButton url={plannerPdf} label="PDF" />
-          </div>
+        <AccessRow label="Planner Digital da Diretora" desc="Acesse seu planner 2027 imediatamente após a inscrição.">
+          <AccessButton url={planner} label="Acessar" />
         </AccessRow>
 
         <AccessRow
