@@ -71,6 +71,10 @@ export default function RecuperarSenhaPage() {
           </>
         )}
         <p style={{ marginTop: 18, fontSize: "0.88rem", textAlign: "center" }}>
+          Recebeu um código de acesso em vez de um link?{" "}
+          <Link href="/redefinir-com-codigo">Usar código</Link>
+        </p>
+        <p style={{ marginTop: 10, fontSize: "0.88rem", textAlign: "center" }}>
           <Link href="/login">Voltar ao login</Link>
         </p>
       </div>

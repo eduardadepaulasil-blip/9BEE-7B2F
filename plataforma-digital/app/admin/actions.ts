@@ -67,6 +67,7 @@ export async function regenerarLinkAcesso(clienteId: string) {
     .from("profiles")
     .update({
       acesso_link: linkData.properties.action_link,
+      acesso_codigo: linkData.properties.email_otp,
       acesso_link_gerado_em: new Date().toISOString(),
     })
     .eq("id", clienteId);

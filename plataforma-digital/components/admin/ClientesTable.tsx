@@ -13,6 +13,7 @@ type Cliente = {
   origem: string | null;
   criado_em: string;
   acesso_link: string | null;
+  acesso_codigo: string | null;
   acesso_link_gerado_em: string | null;
 };
 
@@ -53,11 +54,31 @@ export default function ClientesTable({ clientes }: { clientes: Cliente[] }) {
 
   const [copiadoId, setCopiadoId] = useState<string | null>(null);
 
-  async function copiarLink(c: Cliente) {
+  function mensagemAcesso(c: Cliente) {
+    return (
+      `Olá! Seu acesso ao Planner da Diretora está liberado. 💗\n\n` +
+      `Para criar sua senha, você pode:\n\n` +
+      `1) Clicar neste link: ${c.acesso_link}\n\n` +
+      `ou, se o link não abrir direito:\n\n` +
+      `2) Acessar ${"https://plataforma-na-sala-da-diretora.netlify.app/redefinir-com-codigo"} e usar o código: ${c.acesso_codigo}\n\n` +
+      `Qualquer dúvida, é só chamar!`
+    );
+  }
+
+  async function copiarMensagem(c: Cliente) {
     if (!c.acesso_link) return;
-    await navigator.clipboard.writeText(c.acesso_link);
+    await navigator.clipboard.writeText(mensagemAcesso(c));
     setCopiadoId(c.id);
     setTimeout(() => setCopiadoId((atual) => (atual === c.id ? null : atual)), 2000);
+  }
+
+  const [codigoCopiadoId, setCodigoCopiadoId] = useState<string | null>(null);
+
+  async function copiarCodigo(c: Cliente) {
+    if (!c.acesso_codigo) return;
+    await navigator.clipboard.writeText(c.acesso_codigo);
+    setCodigoCopiadoId(c.id);
+    setTimeout(() => setCodigoCopiadoId((atual) => (atual === c.id ? null : atual)), 2000);
   }
 
   function gerarNovoLink(id: string) {
@@ -144,14 +165,23 @@ export default function ClientesTable({ clientes }: { clientes: Cliente[] }) {
                     <button
                       className="btn btn-primary"
                       style={{ padding: "4px 12px", fontSize: "0.78rem" }}
-                      onClick={() => copiarLink(c)}
+                      onClick={() => copiarMensagem(c)}
                       title={
                         c.acesso_link_gerado_em
                           ? `Gerado em ${new Date(c.acesso_link_gerado_em).toLocaleString("pt-BR")}`
                           : undefined
                       }
                     >
-                      {copiadoId === c.id ? "Copiado!" : "Copiar link de acesso"}
+                      {copiadoId === c.id ? "Copiado!" : "Copiar mensagem (link + código)"}
+                    </button>
+                  ) : null}
+                  {c.acesso_codigo ? (
+                    <button
+                      className="btn btn-primary"
+                      style={{ padding: "4px 12px", fontSize: "0.78rem" }}
+                      onClick={() => copiarCodigo(c)}
+                    >
+                      {codigoCopiadoId === c.id ? "Copiado!" : `Só o código (${c.acesso_codigo})`}
                     </button>
                   ) : null}
                   <button
@@ -159,7 +189,7 @@ export default function ClientesTable({ clientes }: { clientes: Cliente[] }) {
                     style={{ padding: "4px 12px", fontSize: "0.78rem" }}
                     onClick={() => gerarNovoLink(c.id)}
                   >
-                    {c.acesso_link ? "Gerar novo link" : "Gerar link de acesso"}
+                    {c.acesso_link ? "Gerar novo link/código" : "Gerar link/código de acesso"}
                   </button>
                 </div>
               </td>

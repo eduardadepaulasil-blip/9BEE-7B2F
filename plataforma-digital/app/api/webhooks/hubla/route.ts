@@ -98,6 +98,7 @@ export async function POST(request: NextRequest) {
           status: "ativo",
           origem: "hubla",
           acesso_link: linkError ? null : linkData.properties.action_link,
+          acesso_codigo: linkError ? null : linkData.properties.email_otp,
           acesso_link_gerado_em: new Date().toISOString(),
         })
         .eq("id", existente.id);
@@ -110,6 +111,7 @@ export async function POST(request: NextRequest) {
           .update({
             origem: "hubla",
             acesso_link: linkData.properties.action_link,
+            acesso_codigo: linkData.properties.email_otp,
             acesso_link_gerado_em: new Date().toISOString(),
           })
           .eq("id", novoId);
