@@ -67,10 +67,10 @@ const paginas = [];
 // ============================================================
 paginas.push(pag("capa-principal", `
   <div style="position:relative; width:100%; height:100%; background:var(--bege);">
-    ${ornamento("canto_superior_esquerdo.png", "top:5mm; left:5mm; width:56mm; z-index:1;")}
-    ${ornamento("canto_superior_direito.png", "top:5mm; right:5mm; width:56mm; z-index:1;")}
-    ${ornamento("canto_inferior_esquerdo.png", "bottom:5mm; left:5mm; width:56mm; z-index:1;")}
-    ${ornamento("canto_inferior_direito.png", "bottom:5mm; right:5mm; width:56mm; z-index:1;")}
+    ${ornamento("canto_superior_esquerdo.png", "top:3mm; left:3mm; width:108mm; z-index:1;")}
+    ${ornamento("canto_superior_direito.png", "top:3mm; right:3mm; width:108mm; z-index:1;")}
+    ${ornamento("canto_inferior_esquerdo.png", "bottom:3mm; left:3mm; width:102mm; z-index:1;")}
+    ${ornamento("canto_inferior_direito.png", "bottom:3mm; right:3mm; width:102mm; z-index:1;")}
     <div style="position:absolute; inset:0; z-index:2; display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; padding:0 12mm;">
       <div style="font-family:'Montserrat',sans-serif; font-weight:700; font-size:6mm; letter-spacing:3mm; color:var(--rosa);">2027</div>
       <div style="font-family:'Montserrat',sans-serif; font-weight:800; font-size:10mm; line-height:1.3; color:var(--verde); margin-top:10mm; max-width:150mm;">É justo que muito custe o que muito vale.</div>
@@ -219,7 +219,7 @@ paginas.push(pag("calendario-janeiro", construirCalendarioJaneiroInner(), "pagin
       <output style="font-family:'Montserrat',sans-serif; font-weight:800; font-size:4.6mm; color:${cor};">—</output>
     </div>
   </div>`;
-  const quadroReflexao = (label, cor, corClara) => `<div style="flex:1; background:${corClara}; border-radius:3mm; padding:3.2mm 3.6mm; display:flex; flex-direction:column;"><p class="corpo-medium" style="color:${cor}; margin-bottom:2mm; font-size:3.6mm; flex:none;">${label}</p>${campo("display:block; width:100%; height:6mm; margin-bottom:1.6mm; background:transparent;")}${campo("display:block; width:100%; height:6mm; background:transparent;")}</div>`;
+  const quadroReflexao = (label, cor) => `<div style="flex:1; background:#fff; border-left:1mm solid ${cor}; padding:1mm 0 1mm 3.6mm; display:flex; flex-direction:column;"><p class="corpo-medium" style="color:${cor}; margin-bottom:2mm; font-size:3.6mm; flex:none;">${label}</p>${campo("display:block; width:100%; height:6mm; margin-bottom:1.6mm; background:transparent;")}${campo("display:block; width:100%; height:6mm; background:transparent;")}</div>`;
 
   paginas.push(pag("meus-numeros", `
     <div style="display:flex; flex-direction:column; height:100%;">
@@ -229,18 +229,18 @@ paginas.push(pag("calendario-janeiro", construirCalendarioJaneiroInner(), "pagin
         ${indicadorCalc("Resultado do mês", "var(--verde)", "#E2EDEB")}
         ${indicadorCalc("Saldo final", "var(--laranja)", "#FDEDDF")}
       </div>
-      <div style="background:#E2EDEB; border-radius:3.5mm; padding:4mm 4.5mm; flex:none; margin-bottom:4mm;">
-        <div class="legenda" style="color:var(--verde); margin-bottom:2.2mm;">Acompanhamento financeiro</div>
+      <div style="background:#fff; border-top:.6mm solid var(--verde); padding:4mm 1mm 0; flex:none; margin-bottom:5mm;">
+        <div class="legenda" style="color:var(--verde); font-weight:500; margin-bottom:2.2mm;">Acompanhamento financeiro</div>
         ${linhaFin("Saldo inicial", "fin-si")}${linhaFin("Receita prevista", "fin-rp")}${linhaFin("Receita realizada", "fin-rr")}${linhaFin("Despesas previstas", "fin-dp")}${linhaFin("Despesas realizadas", "fin-dr")}${linhaFin("Valores em aberto", "fin-va")}
       </div>
-      <div style="background:#F8E3EF; border-radius:3.5mm; padding:4mm 4.5mm; flex:none; margin-bottom:4mm;">
-        <div class="legenda" style="color:var(--rosa); margin-bottom:2.2mm;">Acompanhamento de alunos</div>
+      <div style="background:#fff; border-top:.6mm solid var(--rosa); padding:4mm 1mm 0; flex:none; margin-bottom:5mm;">
+        <div class="legenda" style="color:var(--rosa); font-weight:500; margin-bottom:2.2mm;">Acompanhamento de alunos</div>
         ${linhaAluno("Alunos no início do mês", "al-i")}${linhaAluno("Meta de novas matrículas", "al-m")}${linhaAluno("Novas matrículas realizadas", "al-r")}${linhaAluno("Cancelamentos", "al-c")}${linhaAluno("Alunos no final do mês", "al-f")}
-        <div style="display:flex; justify-content:space-between; align-items:baseline;"><span class="corpo-medium" style="font-size:3.6mm;">Taxa de ocupação</span><output style="font-weight:800; color:var(--rosa); font-size:4.2mm;">—</output></div>
+        <div style="display:flex; justify-content:space-between; align-items:baseline;"><span class="corpo-medium" style="font-size:3.6mm;">Taxa de ocupação</span><output style="font-weight:700; color:var(--rosa); font-size:4.2mm;">—</output></div>
       </div>
       <div style="display:flex; gap:5mm; flex:1; min-height:0;">
-        ${quadroReflexao("O que preciso antecipar neste mês?", "var(--coral)", "#FDE3DE")}
-        ${quadroReflexao("O que não precisa depender só de mim?", "var(--rosa)", "#F8E3EF")}
+        ${quadroReflexao("O que preciso antecipar neste mês?", "var(--coral)")}
+        ${quadroReflexao("O que não precisa depender só de mim?", "var(--rosa)")}
       </div>
     </div>
   `, "pagina com-chrome", 0, "financeiro"));
