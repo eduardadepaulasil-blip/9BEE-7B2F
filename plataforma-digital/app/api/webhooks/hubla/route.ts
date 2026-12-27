@@ -85,6 +85,11 @@ export async function POST(request: NextRequest) {
     // silenciosamente quando esse limite é atingido). O link fica salvo no
     // perfil para a admin copiar e enviar manualmente pelo WhatsApp/e-mail da
     // compradora assim que a venda cair — ver botão "Copiar link" no painel.
+    // "recovery" exige que a conta já exista (testado: dá erro "User with this
+    // email not found" se não existir), e só "invite" cria a conta nova — por
+    // isso os dois tipos continuam necessários aqui. A página
+    // /redefinir-com-codigo tenta os dois tipos no verifyOtp, então funciona
+    // com qualquer um dos dois.
     const { data: linkData, error: linkError } = await admin.auth.admin.generateLink({
       type: existente ? "recovery" : "invite",
       email,

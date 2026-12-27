@@ -36,11 +36,21 @@ export default function RedefinirComCodigoPage() {
       return;
     }
     setCarregando(true);
-    const { error: erroCodigo } = await supabase.auth.verifyOtp({
+    // O código pode ter sido gerado como "recovery" (cliente já existia) ou
+    // "invite" (cliente nova, primeiro acesso) — tenta os dois, já que não dá
+    // pra saber qual foi usado só olhando pro código.
+    let { error: erroCodigo } = await supabase.auth.verifyOtp({
       email: email.trim(),
       token: codigo.trim(),
       type: "recovery",
     });
+    if (erroCodigo) {
+      ({ error: erroCodigo } = await supabase.auth.verifyOtp({
+        email: email.trim(),
+        token: codigo.trim(),
+        type: "invite",
+      }));
+    }
     if (erroCodigo) {
       setCarregando(false);
       setErro("E-mail ou código incorretos, ou o código expirou. Confira com quem te enviou o código.");
