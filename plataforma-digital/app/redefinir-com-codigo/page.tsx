@@ -39,21 +39,33 @@ export default function RedefinirComCodigoPage() {
     // O código pode ter sido gerado como "recovery" (cliente já existia) ou
     // "invite" (cliente nova, primeiro acesso) — tenta os dois, já que não dá
     // pra saber qual foi usado só olhando pro código.
-    let { error: erroCodigo } = await supabase.auth.verifyOtp({
+    let resultado = await supabase.auth.verifyOtp({
       email: email.trim(),
       token: codigo.trim(),
       type: "recovery",
     });
-    if (erroCodigo) {
-      ({ error: erroCodigo } = await supabase.auth.verifyOtp({
+    if (resultado.error) {
+      resultado = await supabase.auth.verifyOtp({
         email: email.trim(),
         token: codigo.trim(),
         type: "invite",
-      }));
+      });
     }
-    if (erroCodigo) {
+    if (resultado.error || !resultado.data.session) {
       setCarregando(false);
       setErro("E-mail ou código incorretos, ou o código expirou. Confira com quem te enviou o código.");
+      return;
+    }
+    // Garante que o cliente já está usando a sessão recém-criada antes de
+    // tentar trocar a senha — sem isso, a chamada seguinte pode disparar
+    // antes do token novo estar realmente ativo, e falhar com 401.
+    const { error: erroSessao } = await supabase.auth.setSession({
+      access_token: resultado.data.session.access_token,
+      refresh_token: resultado.data.session.refresh_token,
+    });
+    if (erroSessao) {
+      setCarregando(false);
+      setErro("Não consegui confirmar seu acesso. Tente novamente.");
       return;
     }
     const { error: erroSenha } = await supabase.auth.updateUser({ password: senha });
