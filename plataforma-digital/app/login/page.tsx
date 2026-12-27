@@ -3,13 +3,11 @@
 import { useState, Suspense } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import Link from "next/link";
-import { createClient } from "@/lib/supabase/client";
 import PaisleyCantos from "@/components/PaisleyCantos";
 
 function LoginForm() {
   const router = useRouter();
   const params = useSearchParams();
-  const supabase = createClient();
 
   const [email, setEmail] = useState("");
   const [senha, setSenha] = useState("");
@@ -20,9 +18,14 @@ function LoginForm() {
     e.preventDefault();
     setErro(null);
     setCarregando(true);
-    const { error } = await supabase.auth.signInWithPassword({ email, password: senha });
+    // Login feito pelo servidor (/api/auth/login) — ver nota naquele arquivo.
+    const resp = await fetch("/api/auth/login", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ email, senha }),
+    });
     setCarregando(false);
-    if (error) {
+    if (!resp.ok) {
       setErro("E-mail ou senha incorretos.");
       return;
     }

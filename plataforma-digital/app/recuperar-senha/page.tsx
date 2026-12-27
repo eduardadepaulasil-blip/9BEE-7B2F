@@ -2,11 +2,9 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { createClient } from "@/lib/supabase/client";
 import PaisleyCantos from "@/components/PaisleyCantos";
 
 export default function RecuperarSenhaPage() {
-  const supabase = createClient();
   const [email, setEmail] = useState("");
   const [enviado, setEnviado] = useState(false);
   const [erro, setErro] = useState<string | null>(null);
@@ -16,11 +14,14 @@ export default function RecuperarSenhaPage() {
     e.preventDefault();
     setErro(null);
     setCarregando(true);
-    const { error } = await supabase.auth.resetPasswordForEmail(email, {
-      redirectTo: `${window.location.origin}/auth/callback`,
+    // Feito pelo servidor (/api/auth/recuperar-senha) — ver nota naquele arquivo.
+    const resp = await fetch("/api/auth/recuperar-senha", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ email }),
     });
     setCarregando(false);
-    if (error) {
+    if (!resp.ok) {
       setErro("Não consegui enviar o e-mail agora. Tente de novo em instantes.");
       return;
     }

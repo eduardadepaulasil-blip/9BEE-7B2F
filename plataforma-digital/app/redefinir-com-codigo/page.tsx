@@ -3,20 +3,19 @@
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
-import { createClient } from "@/lib/supabase/client";
 import PaisleyCantos from "@/components/PaisleyCantos";
 
 /**
  * Alternativa ao link por e-mail: a admin já tem o código de acesso de cada
  * cliente pronto no painel (gerado automaticamente a cada venda) e manda esse
  * código pelo WhatsApp/e-mail. Aqui a cliente troca o código por uma sessão
- * válida (supabase.auth.verifyOtp) e já define a nova senha — sem precisar
- * saber a senha antiga, e sem depender de clicar num link que pode expirar,
- * quebrar no preview do WhatsApp ou aparecer como "já utilizado".
+ * válida e já define a nova senha — sem precisar saber a senha antiga, e sem
+ * depender de clicar num link que pode expirar, quebrar no preview do
+ * WhatsApp ou aparecer como "já utilizado". Feito pelo servidor
+ * (/api/auth/redefinir-com-codigo) — ver nota naquele arquivo.
  */
 export default function RedefinirComCodigoPage() {
   const router = useRouter();
-  const supabase = createClient();
   const [email, setEmail] = useState("");
   const [codigo, setCodigo] = useState("");
   const [senha, setSenha] = useState("");
@@ -36,42 +35,14 @@ export default function RedefinirComCodigoPage() {
       return;
     }
     setCarregando(true);
-    // O código pode ter sido gerado como "recovery" (cliente já existia) ou
-    // "invite" (cliente nova, primeiro acesso) — tenta os dois, já que não dá
-    // pra saber qual foi usado só olhando pro código.
-    let resultado = await supabase.auth.verifyOtp({
-      email: email.trim(),
-      token: codigo.trim(),
-      type: "recovery",
+    const resp = await fetch("/api/auth/redefinir-com-codigo", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ email, codigo, senha }),
     });
-    if (resultado.error) {
-      resultado = await supabase.auth.verifyOtp({
-        email: email.trim(),
-        token: codigo.trim(),
-        type: "invite",
-      });
-    }
-    if (resultado.error || !resultado.data.session) {
-      setCarregando(false);
-      setErro("E-mail ou código incorretos, ou o código expirou. Confira com quem te enviou o código.");
-      return;
-    }
-    // Garante que o cliente já está usando a sessão recém-criada antes de
-    // tentar trocar a senha — sem isso, a chamada seguinte pode disparar
-    // antes do token novo estar realmente ativo, e falhar com 401.
-    const { error: erroSessao } = await supabase.auth.setSession({
-      access_token: resultado.data.session.access_token,
-      refresh_token: resultado.data.session.refresh_token,
-    });
-    if (erroSessao) {
-      setCarregando(false);
-      setErro("Não consegui confirmar seu acesso. Tente novamente.");
-      return;
-    }
-    const { error: erroSenha } = await supabase.auth.updateUser({ password: senha });
     setCarregando(false);
-    if (erroSenha) {
-      setErro("Não consegui salvar a nova senha. Tente novamente.");
+    if (!resp.ok) {
+      setErro("E-mail ou código incorretos, ou o código expirou. Confira com quem te enviou o código.");
       return;
     }
     router.push("/app");
