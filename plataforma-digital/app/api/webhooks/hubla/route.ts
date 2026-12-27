@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { createServiceRoleClient } from "@/lib/supabase/server";
+import { enviarEmailAcesso } from "@/lib/resend";
 
 /**
  * Webhook da Hubla — recebe o aviso de venda aprovada/cancelada e libera ou
@@ -96,14 +97,17 @@ export async function POST(request: NextRequest) {
       options: { redirectTo },
     });
 
+    const link = linkError ? null : linkData.properties.action_link;
+    const codigo = linkError ? null : linkData.properties.email_otp;
+
     if (existente) {
       await admin
         .from("profiles")
         .update({
           status: "ativo",
           origem: "hubla",
-          acesso_link: linkError ? null : linkData.properties.action_link,
-          acesso_codigo: linkError ? null : linkData.properties.email_otp,
+          acesso_link: link,
+          acesso_codigo: codigo,
           acesso_link_gerado_em: new Date().toISOString(),
         })
         .eq("id", existente.id);
@@ -115,13 +119,21 @@ export async function POST(request: NextRequest) {
           .from("profiles")
           .update({
             origem: "hubla",
-            acesso_link: linkData.properties.action_link,
-            acesso_codigo: linkData.properties.email_otp,
+            acesso_link: link,
+            acesso_codigo: codigo,
             acesso_link_gerado_em: new Date().toISOString(),
           })
           .eq("id", novoId);
       }
     }
+
+    // Manda o acesso automaticamente por e-mail. Se o Resend ainda não
+    // estiver configurado (ou falhar), o link/código continuam salvos no
+    // perfil pra admin enviar manualmente pelo painel — nada se perde.
+    if (link || codigo) {
+      await enviarEmailAcesso({ email, link, codigo });
+    }
+
     return NextResponse.json({ ok: true });
   }
 
