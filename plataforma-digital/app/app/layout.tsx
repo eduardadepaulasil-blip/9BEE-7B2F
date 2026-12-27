@@ -8,9 +8,11 @@ export default async function AreaClienteLayout({
   children: React.ReactNode;
 }) {
   const supabase = await createClient();
+  // getSession() em vez de getUser() — ver nota em lib/supabase/middleware.ts
   const {
-    data: { user },
-  } = await supabase.auth.getUser();
+    data: { session },
+  } = await supabase.auth.getSession();
+  const user = session?.user ?? null;
 
   if (!user) redirect("/login");
 

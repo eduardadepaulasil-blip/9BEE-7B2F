@@ -29,9 +29,16 @@ export async function updateSession(request: NextRequest) {
     }
   );
 
+  // Usa getSession() (lê a sessão local) em vez de getUser() (chama o
+  // endpoint GET /auth/v1/user do GoTrue). Workaround temporário: esse
+  // endpoint específico está rejeitando, no Supabase, o próprio token que ele
+  // acabou de emitir (confirmado isolado, reportado ao suporte do Supabase).
+  // A proteção de dados continua garantida de forma independente pelo
+  // PostgREST + RLS, que validam o token corretamente (testado).
   const {
-    data: { user },
-  } = await supabase.auth.getUser();
+    data: { session },
+  } = await supabase.auth.getSession();
+  const user = session?.user ?? null;
 
   const path = request.nextUrl.pathname;
   const precisaLogin =
