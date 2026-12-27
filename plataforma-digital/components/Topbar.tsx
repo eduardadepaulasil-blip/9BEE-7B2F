@@ -4,9 +4,11 @@ import LogoutButton from "./LogoutButton";
 export default function Topbar({
   area,
   email,
+  isAdmin,
 }: {
   area: "cliente" | "admin";
   email?: string;
+  isAdmin?: boolean;
 }) {
   return (
     <header
@@ -63,6 +65,14 @@ export default function Topbar({
             style={{ fontSize: "0.85rem", fontWeight: 700, whiteSpace: "nowrap" }}
           >
             Minha conta
+          </Link>
+        )}
+        {isAdmin && (
+          <Link
+            href={area === "admin" ? "/app" : "/admin"}
+            style={{ fontSize: "0.85rem", fontWeight: 700, whiteSpace: "nowrap" }}
+          >
+            {area === "admin" ? "Meu planner" : "Painel admin"}
           </Link>
         )}
         <LogoutButton />

@@ -20,7 +20,7 @@ export default async function AdminLayout({ children }: { children: React.ReactN
 
   return (
     <>
-      <Topbar area="admin" email={user.email} />
+      <Topbar area="admin" email={user.email} isAdmin />
       <main className="container" style={{ paddingTop: 32, paddingBottom: 48 }}>
         <nav style={{ display: "flex", gap: 20, marginBottom: 24, fontSize: "0.9rem", fontWeight: 700 }}>
           <a href="/admin">Painel</a>
