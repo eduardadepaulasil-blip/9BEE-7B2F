@@ -57,10 +57,8 @@ export default function ClientesTable({ clientes }: { clientes: Cliente[] }) {
   function mensagemAcesso(c: Cliente) {
     return (
       `Olá! Seu acesso ao Planner da Diretora está liberado. 💗\n\n` +
-      `Para criar sua senha, você pode:\n\n` +
-      `1) Clicar neste link: ${c.acesso_link}\n\n` +
-      `ou, se o link não abrir direito:\n\n` +
-      `2) Acessar ${"https://plataforma-na-sala-da-diretora.netlify.app/redefinir-com-codigo"} e usar o código: ${c.acesso_codigo}\n\n` +
+      `Para criar sua senha, é só clicar neste link:\n${c.acesso_link}\n\n` +
+      `Se o link não abrir direito, acesse ${"https://plataforma-na-sala-da-diretora.netlify.app/criar-senha"} e cole este código: ${c.acesso_codigo}\n\n` +
       `Qualquer dúvida, é só chamar!`
     );
   }

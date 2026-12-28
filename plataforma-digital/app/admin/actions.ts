@@ -30,9 +30,11 @@ export async function atualizarEdicoes(clienteId: string, edicoes: string[]) {
 }
 
 /**
- * Gera um novo link de acesso (recovery) e salva no perfil, para a admin copiar e
- * mandar manualmente — usa a service role (generateLink só funciona com ela), mas só
- * depois de confirmar que quem chamou é mesmo admin, já que a service role ignora RLS.
+ * Gera um novo token de acesso próprio e salva no perfil, para a admin copiar
+ * e mandar manualmente — usa a service role, mas só depois de confirmar que
+ * quem chamou é mesmo admin, já que a service role ignora RLS. Token próprio
+ * (não o link/código do Supabase) — ver nota na migração
+ * 0004_acesso_token.sql sobre por quê.
  */
 export async function regenerarLinkAcesso(clienteId: string) {
   const supabase = await createClient();
@@ -58,18 +60,15 @@ export async function regenerarLinkAcesso(clienteId: string) {
   if (erroAlvo || !alvo) throw new Error("cliente não encontrada");
 
   const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://plataforma-na-sala-da-diretora.netlify.app";
-  const { data: linkData, error: linkError } = await admin.auth.admin.generateLink({
-    type: "recovery",
-    email: alvo.email,
-    options: { redirectTo: `${siteUrl}/auth/callback` },
-  });
-  if (linkError) throw new Error(linkError.message);
+  const token = crypto.randomUUID().replace(/-/g, "");
+  const link = `${siteUrl}/criar-senha?token=${token}`;
 
   await admin
     .from("profiles")
     .update({
-      acesso_link: linkData.properties.action_link,
-      acesso_codigo: linkData.properties.email_otp,
+      acesso_token: token,
+      acesso_link: link,
+      acesso_codigo: token,
       acesso_link_gerado_em: new Date().toISOString(),
     })
     .eq("id", clienteId);

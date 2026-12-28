@@ -79,60 +79,45 @@ export async function POST(request: NextRequest) {
       .ilike("email", email)
       .maybeSingle();
 
-    const redirectTo = `${request.nextUrl.origin}/auth/callback`;
+    let perfilId = existente?.id;
 
-    // Gera o link de acesso diretamente (sem depender do e-mail automático do
-    // Supabase, que no plano gratuito só envia 2 e-mails/hora no total e falha
-    // silenciosamente quando esse limite é atingido). O link fica salvo no
-    // perfil para a admin copiar e enviar manualmente pelo WhatsApp/e-mail da
-    // compradora assim que a venda cair — ver botão "Copiar link" no painel.
-    // "recovery" exige que a conta já exista (testado: dá erro "User with this
-    // email not found" se não existir), e só "invite" cria a conta nova — por
-    // isso os dois tipos continuam necessários aqui. A página
-    // /redefinir-com-codigo tenta os dois tipos no verifyOtp, então funciona
-    // com qualquer um dos dois.
-    const { data: linkData, error: linkError } = await admin.auth.admin.generateLink({
-      type: existente ? "recovery" : "invite",
-      email,
-      options: { redirectTo },
-    });
-
-    const link = linkError ? null : linkData.properties.action_link;
-    const codigo = linkError ? null : linkData.properties.email_otp;
-
-    if (existente) {
-      await admin
-        .from("profiles")
-        .update({
-          status: "ativo",
-          origem: "hubla",
-          acesso_link: link,
-          acesso_codigo: codigo,
-          acesso_link_gerado_em: new Date().toISOString(),
-        })
-        .eq("id", existente.id);
-    } else {
-      if (linkError) return NextResponse.json({ error: linkError.message }, { status: 500 });
-      const novoId = linkData.user?.id;
-      if (novoId) {
-        await admin
-          .from("profiles")
-          .update({
-            origem: "hubla",
-            acesso_link: link,
-            acesso_codigo: codigo,
-            acesso_link_gerado_em: new Date().toISOString(),
-          })
-          .eq("id", novoId);
+    if (!perfilId) {
+      // Cria a conta de autenticação sem link/convite do Supabase — o
+      // trigger on_auth_user_created já cria a linha em profiles sozinho.
+      const { data: criado, error: erroCriar } = await admin.auth.admin.createUser({
+        email,
+        email_confirm: true,
+      });
+      if (erroCriar || !criado.user) {
+        return NextResponse.json({ error: erroCriar?.message || "falha ao criar conta" }, { status: 500 });
       }
+      perfilId = criado.user.id;
     }
+
+    // Token de acesso próprio: só nós controlamos quando ele expira e quando
+    // é consumido (ver migração 0004_acesso_token.sql). Isso substitui o
+    // link/código do Supabase, que se invalidava sozinho sempre que um novo
+    // evento (a Hubla manda vários por venda) gerava outro quase junto —
+    // problema visto com clientes reais.
+    const token = crypto.randomUUID().replace(/-/g, "");
+    const link = `${request.nextUrl.origin}/criar-senha?token=${token}`;
+
+    await admin
+      .from("profiles")
+      .update({
+        status: "ativo",
+        origem: "hubla",
+        acesso_token: token,
+        acesso_link: link,
+        acesso_codigo: token,
+        acesso_link_gerado_em: new Date().toISOString(),
+      })
+      .eq("id", perfilId);
 
     // Manda o acesso automaticamente por e-mail. Se o Resend ainda não
-    // estiver configurado (ou falhar), o link/código continuam salvos no
-    // perfil pra admin enviar manualmente pelo painel — nada se perde.
-    if (link || codigo) {
-      await enviarEmailAcesso({ email, link, codigo });
-    }
+    // estiver configurado (ou falhar), o link continua salvo no perfil pra
+    // admin enviar manualmente pelo painel — nada se perde.
+    await enviarEmailAcesso({ email, link, codigo: token });
 
     return NextResponse.json({ ok: true });
   }

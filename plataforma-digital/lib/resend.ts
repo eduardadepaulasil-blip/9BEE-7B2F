@@ -17,10 +17,10 @@ export async function enviarEmailAcesso(params: {
   const html = `
     <div style="font-family: Georgia, serif; max-width: 480px; margin: 0 auto; color: #3a2e28;">
       <h1 style="font-size: 1.3rem; color: #b4493f;">Seu acesso ao Planner da Diretora 2027</h1>
-      <p>Olá! Sua compra foi aprovada. Use um dos caminhos abaixo pra acessar sua área:</p>
+      <p>Olá! Sua compra foi aprovada. Clique no botão abaixo pra criar sua senha e acessar:</p>
       ${params.link ? `<p><a href="${params.link}" style="background:#c97b63; color:#fff; padding:12px 20px; border-radius:8px; text-decoration:none; display:inline-block;">Acessar e criar minha senha</a></p>` : ""}
-      ${params.codigo ? `<p>Ou use o código de acesso em <a href="https://plataforma-na-sala-da-diretora.netlify.app/redefinir-com-codigo">plataforma-na-sala-da-diretora.netlify.app/redefinir-com-codigo</a>:</p><p style="font-size:1.4rem; letter-spacing:3px; font-weight:bold;">${params.codigo}</p>` : ""}
-      <p style="font-size:0.85rem; opacity:0.7;">Válido por 24 horas. Qualquer dúvida, responda este e-mail.</p>
+      ${params.codigo ? `<p>Se o botão não abrir, acesse <a href="https://plataforma-na-sala-da-diretora.netlify.app/criar-senha">plataforma-na-sala-da-diretora.netlify.app/criar-senha</a> e cole este código:</p><p style="font-size:1.4rem; letter-spacing:3px; font-weight:bold;">${params.codigo}</p>` : ""}
+      <p style="font-size:0.85rem; opacity:0.7;">Válido por 30 dias. Qualquer dúvida, responda este e-mail.</p>
     </div>
   `;
 
