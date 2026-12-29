@@ -37,7 +37,15 @@ export async function POST(request: NextRequest) {
     return NextResponse.json({ error: "Esse acesso expirou. Peça um novo." }, { status: 401 });
   }
 
-  const { error: erroSenha } = await admin.auth.admin.updateUserById(perfil.id, { password: senha });
+  // email_confirm aqui também, de propósito: algumas contas criadas antes
+  // dessa correção (pelo antigo fluxo do Supabase) ficaram com o e-mail nunca
+  // confirmado, o que bloqueia o login mesmo com a senha certa — já visto
+  // com uma cliente real. Confirmar de novo não tem efeito colateral em
+  // contas que já estavam confirmadas.
+  const { error: erroSenha } = await admin.auth.admin.updateUserById(perfil.id, {
+    password: senha,
+    email_confirm: true,
+  });
   if (erroSenha) {
     return NextResponse.json({ error: "Não consegui salvar a nova senha." }, { status: 500 });
   }
