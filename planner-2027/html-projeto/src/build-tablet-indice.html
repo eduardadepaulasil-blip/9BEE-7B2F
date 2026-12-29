@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Índice</title>
+<link rel="stylesheet" href="../styles/tokens.css">
+<link rel="stylesheet" href="../styles/print.css">
+<style>
+  body{ margin:0; }
+  .pagina{ display:flex; flex-direction:column; }
+  .indice-titulo{ font-family:'Montserrat',sans-serif; font-weight:800; font-size:11mm; letter-spacing:-.4mm; color:var(--vinho); margin-bottom:1.5mm; }
+  .indice-sub{ font-family:'Montserrat',sans-serif; font-weight:500; font-style:italic; font-size:4mm; color:var(--tinta); opacity:.65; margin-bottom:7mm; }
+  .indice-grupo-label{ font-family:'Montserrat',sans-serif; font-weight:700; font-size:3.4mm; text-transform:uppercase; letter-spacing:.4mm; opacity:.55; margin:0 0 2.5mm; }
+  .indice-grid{ display:grid; grid-template-columns:1fr 1fr; column-gap:10mm; row-gap:0; flex:1; }
+  .indice-entry{ display:flex; align-items:baseline; gap:3mm; padding:2.6mm 0; border-bottom:.3mm solid var(--linha); font-family:'Montserrat',sans-serif; }
+  .indice-dot{ width:3mm; height:3mm; border-radius:50%; flex:none; }
+  .indice-nome{ font-weight:700; font-size:4.6mm; flex:1; }
+  .indice-pag{ font-weight:600; font-size:3.4mm; opacity:.5; }
+</style>
+</head>
+<body>
+<section class="pagina par" style="padding:calc(var(--sangria) + var(--mx)) calc(var(--sangria) + var(--me)) calc(var(--sangria) + 6mm) calc(var(--sangria) + var(--mx));">
+  <div class="indice-titulo">Índice</div>
+  <div class="indice-sub">Toque num item para ir direto até lá.</div>
+  <div class="indice-grupo-label" style="color:var(--verde);">Antes dos meses</div>
+  <div class="indice-grid" id="grid-fixo"></div>
+  <div class="indice-grupo-label" style="color:var(--coral); margin-top:5mm;">Meus 12 meses de 2027</div>
+  <div class="indice-grid" id="grid-meses"></div>
+</section>
+<script>
+  var FIXO = [
+    { nome: "Parte 1 — Eu, além da direção", cor: "var(--verde)" },
+    { nome: "Parte 2 — A escola que eu quero construir", cor: "var(--rosa)" }
+  ];
+  var MESES = ["Janeiro","Fevereiro","Março","Abril","Maio","Junho","Julho","Agosto","Setembro","Outubro","Novembro","Dezembro"];
+  var ACCENTS = ["var(--verde)","var(--rosa)","var(--coral)","var(--laranja)"];
+  function row(nome, cor, id){
+    return '<div class="indice-entry" id="'+id+'"><span class="indice-dot" style="background:'+cor+';"></span><span class="indice-nome">'+nome+'</span></div>';
+  }
+  document.getElementById("grid-fixo").innerHTML = FIXO.map(function(f,i){ return row(f.nome, f.cor, "idx-fixo-"+i); }).join("");
+  document.getElementById("grid-meses").innerHTML = MESES.map(function(m,i){ return row(m, ACCENTS[i%4], "idx-mes-"+m); }).join("");
+</script>
+</body>
+</html>

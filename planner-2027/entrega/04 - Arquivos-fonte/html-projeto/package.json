@@ -1,0 +1,16 @@
+{
+  "name": "planner-da-diretora",
+  "version": "2027.1.0",
+  "private": true,
+  "description": "Planner da Diretora — gerador do site navegável e do PDF de impressão a partir de templates em JavaScript puro.",
+  "scripts": {
+    "build": "node src/build.js",
+    "pdf": "node src/export-pdf.js",
+    "all": "node src/build.js && node src/export-pdf.js",
+    "tablet": "node src/tablet-page-map.js && node src/export-tablet-indice.js && node src/build-tablet-pdf.js"
+  },
+  "dependencies": {
+    "playwright": "^1.63.0",
+    "pdf-lib": "^1.17.1"
+  }
+}
